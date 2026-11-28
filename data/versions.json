@@ -1,72 +1,72 @@
 {
   ".github": {
     "version": "0.1.0",
-    "head": "c3db236",
-    "pushed": "2026-11-24"
+    "head": "b2fac8c",
+    "pushed": "2026-11-29"
   },
   "aop-governance": {
     "version": "0.2.0",
-    "head": "b9493ec",
-    "pushed": "2026-11-26"
+    "head": "4e90f40",
+    "pushed": "2026-11-29"
   },
   "aop-foundations": {
     "version": "0.2.0",
-    "head": "e7214d7",
-    "pushed": "2026-11-24"
+    "head": "a0f0f7b",
+    "pushed": "2026-11-28"
   },
   "aop-landscape": {
     "version": "0.1.1",
-    "head": "7f1a9fa",
-    "pushed": "2026-11-24"
+    "head": "bf0314a",
+    "pushed": "2026-11-28"
   },
   "aop-spec": {
     "version": "0.6.0",
-    "head": "20ec3b1",
-    "pushed": "2026-11-24"
+    "head": "9c4293b",
+    "pushed": "2026-11-28"
   },
   "aop-architecture": {
     "version": "0.3.0",
-    "head": "773ec28",
-    "pushed": "2026-11-24"
+    "head": "f1ac822",
+    "pushed": "2026-11-28"
   },
   "aop-context-graph": {
     "version": "0.3.0",
-    "head": "5cf5859",
-    "pushed": "2026-11-26"
+    "head": "6a6d9a4",
+    "pushed": "2026-11-29"
   },
   "aop-toolkit": {
     "version": "0.3.0",
-    "head": "b54f494",
-    "pushed": "2026-11-27"
+    "head": "96f34f1",
+    "pushed": "2026-11-28"
   },
   "aop-reference-harness": {
     "version": "0.5.0",
-    "head": "5b015ab",
-    "pushed": "2026-11-24"
+    "head": "25d4a16",
+    "pushed": "2026-11-28"
   },
   "aop-registry": {
     "version": "0.2.1",
-    "head": "22557e0",
-    "pushed": "2026-11-24"
+    "head": "e14e38b",
+    "pushed": "2026-11-28"
   },
   "aop-conformance": {
     "version": "0.5.0",
-    "head": "27368e5",
-    "pushed": "2026-11-24"
+    "head": "ab54529",
+    "pushed": "2026-11-28"
   },
   "aop-evaluation": {
     "version": "0.3.0",
-    "head": "a22dbcd",
-    "pushed": "2026-11-24"
+    "head": "58b6c94",
+    "pushed": "2026-11-28"
   },
   "aop-adoption": {
     "version": "0.2.0",
-    "head": "ef6fcf7",
-    "pushed": "2026-11-26"
+    "head": "72c1368",
+    "pushed": "2026-11-28"
   },
   "aop-examples": {
     "version": "0.4.0",
-    "head": "aef2858",
-    "pushed": "2026-11-24"
+    "head": "3a28e71",
+    "pushed": "2026-11-28"
   }
 }
