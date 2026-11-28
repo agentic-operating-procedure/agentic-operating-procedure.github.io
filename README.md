@@ -17,3 +17,7 @@ The interactive home of the Agentic Operating Procedure: documentation, five liv
 ## Governance
 
 The site is a rendering surface: it invents no normative content. Everything it displays is pulled from, and traces to, the estate repositories. Changes to the engines require the parity gate to pass.
+
+## Licence
+
+Apache-2.0. See `LICENSE`.
