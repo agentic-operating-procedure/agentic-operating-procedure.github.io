@@ -6,6 +6,10 @@ All notable changes to this site are documented here. The site is a rendering su
 
 ### Changed
 
+- The site pages and the footer state the Apache-2.0 licence (CR-046 follow-up).
+
+### Changed
+
 - Licence: the site repository now carries the Apache-2.0 LICENSE (CR-046).
 
 ## [0.1.0] - 2026-11-24

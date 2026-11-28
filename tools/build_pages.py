@@ -39,7 +39,7 @@ PAGES = {
 </div>
 
 <h2>The estate at a glance</h2>
-<p>Fourteen repositories, one authority each, published under MIT. The interactive site is auto-synced from their main branches: schemas, fixtures, the exemplar corpus and the coverage map are pulled, not copied.</p>
+<p>Fourteen repositories, one authority each, published under Apache-2.0. The interactive site is auto-synced from their main branches: schemas, fixtures, the exemplar corpus and the coverage map are pulled, not copied.</p>
 <div class="grid cols-3">
   <div class="card"><h3>Certified Enforced</h3><p>The reference harness passes 25 behavioural checks including poisoned-context authority injection and case-record tamper detection.</p></div>
   <div class="card"><h3>Adversarially tested</h3><p>Must-reject fixtures: untrusted-grounded authority, republished unratified rules, append-only retraction, payload smuggling, proposer flooding.</p></div>
@@ -110,7 +110,7 @@ PAGES = {
 
 "estate.html": ("""
 <div class="hero"><h1>The estate</h1>
-<p class="lead">Fourteen repositories, one authority each. Every repo's README states its authority in one sentence; everything is public and MIT licensed.</p>
+<p class="lead">Fourteen repositories, one authority each. Every repo's README states its authority in one sentence; everything is public and Apache-2.0 licensed.</p>
 <div id="versions" style="margin-top:20px; display:flex; gap:8px; flex-wrap:wrap"></div></div>
 <h2>Repositories</h2>
 <div id="repos"></div>
