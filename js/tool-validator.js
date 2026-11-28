@@ -35,7 +35,10 @@ function run() {
 
 pick.addEventListener('change', () => {
   const key = pick.value;
-  if (fixtures[key]) { box.value = JSON.stringify(fixtures[key], null, 2); run(); }
+  if (fixtures[key]) {
+    box.value = JSON.stringify(fixtures[key], null, 2);
+    run();
+  }
 });
 box.addEventListener('input', run);
 
@@ -63,7 +66,8 @@ root.append(
     for (const f of fx[kind] || []) {
       const key = `${kind}/${f.name}`;
       fixtures[key] = f.json;
-      pick.append(el('option', {}, [`${kind === 'valid' ? 'VALID' : kind === 'invalid' ? 'MUST-FAIL' : 'ADVERSARIAL'} — ${f.name}`]));
+      const label = `${kind === 'valid' ? 'VALID' : kind === 'invalid' ? 'MUST-FAIL' : 'ADVERSARIAL'} — ${f.name}`;
+      pick.append(el('option', { value: key }, [label]));
     }
   }
   const first = fx.valid?.[0];
