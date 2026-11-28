@@ -155,3 +155,34 @@ tbody tr:hover { background: #fafbfc; }
   .tool .pane + .pane { border-left: none; border-top: 1px solid var(--line); }
   .hero h1 { font-size: 32px; }
 }
+
+/* CR-047 PR1: responsive shell, grouped navigation, accessible primitives */
+:root { --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px; --focus-ring:0 0 0 3px rgba(29,78,216,.24); --content-narrow:760px; --radius-sm:6px; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; box-shadow:var(--focus-ring); }
+a, button, summary { -webkit-tap-highlight-color:transparent; }
+.site-header .inner { min-height:64px; height:auto; padding-block:10px; gap:18px; }
+.brand { flex-shrink:0; }
+nav.top { display:flex; align-items:center; gap:6px; flex-wrap:nowrap; }
+nav.top .nav-group { position:relative; }
+nav.top .nav-group > summary { list-style:none; cursor:pointer; border-radius:8px; padding:7px 11px; color:var(--ink-soft); font-size:14px; font-weight:550; white-space:nowrap; }
+nav.top .nav-group > summary::-webkit-details-marker { display:none; }
+nav.top .nav-group > summary::after { content:'⌄'; padding-left:7px; color:var(--ink-faint); }
+nav.top .nav-group[open] > summary, nav.top .nav-group > summary:hover { background:var(--neutral-soft); color:var(--ink); }
+nav.top .nav-group > summary[aria-current="page"] { background:var(--accent-soft); color:var(--accent-ink); }
+nav.top .nav-menu { position:absolute; right:0; top:calc(100% + 7px); min-width:220px; z-index:60; background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:7px; box-shadow:var(--shadow-lg); display:grid; gap:3px; }
+nav.top .nav-menu a { display:block; padding:9px 11px; border-radius:8px; text-decoration:none; font-size:14px; color:var(--ink-soft); }
+nav.top .nav-menu a:hover, nav.top .nav-menu a:focus-visible { background:var(--neutral-soft); color:var(--ink); }
+nav.top .nav-menu a.active { background:var(--accent-soft); color:var(--accent-ink); font-weight:600; }
+.hero { padding-top:clamp(32px,5vw,64px); }
+.hero h1 { font-size:clamp(32px,4.2vw,48px); text-wrap:balance; }
+.hero p.lead { max-width:var(--content-narrow); }
+.card, .tool, .flow-step { transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.card:hover { border-color:var(--line-strong); box-shadow:var(--shadow-lg); }
+.btn, .pill { min-height:32px; }
+.btn { min-height:40px; }
+input, textarea, select, button { font:inherit; }
+:target { scroll-margin-top:92px; }
+.site-footer .inner { align-items:center; }
+@media (max-width:1100px) { .site-header .inner { align-items:flex-start; flex-direction:column; gap:8px; } nav.top { margin-left:0; width:100%; overflow:visible; flex-wrap:wrap; } nav.top .nav-menu { right:auto; left:0; } }
+@media (max-width:700px) { main { padding:24px 16px 56px; } .site-header .inner { padding:10px 16px; } .brand { font-size:15px; } nav.top { gap:3px; } nav.top .nav-group > summary { padding:7px 9px; font-size:13px; } nav.top .nav-menu { min-width:min(220px,calc(100vw - 32px)); } .hero { padding:32px 0 28px; margin-bottom:28px; } .hero h1 { font-size:clamp(29px,8vw,36px); } .hero p.lead { font-size:17px; } h2 { font-size:23px; margin-top:32px; } .grid.cols-2, .grid.cols-3 { grid-template-columns:minmax(0,1fr); } .card { padding:18px; } .tool { min-height:0; } .tool .pane { padding:16px; } .site-footer .inner { gap:12px; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
