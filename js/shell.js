@@ -46,7 +46,7 @@ export function renderShell(active) {
   ]);
   const footer = el('footer', { class: 'site-footer' }, [
     el('div', { class: 'inner' }, [
-      el('span', {}, ['© 2026 Agentic Operating Procedure. MIT licensed.']),
+      el('span', {}, ['© 2026 Agentic Operating Procedure. Apache-2.0 licensed.']),
       el('span', {}, ['Auto-synced from the estate repositories on main.']),
       el('a', { href: 'https://github.com/agentic-operating-procedure', target: '_blank', rel: 'noopener' }, ['GitHub organisation']),
     ]),
