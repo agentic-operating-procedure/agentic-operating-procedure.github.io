@@ -229,5 +229,5 @@ SCRIPTS = {
 for name, (body, _unused) in PAGES.items():
     scripts = SCRIPTS[name]
     title = name.replace('.html', '').replace('-', ' ').capitalize()
-    (SITE / name).write_text(page(title.capitalize(), body, ['js/shell.js'] + [f'js/{s}.js' for s in scripts]))
+    (SITE / name).write_text(page(title.capitalize(), body, scripts))
     print('wrote', name)

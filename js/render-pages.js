@@ -1,8 +1,12 @@
 // render-specification.js + render-estate.js + render-adoption.js + render-exemplar.js + render-pipeline.js + render-governance.js
 import { el, renderShell, loadData, versionBadges } from './shell.js';
 
-const active = document.body.dataset ? null : null;
 const page = location.pathname.split('/').pop() || 'index.html';
+
+if (page === 'index.html') {
+  renderShell('index.html');
+  versionBadges(document.getElementById('versions'));
+}
 
 if (page === 'specification.html') {
   renderShell('specification.html');
