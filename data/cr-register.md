@@ -49,6 +49,8 @@ One line per change request, with its reconciled landing state. The register is 
 | CR-040 | Site repository and changelog verification tooling | Governance tooling | Proposed; retrospective reconstruction, original provenance unknown |
 | CR-041 | Restore fault-management fixture integrity and execution-policy consistency | Model | Proposed |
 | CR-042 | Reconcile governance state and restore estate integrity controls | Governance | Proposed |
+| CR-046 | Unify the estate licence on Apache-2.0 | Estate | Implemented (ADR-0013 accepted; the switch landed in all fifteen repositories) |
+| CR-047 | AOP website experience, persona architecture and interactive workbench | Publication, Experience, Adoption | Proposed |
 
 ## Register reconciliation note
 
