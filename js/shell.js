@@ -25,10 +25,10 @@ export function renderShell(active) {
   const nav = el('nav', { class:'top', 'aria-label':'Primary navigation' });
   for (const group of NAV_GROUPS) {
     const isActive = group.items.some(([href]) => href === active);
-    const summary = el('summary', { ...(isActive ? {'aria-current':'page'} : {}) }, [group.label]);
+    const summary = el('summary', {}, [group.label]);
     const menu = el('div', { class:'nav-menu' }, group.items.map(([href,label]) =>
       el('a', { href, class:href===active?'active':'', ...(href===active?{'aria-current':'page'}:{}) }, [label])));
-    const details = el('details', { class:'nav-group' }, [summary,menu]);
+    const details = el('details', { class:isActive?'nav-group active-group':'nav-group' }, [summary,menu]);
     details.addEventListener('toggle', () => { if (details.open) nav.querySelectorAll('details[open]').forEach(other => { if (other!==details) other.open=false; }); });
     nav.append(details);
   }
