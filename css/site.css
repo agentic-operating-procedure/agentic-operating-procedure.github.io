@@ -168,7 +168,7 @@ nav.top .nav-group > summary { list-style:none; cursor:pointer; border-radius:8p
 nav.top .nav-group > summary::-webkit-details-marker { display:none; }
 nav.top .nav-group > summary::after { content:'⌄'; padding-left:7px; color:var(--ink-faint); }
 nav.top .nav-group[open] > summary, nav.top .nav-group > summary:hover { background:var(--neutral-soft); color:var(--ink); }
-nav.top .nav-group > summary[aria-current="page"] { background:var(--accent-soft); color:var(--accent-ink); }
+nav.top .nav-group.active-group > summary { background:var(--accent-soft); color:var(--accent-ink); }
 nav.top .nav-menu { position:absolute; right:0; top:calc(100% + 7px); min-width:220px; z-index:60; background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:7px; box-shadow:var(--shadow-lg); display:grid; gap:3px; }
 nav.top .nav-menu a { display:block; padding:9px 11px; border-radius:8px; text-decoration:none; font-size:14px; color:var(--ink-soft); }
 nav.top .nav-menu a:hover, nav.top .nav-menu a:focus-visible { background:var(--neutral-soft); color:var(--ink); }
