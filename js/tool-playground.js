@@ -53,7 +53,6 @@ function render() {
     decision.note ? el('li', { class: 'info' }, [decision.note]) : '',
     budget ? el('li', {}, [`budget: ${budget.note}`]) : '',
     pfail ? el('li', {}, [`parameter schema: ${pfail.note}`]) : (Object.keys(guardrail.actionSchemas).includes(action) ? el('li', { class: 'info' }, ['parameter schema: payload conforms']) : ''),
-    el('li', { class: 'info' }, [`action digest: ${digest.slice(0, 27)}... (RA-5)`]),
   );
 }
 
