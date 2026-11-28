@@ -192,7 +192,7 @@ PAGES['replay.html'] = ("""
 <div id="tool-root"></div>
 """, [])
 
-def page(title, body, scripts=()):
+def page(title, body, scripts=(), stamp=''):
     scripts_html = ''.join(f'<script type="module" src="{s}"></script>' for s in scripts)
     return f"""<!doctype html>
 <html lang="en">
@@ -200,8 +200,9 @@ def page(title, body, scripts=()):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — Agentic Operating Procedure</title>
+<link rel="stylesheet" href="css/site.css?v={stamp}">
 <meta name="description" content="The governance layer for delegated operational execution by agents: specifications, live tools, and a worked 5G exemplar.">
-<link rel="stylesheet" href="css/site.css">
+
 <script>window.__errs = []; window.addEventListener('error', (e) => window.__errs.push('error: ' + e.message + ' @ ' + (e.filename || '') + ':' + e.lineno)); window.addEventListener('unhandledrejection', (e) => window.__errs.push('rejection: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason))));</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='800' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 </head>
@@ -210,6 +211,9 @@ def page(title, body, scripts=()):
 {scripts_html}
 </body>
 </html>"""
+
+import datetime
+_STAMP = datetime.datetime.now(datetime.UTC).strftime('%Y%m%d%H%M')
 
 SCRIPTS = {
   'index.html': ['js/shell.js', 'js/render-pages.js'],
@@ -230,5 +234,6 @@ SCRIPTS = {
 for name, (body, _unused) in PAGES.items():
     scripts = SCRIPTS[name]
     title = name.replace('.html', '').replace('-', ' ').capitalize()
-    (SITE / name).write_text(page(title.capitalize(), body, scripts))
+    stamped = [f'{src}?v={_STAMP}' for src in scripts]
+    (SITE / name).write_text(page(title.capitalize(), body, stamped, _STAMP))
     print('wrote', name)
