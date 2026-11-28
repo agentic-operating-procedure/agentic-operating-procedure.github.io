@@ -5,6 +5,8 @@ import { Guardrail, DECISION, ACTION_CLASSES } from './aop-engine.js';
 
 renderShell('replay.html');
 const root = document.getElementById('tool-root');
+if (!root) { console.info('no tool container on this page; skipping'); }
+else {
 
 const caseSel = el('select');
 const controls = el('div', { class: 'pane' });
@@ -99,3 +101,4 @@ caseSel.addEventListener('change', loadCase);
   for (const c of corpus['ran-anomaly-cases']) caseSel.append(el('option', { value: c.case_id }, [c.case_id]));
   loadCase();
 })();
+}

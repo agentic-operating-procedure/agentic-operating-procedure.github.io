@@ -102,6 +102,8 @@ const BASE_CTX = {
 ctxBox.value = JSON.stringify(BASE_CTX, null, 2);
 
 const root = document.getElementById('tool-root');
+if (!root) { console.info('no tool container on this page; skipping'); }
+else {
 root.append(
   el('div', { class: 'tool' }, [
     el('div', { class: 'pane' }, [
@@ -151,3 +153,4 @@ root.append(
   guardrail = new Guardrail(aop);
   render();
 })();
+}

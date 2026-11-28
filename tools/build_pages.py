@@ -217,12 +217,12 @@ _STAMP = datetime.datetime.now(datetime.UTC).strftime('%Y%m%d%H%M')
 
 SCRIPTS = {
   'index.html': ['js/shell.js', 'js/render-pages.js'],
-  'concepts.html': ['js/shell.js', 'js/render-pages.js'],
+  'concepts.html': ['js/shell.js', 'js/render-concepts.js', 'js/render-pages.js'],
   'specification.html': ['js/shell.js', 'js/render-pages.js'],
   'pipeline.html': ['js/shell.js', 'js/render-pages.js'],
   'estate.html': ['js/shell.js', 'js/render-pages.js'],
   'adoption.html': ['js/shell.js', 'js/render-pages.js'],
-  'exemplar.html': ['js/shell.js', 'js/render-pages.js', 'js/tool-replay.js'],
+  'exemplar.html': ['js/shell.js', 'js/render-pages.js'],
   'governance.html': ['js/shell.js', 'js/render-pages.js'],
   'playground.html': ['js/shell.js', 'js/tool-playground.js'],
   'validator.html': ['js/shell.js', 'js/tool-validator.js'],

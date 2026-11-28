@@ -4,6 +4,8 @@ import { el, renderShell, loadData } from './shell.js';
 
 renderShell('ladder.html');
 const root = document.getElementById('tool-root');
+if (!root) { console.info('no tool container on this page; skipping'); }
+else {
 
 const AXES = [
   ['risk', 'What is the worst credible harm of a wrong decision?', ['low', 'moderate', 'high']],
@@ -67,3 +69,4 @@ for (const [axis, question, options] of AXES) {
 
 root.append(el('div', { class: 'tool' }, [controls, out]));
 render();
+}

@@ -4,6 +4,8 @@ import { validateAOP } from './aop-engine.js';
 
 renderShell('validator.html');
 const root = document.getElementById('tool-root');
+if (!root) { console.info('no tool container on this page; skipping'); }
+else {
 
 const pick = el('select');
 const box = el('textarea', { spellcheck: 'false' });
@@ -75,3 +77,4 @@ root.append(
   schemaInfo.textContent = `Schema: aop-document v${schema.$id ? '' : ''}with ${Object.keys(schema.properties || {}).length} top-level properties; the JS engine is parity-verified against the Python reference on all ${Object.values(fx).flat().length} fixtures.`;
   run();
 })();
+}

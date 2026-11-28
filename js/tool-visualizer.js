@@ -4,6 +4,8 @@ import { Guardrail, DECISION, ACTION_CLASSES } from './aop-engine.js';
 
 renderShell('visualizer.html');
 const root = document.getElementById('tool-root');
+if (!root) { console.info('no tool container on this page; skipping'); }
+else {
 
 const stageSel = el('select');
 const left = el('div', { class: 'pane' });
@@ -130,3 +132,4 @@ stageSel.addEventListener('change', renderStage);
   guardrail = new Guardrail(aop);
   renderStage();
 })();
+}
