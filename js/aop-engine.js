@@ -451,11 +451,11 @@ export class Guardrail {
   /** NM-CRD-4: budget verdict beside the authority check. */
   budgetVerdict(action, usage) {
     const actionClass = ACTION_CLASSES[action] || 'default';
-    const limit = this.aggregateLimits[action_class];
+    const limit = this.aggregateLimits[actionClass];
     if (!limit) return null;
-    const used = usage[action_class] || 0;
+    const used = usage[actionClass] || 0;
     if (limit.max_per_case != null && used >= limit.max_per_case) {
-      return { decision: DECISION.ESCALATE, authority: 'budget', rule: { if: `aggregate limit for ${action_class}`, then: 'escalate: budget exhausted' }, provenance: null, note: `aggregate limit reached for ${action_class}` };
+      return { decision: DECISION.ESCALATE, authority: 'budget', rule: { if: `aggregate limit for ${actionClass}`, then: 'escalate: budget exhausted' }, provenance: null, note: `aggregate limit reached for ${actionClass}` };
     }
     return null;
   }
