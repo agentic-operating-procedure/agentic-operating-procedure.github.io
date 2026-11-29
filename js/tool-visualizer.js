@@ -1,17 +1,19 @@
 // Pipeline Visualizer: the 5G corpus through observe -> model -> compile -> execute.
 import { el, renderShell, loadData } from './shell.js';
 import { Guardrail, DECISION, ACTION_CLASSES } from './aop-engine.js';
+import { createToolUI } from './tool-ui.js';
 
 renderShell('visualizer.html');
 const root = document.getElementById('tool-root');
 if (!root) { console.info('no tool container on this page; skipping'); }
 else {
+const ui = createToolUI(root, 'Pipeline Visualizer');
 
 const stageSel = el('select');
 const left = el('div', { class: 'pane' });
 const right = el('div', { class: 'pane' });
 const tool = el('div', { class: 'tool', style: 'grid-template-columns: 320px 1fr' }, [left, right]);
-root.append(tool);
+ui.mount(tool);
 
 let corpus, aop, guardrail;
 
@@ -127,9 +129,11 @@ stageSel.addEventListener('change', renderStage);
 
 (async () => {
   corpus = await loadData('corpus.json');
+  if (!corpus['ran-anomaly-cases']?.length) { ui.empty('The published observation corpus contains no cases to visualize.'); return; }
   const compiled = await loadData('compiled.json');
   aop = (compiled.find((c) => c.name === 'AP-RAN-014') || compiled[0]).json;
   guardrail = new Guardrail(aop);
   renderStage();
-})();
+  ui.ready(`Pipeline Visualizer ready. ${corpus['ran-anomaly-cases'].length} observed cases are loaded.`);
+})().catch((error) => ui.error('Pipeline data could not be loaded. ' + error.message));
 }

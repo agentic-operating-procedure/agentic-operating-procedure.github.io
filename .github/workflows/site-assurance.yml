@@ -18,6 +18,8 @@ jobs:
           python-version: "3.12"
       - name: Install build dependency
         run: pip install pyyaml
+      - name: Check JavaScript syntax
+        run: for file in js/*.js tools/*.mjs; do node --check "$file"; done
       - name: Check JavaScript and Python fixture parity
         run: node tools/parity.mjs
       - name: Generate all published pages and discovery artefacts

@@ -2,17 +2,19 @@
 // evidence bundle the approver would see. Uses the real guardrail engine.
 import { el, renderShell, loadData } from './shell.js';
 import { Guardrail, DECISION, ACTION_CLASSES } from './aop-engine.js';
+import { createToolUI } from './tool-ui.js';
 
 renderShell('replay.html');
 const root = document.getElementById('tool-root');
 if (!root) { console.info('no tool container on this page; skipping'); }
 else {
+const ui = createToolUI(root, 'Exemplar Replay');
 
 const caseSel = el('select');
 const controls = el('div', { class: 'pane' });
 const out = el('div', { class: 'pane' });
 const tool = el('div', { class: 'tool', style: 'grid-template-columns: 320px 1fr' }, [controls, out]);
-root.append(tool);
+ui.mount(tool);
 
 let corpus, aop, guardrail;
 let steps = [];
@@ -41,6 +43,7 @@ function buildSteps(c) {
 function renderStep() {
   const step = steps[cursor];
   if (!step) return;
+  ui.announce(`Replay step ${cursor + 1} of ${steps.length}: ${step.label}.`);
   const kv = (obj) => el('ul', { class: 'diags' },
     Object.entries(obj).map(([k, v]) => el('li', { class: 'info' }, [`${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`])));
   const card = el('div', { class: 'card' }, [
@@ -73,8 +76,8 @@ function renderStep() {
   }
   out.replaceChildren(card,
     el('div', { style: 'display:flex; gap:8px; margin-top:12px' }, [
-      el('button', { class: 'btn', onclick: () => { if (cursor > 0) { cursor -= 1; renderStep(); } } }, ['Back']),
-      el('button', { class: 'btn primary', onclick: () => { if (cursor < steps.length - 1) { cursor += 1; const s = steps[cursor]; if (s.kind === 'authorise') caseRecord.push({ action: s.label, decision: s.detail.decision }); renderStep(); } } },
+      el('button', { class: 'btn', disabled: cursor === 0, onclick: () => { if (cursor > 0) { cursor -= 1; renderStep(); } } }, ['Back']),
+      el('button', { class: 'btn primary', disabled: cursor >= steps.length - 1, onclick: () => { if (cursor < steps.length - 1) { cursor += 1; const s = steps[cursor]; if (s.kind === 'authorise') caseRecord.push({ action: s.label, decision: s.detail.decision }); renderStep(); } } },
         [`Next (${cursor + 1}/${steps.length})`]),
     ]),
     el('p', { style: 'color:var(--ink-faint); font-size:12.5px; margin-top:10px' },
@@ -95,10 +98,12 @@ caseSel.addEventListener('change', loadCase);
 
 (async () => {
   corpus = await loadData('corpus.json');
+  if (!corpus['ran-anomaly-cases']?.length) { ui.empty('The published replay corpus contains no cases to replay.'); return; }
   const compiled = await loadData('compiled.json');
   aop = (compiled.find((x) => x.name === 'AP-RAN-014') || compiled[0]).json;
   guardrail = new Guardrail(aop);
   for (const c of corpus['ran-anomaly-cases']) caseSel.append(el('option', { value: c.case_id }, [c.case_id]));
   loadCase();
-})();
+  ui.ready(`Exemplar Replay ready. ${corpus['ran-anomaly-cases'].length} cases are available.`);
+})().catch((error) => ui.error('Replay data could not be loaded. ' + error.message));
 }

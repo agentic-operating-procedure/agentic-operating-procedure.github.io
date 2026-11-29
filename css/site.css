@@ -321,3 +321,31 @@ html, body { min-width: 320px; overflow-x: clip; }
 @media(max-width:900px) { .home-hero-grid { grid-template-columns:minmax(0,1fr); } .home-hero-model { max-width:620px; } }
 @media(max-width:640px) { .home-hero-grid { gap:24px; } .home-hero-model { padding:18px; } .home-personas .home-card { min-height:0; } }
 @media(prefers-reduced-motion:reduce) { .home-model-pulse { animation:none; } .home-personas .home-card,.home-tools .home-tool { transition:none; } }
+
+
+/* CR-048 PR4: shared tool status, responsive frame and interaction states */
+.tool-frame { min-width:0; margin:0 0 28px; }
+.tool-frame-content { min-width:0; }
+.tool-status { display:flex; align-items:center; gap:9px; min-height:42px; margin:0 0 12px; padding:9px 13px; border:1px solid var(--line); border-radius:10px; color:var(--ink-soft); background:var(--neutral-soft); font-size:13px; }
+.tool-status[hidden] { display:none; }
+.tool-status::before { content:""; width:7px; height:7px; flex:0 0 auto; border-radius:50%; background:currentColor; }
+.tool-status.is-loading::before { background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); animation:tool-status-pulse 1.4s ease-in-out infinite; }
+.tool-status.is-ready { color:var(--ok); background:var(--ok-soft); border-color:#b7e4ca; }
+.tool-status.is-error { color:var(--bad); background:var(--bad-soft); border-color:#fecdca; }
+.tool-status.is-empty { color:var(--warn); background:var(--warn-soft); border-color:#fedf89; }
+.tool-status.is-notice { color:var(--accent-ink); background:var(--accent-soft); }
+@keyframes tool-status-pulse { 50% { opacity:.45; } }
+.tool-frame .tool { min-width:0; }
+.tool-frame .tool > .pane { min-width:0; }
+.tool-frame :where(input,select,textarea,button) { min-width:0; }
+.tool-frame button:disabled { cursor:wait; opacity:.68; transform:none; }
+.tool-frame :where(button,a,select,input,textarea,summary):focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.tool-frame :where(.diags,pre,table) { max-width:100%; overflow-wrap:anywhere; }
+.tool-frame table { display:block; overflow-x:auto; }
+@media(max-width:640px) {
+  .tool-frame .tool { grid-template-columns:minmax(0,1fr); }
+  .tool-frame .tool .pane { padding:16px; }
+  .tool-frame .tool .pane + .pane { border-left:0; border-top:1px solid var(--line); }
+  .tool-frame .tool textarea { min-height:180px; }
+}
+@media(prefers-reduced-motion:reduce) { .tool-status.is-loading::before { animation:none; } }

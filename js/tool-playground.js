@@ -3,6 +3,7 @@
 // (untrusted fact tampering, out-of-permitted actions, flood, duplicates)
 // are one click each. Everything you see is the certified decision sequence.
 import { el, renderShell } from './shell.js';
+import { createToolUI } from './tool-ui.js';
 import { Guardrail, ACTION_CLASSES } from './aop-engine.js';
 
 renderShell('playground.html');
@@ -104,7 +105,8 @@ ctxBox.value = JSON.stringify(BASE_CTX, null, 2);
 const root = document.getElementById('tool-root');
 if (!root) { console.info('no tool container on this page; skipping'); }
 else {
-root.append(
+const ui = createToolUI(root, 'Guardrail Playground');
+ui.mount(
   el('div', { class: 'tool' }, [
     el('div', { class: 'pane' }, [
       el('h4', {}, ['1. The bound AOP']),
@@ -152,5 +154,6 @@ root.append(
   actionSel.value = 'dispatch-field-crew';
   guardrail = new Guardrail(aop);
   render();
-})();
+  ui.ready('Guardrail Playground is ready. Proposals are evaluated locally against the bound exemplar and guardrail.');
+})().catch((error) => ui.error('Could not load the bound AOP data. ' + error.message));
 }

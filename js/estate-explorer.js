@@ -28,7 +28,7 @@ function renderRepos(){
   const card=el('article',{class:'card estate-repo'},[
    el('div',{class:'estate-card-top'},[el('span',{class:'pill'},[r.authority]),el('span',{class:'estate-version mono'},[ver?.version||'version unavailable'])]),
    el('h3',{},[r.title]),el('p',{class:'estate-repo-slug'},[r.slug]),el('p',{},[r.summary]),
-   el('div',{class:'estate-meta'},[ver?.head?'HEAD '+ver.head:'No version projection',ver?.pushed?'Updated '+ver.pushed:''].filter(Boolean).join(' · ')]),
+   el('div',{class:'estate-meta'},[[ver?.head?'HEAD '+ver.head:'No version projection',ver?.pushed?'Updated '+ver.pushed:''].filter(Boolean).join(' · ')]),
    el('a',{href:r.url,target:'_blank',rel:'noopener'},['Open source repository →'])
   ]);
   repoRoot.append(card);
