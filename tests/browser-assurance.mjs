@@ -172,11 +172,14 @@ try {
 
   check(evidence.errors.length === 0,
     `Browser runtime errors: ${evidence.errors.map(e => e.message).join('; ')}`);
+} catch (error) {
+  const fatalError = { name: error?.name || 'Error', message: error?.message || String(error), stack: error?.stack || '' };
+  evidence.fatalError = fatalError;
+  failures.push(`Browser assurance runner aborted: ${fatalError.message}`);
 } finally {
   await browser.close();
+  await writeFile('artifacts/browser-assurance.json', JSON.stringify(evidence, null, 2) + '\n');
 }
-
-await writeFile('artifacts/browser-assurance.json', JSON.stringify(evidence, null, 2) + '\n');
 const serious = evidence.accessibility.flatMap(a => a.violations.filter(v => v.impact === 'serious').map(v => ({ page: a.page, id: v.id, nodes: v.nodes.length })));
 console.log(JSON.stringify({ pages: evidence.pages.length, interactions: evidence.interactions, criticalAccessibilityViolations: evidence.accessibility.reduce((n, a) => n + a.violations.filter(v => v.impact === 'critical').length, 0), seriousAccessibilityFindings: serious, failures }, null, 2));
 if (failures.length) process.exitCode = 1;
