@@ -90,8 +90,10 @@ try {
     await page.keyboard.press('Enter');
     check(await explore.locator('xpath=..').evaluate(node => node.open),
       'Primary navigation: Explore group did not open with Enter');
-    await page.keyboard.press('Escape');
-    evidence.interactions.push({ test: 'keyboard navigation group', passed: await explore.locator('xpath=..').evaluate(node => node.open) === false });
+    await page.keyboard.press('Tab');
+    const menuLinkFocused = await page.evaluate(() => document.activeElement?.closest('.nav-menu') !== null);
+    check(menuLinkFocused, 'Primary navigation: keyboard focus did not enter the expanded menu');
+    evidence.interactions.push({ test: 'keyboard navigation group and menu traversal', passed: menuLinkFocused });
     await page.close();
   }
 
