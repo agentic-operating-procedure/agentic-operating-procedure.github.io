@@ -18,6 +18,7 @@ const VIEWPORTS = [
 ];
 const evidence = { baseUrl: BASE_URL, pages: [], interactions: [], accessibility: [], errors: [] };
 const failures = [];
+let fatalError = null;
 
 function check(condition, message) {
   if (!condition) failures.push(message);
@@ -138,8 +139,10 @@ try {
   {
     const page = await browser.newPage();
     await page.goto(BASE_URL + '/visualizer.html', { waitUntil: 'networkidle' });
-    await page.locator('#tool-root select').selectOption('compile');
-    check(await page.locator('#tool-root').innerText().then(t => t.includes('compiled decision rules') || t.includes('compiled decision rules'.toUpperCase())),
+    const stagePicker = page.locator('#pipeline-stage');
+    await stagePicker.waitFor({ state: 'visible', timeout: 10000 });
+    await stagePicker.selectOption('compile');
+    check(await page.locator('#tool-root').innerText().then(t => t.includes('The compiled decision rules')),
       'Pipeline Visualizer: compile stage did not render');
     evidence.interactions.push({ test: 'pipeline stage selection', passed: true });
     await page.close();
@@ -169,11 +172,14 @@ try {
 
   check(evidence.errors.length === 0,
     `Browser runtime errors: ${evidence.errors.map(e => e.message).join('; ')}`);
+} catch (error) {
+  const fatalError = { name: error?.name || 'Error', message: error?.message || String(error), stack: error?.stack || '' };
+  evidence.fatalError = fatalError;
+  failures.push(`Browser assurance runner aborted: ${fatalError.message}`);
 } finally {
   await browser.close();
+  await writeFile('artifacts/browser-assurance.json', JSON.stringify(evidence, null, 2) + '\n');
 }
-
-await writeFile('artifacts/browser-assurance.json', JSON.stringify(evidence, null, 2) + '\n');
 const serious = evidence.accessibility.flatMap(a => a.violations.filter(v => v.impact === 'serious').map(v => ({ page: a.page, id: v.id, nodes: v.nodes.length })));
 console.log(JSON.stringify({ pages: evidence.pages.length, interactions: evidence.interactions, criticalAccessibilityViolations: evidence.accessibility.reduce((n, a) => n + a.violations.filter(v => v.impact === 'critical').length, 0), seriousAccessibilityFindings: serious, failures }, null, 2));
 if (failures.length) process.exitCode = 1;
