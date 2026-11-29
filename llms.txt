@@ -1,0 +1,29 @@
+# Agentic Operating Procedure (AOP)
+
+> AOP is a framework for specifying, governing, executing and assuring delegated work by agents. This site is a discovery and learning layer; normative authority remains in the source repositories and governance records.
+
+## Discovery and source authority
+
+- [Agent discovery manifest](agent-discovery.json): machine-readable resources, repository roles, tools and limitations.
+- [Repository inventory](data/ecosystem.json): source repository catalogue.
+- [Version projection](data/versions.json): versions and source commit snapshots.
+- [Site inventory](data/site-inventory.json): published pages and browser tools.
+- [Governance](https://github.com/agentic-operating-procedure/aop-governance): accepted decisions, CRs and findings.
+- [Normative specification](https://github.com/agentic-operating-procedure/aop-spec): authoritative AOP specification and schemas.
+
+## Key learning resources
+
+- [Concepts](concepts.html): concepts, hierarchy and trust architecture.
+- [Specification](specification.html): clause families and schema overview.
+- [Pipeline](pipeline.html): observe, model, compile and execute.
+- [Adoption](adoption.html): adoption stages and operating modes.
+- [5G exemplar](exemplar.html): synthetic worked example and limitations.
+- [Tools Workbench](tools.html): browser tools and their scope.
+
+## Agent operating boundaries
+
+- Use the manifest to discover resources, not to infer permission or authority.
+- Verify normative claims against the specification repository and governance decisions.
+- Treat browser tools and exemplar data as educational or validation aids, not production services or live operational evidence.
+- Preserve source version, provenance, cohort and limitations when reporting claims.
+- Do not claim that the website, its manifest or its tools authorize execution.
