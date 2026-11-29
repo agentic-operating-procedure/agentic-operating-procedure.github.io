@@ -18,6 +18,7 @@ const VIEWPORTS = [
 ];
 const evidence = { baseUrl: BASE_URL, pages: [], interactions: [], accessibility: [], errors: [] };
 const failures = [];
+let fatalError = null;
 
 function check(condition, message) {
   if (!condition) failures.push(message);
@@ -138,8 +139,10 @@ try {
   {
     const page = await browser.newPage();
     await page.goto(BASE_URL + '/visualizer.html', { waitUntil: 'networkidle' });
-    await page.locator('#tool-root select').selectOption('compile');
-    check(await page.locator('#tool-root').innerText().then(t => t.includes('compiled decision rules') || t.includes('compiled decision rules'.toUpperCase())),
+    const stagePicker = page.locator('#pipeline-stage');
+    await stagePicker.waitFor({ state: 'visible', timeout: 10000 });
+    await stagePicker.selectOption('compile');
+    check(await page.locator('#tool-root').innerText().then(t => t.includes('The compiled decision rules')),
       'Pipeline Visualizer: compile stage did not render');
     evidence.interactions.push({ test: 'pipeline stage selection', passed: true });
     await page.close();
