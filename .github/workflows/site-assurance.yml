@@ -11,6 +11,10 @@ permissions:
 jobs:
   build-and-assure:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,19 +32,21 @@ jobs:
         run: python3 tools/assurance.py
       - name: Install browser assurance dependencies
         run: npm install --no-save playwright axe-core
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install ${{ matrix.browser }}
+        run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Run browser UX and accessibility assurance
+        env:
+          AOP_BROWSER: ${{ matrix.browser }}
         run: |
           mkdir -p artifacts
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/aop-site-server.log 2>&1 &
           echo $! > /tmp/aop-site-server.pid
           for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ > /dev/null && break; sleep 1; done
           node tests/browser-assurance.mjs
-      - name: Upload browser assurance evidence
+      - name: Upload ${{ matrix.browser }} assurance evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: browser-assurance-evidence
+          name: browser-assurance-${{ matrix.browser }}
           path: artifacts/
           if-no-files-found: warn
