@@ -227,6 +227,9 @@ def main():
         (DATA / "cr-register.md").write_text(t)
 
     (DATA / "versions.json").write_text(json.dumps(versions, indent=2))
+    inventory_matches = sorted(item["slug"] for item in REPOSITORY_CATALOG) == sorted(versions)
+    if not inventory_matches:
+        failures.append("repository catalog and version projection do not match")
     (DATA / "ecosystem.json").write_text(json.dumps({
         "organization": ORG,
         "repositories": REPOSITORY_CATALOG,
