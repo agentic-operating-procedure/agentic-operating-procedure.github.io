@@ -6,9 +6,11 @@ CSS + engine JS. Content pages are written here as structured HTML so the
 site is fully static: no build step beyond this generator, no client-side
 framework, no external dependencies.
 """
+import json
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
+DATA = SITE / 'data'
 PAGES = {
 "index.html": ("""
 <div class="hero home-hero"><span class="pill">A procedure-first operating model for agentic execution</span><h1>From delegated intent to governed execution.</h1><p class="lead">Agentic Operating Procedure (AOP) provides an engineering and operational framework for specifying, governing, executing and assuring work performed by AI agents. It makes delegation explicit: what may be done, under whose authority, within what constraints, and what evidence must be returned.</p><div class="home-actions"><a class="btn primary" href="concepts.html" data-tooltip="Understand the conceptual model and trust architecture">Understand AOP</a><a class="btn" href="pipeline.html">Explore lifecycle</a><a class="btn" href="playground.html" data-tooltip="Test proposed actions against guardrails">Try a live tool</a></div><div class="home-hero-note">Procedures define boundaries and accountability; agents do not create their own authority.</div></div>
@@ -55,7 +57,7 @@ PAGES = {
 
 <h2 id="trust">The trust architecture</h2>
 <p>Four assurance mechanisms, and the order matters: prevent is structural, verify is independent, oversee is human, audit is total.</p>
-<div id="trust" class="grid cols-2"></div>
+<div class="grid cols-2" data-section="trust-architecture"></div>
 
 <h2>The governing principle</h2>
 <div class="card"><h3>The procedure governs the agent</h3>

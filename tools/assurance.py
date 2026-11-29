@@ -49,11 +49,13 @@ if all(x is not None for x in (m,inv,eco,ver)):
         try: a.feed(path.read_text(encoding="utf-8"))
         except Exception as exc: errors.append(f"{page}: HTML parse failed ({exc})"); continue
         if not a.lang: errors.append(f"{page}: html lang missing")
+        html=path.read_text(encoding="utf-8")
+        if 'class="site-main"' not in html: errors.append(f"{page}: shared site-main wrapper missing")
         if not a.title: errors.append(f"{page}: title missing")
         if not a.viewport: errors.append(f"{page}: viewport metadata missing")
         if a.missing_alt: errors.append(f"{page}: {a.missing_alt} image(s) missing alt")
         for target in a.links:
-            if target and not (ROOT/target).exists(): errors.append(f"{page}: local target missing: {target}")
+            if target and not (ROOT/target.lstrip("/")).exists(): errors.append(f"{page}: local target missing: {target}")
 llms=ROOT/"llms.txt"
 if not llms.is_file(): errors.append("llms.txt missing")
 else:
