@@ -29,9 +29,10 @@ function check(condition, message) {
 }
 
 await mkdir('artifacts', { recursive: true });
-const browser = await browserType.launch({ headless: true });
-evidence.browserVersion = browser.version();
+let browser;
 try {
+  browser = await browserType.launch({ headless: true });
+  evidence.browserVersion = browser.version();
   for (const pageSpec of PAGES) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     page.on('pageerror', error => evidence.errors.push({ page: pageSpec.path, message: error.message }));
@@ -205,7 +206,7 @@ try {
   evidence.fatalError = fatalError;
   failures.push(`Browser assurance runner aborted: ${fatalError.message}`);
 } finally {
-  await browser.close();
+  if (browser) await browser.close();
   await writeFile(`artifacts/browser-assurance-${BROWSER_NAME}.json`, JSON.stringify(evidence, null, 2) + '\n');
 }
 const serious = evidence.accessibility.flatMap(a => a.violations.filter(v => v.impact === 'serious').map(v => ({ page: a.page, id: v.id, nodes: v.nodes.length })));
