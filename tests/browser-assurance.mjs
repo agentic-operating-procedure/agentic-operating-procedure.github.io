@@ -1,0 +1,177 @@
+import { chromium } from 'playwright';
+import axe from 'axe-core';
+import { mkdir, writeFile } from 'node:fs/promises';
+
+const BASE_URL = process.env.AOP_BASE_URL || 'http://127.0.0.1:8765';
+const PAGES = [
+  { path: '/', name: 'Home', tool: false },
+  { path: '/playground.html', name: 'Guardrail Playground', tool: true },
+  { path: '/validator.html', name: 'AOP Validator', tool: true },
+  { path: '/visualizer.html', name: 'Pipeline Visualizer', tool: true },
+  { path: '/ladder.html', name: 'Decision-Rights Ladder', tool: true },
+  { path: '/replay.html', name: 'Exemplar Replay', tool: true },
+];
+const VIEWPORTS = [
+  { name: 'mobile', width: 390, height: 844 },
+  { name: 'tablet', width: 768, height: 1024 },
+  { name: 'desktop', width: 1440, height: 1000 },
+];
+const evidence = { baseUrl: BASE_URL, pages: [], interactions: [], accessibility: [], errors: [] };
+const failures = [];
+
+function check(condition, message) {
+  if (!condition) failures.push(message);
+}
+
+await mkdir('artifacts', { recursive: true });
+const browser = await chromium.launch({ headless: true });
+try {
+  for (const pageSpec of PAGES) {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    page.on('pageerror', error => evidence.errors.push({ page: pageSpec.path, message: error.message }));
+    const response = await page.goto(BASE_URL + pageSpec.path, { waitUntil: 'networkidle' });
+    check(response?.ok(), `${pageSpec.path}: HTTP response was not successful`);
+    check(await page.locator('h1').count() > 0, `${pageSpec.path}: missing primary heading`);
+    check(await page.locator('nav[aria-label="Primary navigation"]').count() === 1,
+      `${pageSpec.path}: primary navigation missing`);
+
+    if (pageSpec.tool) {
+      await page.locator('.tool-status.is-ready, .tool-status.is-empty, .tool-status.is-error')
+        .first().waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
+      const status = await page.locator('.tool-status').first().innerText().catch(() => '');
+      check(/ready|available|no .* (published|available|cases|corpus)|could not load|could not be loaded/i.test(status),
+        `${pageSpec.path}: no terminal tool status (received "${status}")`);
+      check(await page.locator('#tool-root .tool-frame').count() === 1,
+        `${pageSpec.path}: shared tool frame was not mounted`);
+    }
+
+    // Audit rendered pages with axe. Critical violations fail the gate;
+    // serious violations are retained in the evidence artifact for remediation.
+    await page.addScriptTag({ content: axe.source });
+    const audit = await page.evaluate(async () => {
+      const result = await window.axe.run(document, {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }
+      });
+      return {
+        violations: result.violations.map(v => ({
+          id: v.id, impact: v.impact, description: v.description,
+          help: v.help, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary }))
+        }))
+      };
+    });
+    evidence.accessibility.push({ page: pageSpec.path, ...audit });
+    const critical = audit.violations.filter(v => v.impact === 'critical');
+    check(critical.length === 0,
+      `${pageSpec.path}: ${critical.length} critical accessibility violation(s): ${critical.map(v => v.id).join(', ')}`);
+
+    const dimensions = [];
+    for (const viewport of VIEWPORTS) {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.waitForTimeout(100);
+      const metrics = await page.evaluate(() => ({
+        width: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        bodyWidth: document.body.scrollWidth,
+      }));
+      const overflow = Math.max(metrics.documentWidth, metrics.bodyWidth) > metrics.width + 1;
+      check(!overflow, `${pageSpec.path}: horizontal overflow at ${viewport.name} (${JSON.stringify(metrics)})`);
+      dimensions.push({ ...viewport, ...metrics, horizontalOverflow: overflow });
+    }
+    evidence.pages.push({ path: pageSpec.path, name: pageSpec.name, dimensions });
+    await page.close();
+  }
+
+  // Keyboard access: navigation groups must open from the keyboard.
+  {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(BASE_URL + '/', { waitUntil: 'networkidle' });
+    const explore = page.locator('nav[aria-label="Primary navigation"] summary').filter({ hasText: 'Explore' });
+    await explore.focus();
+    await page.keyboard.press('Enter');
+    check(await explore.locator('xpath=..').evaluate(node => node.open),
+      'Primary navigation: Explore group did not open with Enter');
+    await page.keyboard.press('Escape');
+    evidence.interactions.push({ test: 'keyboard navigation group', passed: await explore.locator('xpath=..').evaluate(node => node.open) === false });
+    await page.close();
+  }
+
+  // Tooltip must be available to keyboard focus, not hover alone.
+  {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(BASE_URL + '/', { waitUntil: 'networkidle' });
+    const target = page.locator('[data-tooltip]').first();
+    await target.evaluate(node => node.focus({ preventScroll: true, focusVisible: true }));
+    const tooltip = await target.evaluate(node => getComputedStyle(node, '::after').opacity);
+    check(Number(tooltip) > 0, 'Homepage tooltip did not become visible on keyboard-style focus');
+    evidence.interactions.push({ test: 'tooltip keyboard focus', passed: Number(tooltip) > 0 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const animation = await page.locator('.home-model-pulse').evaluate(node => getComputedStyle(node).animationDuration);
+    check(animation === '1e-05s' || animation === '0.00001s' || animation === '0s',
+      `Reduced motion: homepage pulse animation remained active (${animation})`);
+    evidence.interactions.push({ test: 'reduced motion', animationDuration: animation });
+    await page.close();
+  }
+
+  // Exercise one representative interaction on each browser tool.
+  {
+    const page = await browser.newPage();
+    await page.goto(BASE_URL + '/playground.html', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Propose to the guardrail' }).click();
+    check(await page.locator('.verdict').count() > 0, 'Guardrail Playground: proposal did not produce a verdict');
+    await page.getByRole('button', { name: /Inject hostile fact/ }).click();
+    evidence.interactions.push({ test: 'guardrail proposal and hostile-fact control', passed: await page.locator('.verdict').count() > 0 });
+    await page.close();
+  }
+  {
+    const page = await browser.newPage();
+    await page.goto(BASE_URL + '/validator.html', { waitUntil: 'networkidle' });
+    const picker = page.locator('#tool-root select').first();
+    check(await picker.locator('option').count() > 1, 'AOP Validator: fixture options did not load');
+    await picker.selectOption({ index: 1 });
+    const verdict = await page.locator('#tool-root .verdict').innerText();
+    check(verdict.length > 0, 'AOP Validator: fixture selection did not produce a verdict');
+    evidence.interactions.push({ test: 'validator fixture selection', verdict });
+    await page.close();
+  }
+  {
+    const page = await browser.newPage();
+    await page.goto(BASE_URL + '/visualizer.html', { waitUntil: 'networkidle' });
+    await page.locator('#tool-root select').selectOption('compile');
+    check(await page.locator('#tool-root').innerText().then(t => t.includes('compiled decision rules') || t.includes('compiled decision rules'.toUpperCase())),
+      'Pipeline Visualizer: compile stage did not render');
+    evidence.interactions.push({ test: 'pipeline stage selection', passed: true });
+    await page.close();
+  }
+  {
+    const page = await browser.newPage();
+    await page.goto(BASE_URL + '/ladder.html', { waitUntil: 'networkidle' });
+    await page.locator('#tool-root select').nth(1).selectOption('irreversible');
+    const result = await page.locator('#tool-root').innerText();
+    check(result.includes('APPROVAL-REQUIRED'), 'Decision-Rights Ladder: irreversible risk did not raise authority floor');
+    evidence.interactions.push({ test: 'decision-rights escalation', passed: result.includes('APPROVAL-REQUIRED') });
+    await page.close();
+  }
+  {
+    const page = await browser.newPage();
+    await page.goto(BASE_URL + '/replay.html', { waitUntil: 'networkidle' });
+    const next = page.getByRole('button', { name: /^Next/ });
+    await next.click();
+    check((await page.locator('.tool-status').innerText()).includes('Replay step 2'),
+      'Exemplar Replay: Next did not announce the next step');
+    await page.getByRole('button', { name: 'Back' }).click();
+    check((await page.locator('.tool-status').innerText()).includes('Replay step 1'),
+      'Exemplar Replay: Back did not announce the prior step');
+    evidence.interactions.push({ test: 'replay forward/back announcements', passed: true });
+    await page.close();
+  }
+
+  check(evidence.errors.length === 0,
+    `Browser runtime errors: ${evidence.errors.map(e => e.message).join('; ')}`);
+} finally {
+  await browser.close();
+}
+
+await writeFile('artifacts/browser-assurance.json', JSON.stringify(evidence, null, 2) + '\n');
+const serious = evidence.accessibility.flatMap(a => a.violations.filter(v => v.impact === 'serious').map(v => ({ page: a.page, id: v.id, nodes: v.nodes.length })));
+console.log(JSON.stringify({ pages: evidence.pages.length, interactions: evidence.interactions, criticalAccessibilityViolations: evidence.accessibility.reduce((n, a) => n + a.violations.filter(v => v.impact === 'critical').length, 0), seriousAccessibilityFindings: serious, failures }, null, 2));
+if (failures.length) process.exitCode = 1;
