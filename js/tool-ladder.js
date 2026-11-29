@@ -1,11 +1,13 @@
 // Risk Ladder explorer: the five risk axes, the ladder, and how a decision's
 // class is derived. Editable axis assessments; the minimum class updates live.
 import { el, renderShell, loadData } from './shell.js';
+import { createToolUI } from './tool-ui.js';
 
 renderShell('ladder.html');
 const root = document.getElementById('tool-root');
 if (!root) { console.info('no tool container on this page; skipping'); }
 else {
+const ui = createToolUI(root, 'Decision-Rights Ladder');
 
 const AXES = [
   ['risk', 'What is the worst credible harm of a wrong decision?', ['low', 'moderate', 'high']],
@@ -67,6 +69,7 @@ for (const [axis, question, options] of AXES) {
   );
 }
 
-root.append(el('div', { class: 'tool' }, [controls, out]));
+ui.mount(el('div', { class: 'tool' }, [controls, out]));
 render();
+ui.ready('Risk axes are editable. The minimum authority class updates as each axis changes.');
 }
