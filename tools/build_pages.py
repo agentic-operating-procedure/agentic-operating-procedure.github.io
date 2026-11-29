@@ -9,6 +9,7 @@ framework, no external dependencies.
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
+DATA = SITE / 'data'
 PAGES = {
 "index.html": ("""
 <div class="hero home-hero"><span class="pill">A procedure-first operating model for agentic execution</span><h1>From delegated intent to governed execution.</h1><p class="lead">Agentic Operating Procedure (AOP) provides an engineering and operational framework for specifying, governing, executing and assuring work performed by AI agents. It makes delegation explicit: what may be done, under whose authority, within what constraints, and what evidence must be returned.</p><div class="home-actions"><a class="btn primary" href="concepts.html" data-tooltip="Understand the conceptual model and trust architecture">Understand AOP</a><a class="btn" href="pipeline.html">Explore lifecycle</a><a class="btn" href="playground.html" data-tooltip="Test proposed actions against guardrails">Try a live tool</a></div><div class="home-hero-note">Procedures define boundaries and accountability; agents do not create their own authority.</div></div>
