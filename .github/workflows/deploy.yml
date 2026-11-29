@@ -3,6 +3,10 @@ name: deploy-pages
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: [sync-estate]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +20,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +35,7 @@ jobs:
         run: python3 tools/assurance.py
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: . 
   deploy:
     needs: build
     runs-on: ubuntu-latest
