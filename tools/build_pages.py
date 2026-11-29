@@ -55,7 +55,7 @@ PAGES = {
 
 <h2 id="trust">The trust architecture</h2>
 <p>Four assurance mechanisms, and the order matters: prevent is structural, verify is independent, oversee is human, audit is total.</p>
-<div id="trust" class="grid cols-2"></div>
+<div class="grid cols-2" data-section="trust-architecture"></div>
 
 <h2>The governing principle</h2>
 <div class="card"><h3>The procedure governs the agent</h3>
