@@ -26,6 +26,8 @@ jobs:
         run: node tools/parity.mjs
       - name: Build the pages
         run: python3 tools/build_pages.py
+      - name: Verify publication integrity and shared layout
+        run: python3 tools/assurance.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
