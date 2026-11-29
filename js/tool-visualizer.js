@@ -40,7 +40,11 @@ function card(title, body) {
 
 function renderStage() {
   const stage = stageSel.value;
-  left.replaceChildren();
+  left.replaceChildren(
+    el('label', { for: 'pipeline-stage' }, ['Pipeline stage']),
+    stageSel,
+  );
+  stageSel.id = 'pipeline-stage';
   right.replaceChildren();
 
   if (stage === 'observe') {
