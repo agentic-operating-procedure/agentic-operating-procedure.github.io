@@ -60,10 +60,10 @@ function render() {
 
 for (const [axis, question, options] of AXES) {
   state[axis] = options[0];
-  const sel = el('select', { onchange: () => { state[axis] = sel.value; render(); } },
+  const sel = el('select', { id: `risk-${axis}`, onchange: () => { state[axis] = sel.value; render(); } },
     options.map((o) => el('option', { value: o }, [o])));
   controls.append(
-    el('label', {}, [axis]),
+    el('label', { for: `risk-${axis}` }, [axis]),
     el('p', { style: 'margin:0 0 6px; font-size:13px; color:var(--ink-soft)' }, [question]),
     sel,
   );
@@ -71,5 +71,5 @@ for (const [axis, question, options] of AXES) {
 
 ui.mount(el('div', { class: 'tool' }, [controls, out]));
 render();
-ui.ready('Risk axes are editable. The minimum authority class updates as each axis changes.');
+ui.ready('Decision-Rights Ladder ready. Risk axes are editable and the minimum authority class updates as each axis changes.');
 }

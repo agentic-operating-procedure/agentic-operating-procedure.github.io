@@ -4,13 +4,24 @@ export async function loadData(name) {
   if (!r.ok) throw new Error(`data/${name}: ${r.status}`);
   return r.json();
 }
+const BOOLEAN_ATTRIBUTES = new Set([
+  'allowfullscreen', 'autofocus', 'autoplay', 'checked', 'controls', 'default',
+  'defer', 'disabled', 'formnovalidate', 'hidden', 'inert', 'ismap', 'loop',
+  'multiple', 'muted', 'novalidate', 'open', 'readonly', 'required', 'reversed',
+  'selected',
+]);
+
 export function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (k === 'class') node.className = v;
     else if (k === 'html') node.innerHTML = v;
     else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
-    else node.setAttribute(k, v);
+    else if (BOOLEAN_ATTRIBUTES.has(k.toLowerCase())) {
+      if (v) node.setAttribute(k, '');
+      else node.removeAttribute(k);
+    }
+    else if (v !== null && v !== undefined) node.setAttribute(k, String(v));
   }
   for (const child of children) node.append(child);
   return node;

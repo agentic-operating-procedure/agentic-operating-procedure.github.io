@@ -9,8 +9,8 @@ if (!root) { console.info('no tool container on this page; skipping'); }
 else {
 const ui = createToolUI(root, 'AOP Validator');
 
-const pick = el('select');
-const box = el('textarea', { spellcheck: 'false' });
+const pick = el('select', { 'aria-label': 'Published AOP validation fixture' });
+const box = el('textarea', { spellcheck: 'false', 'aria-label': 'AOP document JSON' });
 const verdict = el('div', { class: 'verdict warn' }, ['Paste an AOP document or pick a fixture.']);
 const diags = el('ul', { class: 'diags' });
 const schemaInfo = el('p', { style: 'font-size:12.5px; color:var(--ink-faint)' });

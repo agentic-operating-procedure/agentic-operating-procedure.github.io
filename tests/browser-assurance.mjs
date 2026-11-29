@@ -103,10 +103,18 @@ try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await page.goto(BASE_URL + '/', { waitUntil: 'networkidle' });
     const target = page.locator('[data-tooltip]').first();
-    await target.evaluate(node => node.focus({ preventScroll: true, focusVisible: true }));
+    await target.evaluate(node => node.setAttribute('tabindex', '0'));
+    await page.evaluate(() => document.activeElement?.blur());
+    let reachedTarget = false;
+    for (let i = 0; i < 40; i += 1) {
+      await page.keyboard.press('Tab');
+      reachedTarget = await target.evaluate(node => document.activeElement === node);
+      if (reachedTarget) break;
+    }
     const tooltip = await target.evaluate(node => getComputedStyle(node, '::after').opacity);
-    check(Number(tooltip) > 0, 'Homepage tooltip did not become visible on keyboard-style focus');
-    evidence.interactions.push({ test: 'tooltip keyboard focus', passed: Number(tooltip) > 0 });
+    const tooltipFocused = reachedTarget && Number(tooltip) > 0;
+    check(tooltipFocused, 'Homepage tooltip did not become visible when reached by keyboard Tab');
+    evidence.interactions.push({ test: 'tooltip keyboard focus', passed: tooltipFocused });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const animation = await page.locator('.home-model-pulse').evaluate(node => getComputedStyle(node).animationDuration);
     check(animation === '1e-05s' || animation === '0.00001s' || animation === '0s',
@@ -142,9 +150,11 @@ try {
     const stagePicker = page.locator('#pipeline-stage');
     await stagePicker.waitFor({ state: 'visible', timeout: 10000 });
     await stagePicker.selectOption('compile');
-    check(await page.locator('#tool-root').innerText().then(t => t.includes('The compiled decision rules')),
-      'Pipeline Visualizer: compile stage did not render');
-    evidence.interactions.push({ test: 'pipeline stage selection', passed: true });
+    const compiledHeading = page.getByRole('heading', { name: 'The compiled decision rules' });
+    await compiledHeading.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+    const compileRendered = await compiledHeading.count() === 1;
+    check(compileRendered, 'Pipeline Visualizer: compile stage did not render its decision-rules heading');
+    evidence.interactions.push({ test: 'pipeline stage selection', passed: compileRendered });
     await page.close();
   }
   {
@@ -173,7 +183,7 @@ try {
   check(evidence.errors.length === 0,
     `Browser runtime errors: ${evidence.errors.map(e => e.message).join('; ')}`);
 } catch (error) {
-  const fatalError = { name: error?.name || 'Error', message: error?.message || String(error), stack: error?.stack || '' };
+  fatalError = { name: error?.name || 'Error', message: error?.message || String(error), stack: error?.stack || '' };
   evidence.fatalError = fatalError;
   failures.push(`Browser assurance runner aborted: ${fatalError.message}`);
 } finally {

@@ -12,10 +12,10 @@ const state = { usage: {}, executed: new Set(), history: [] };
 let guardrail = null;
 let variant = null;
 
-const aopSel = el('select');
-const ctxBox = el('textarea', { spellcheck: 'false' });
-const actionSel = el('select');
-const paramsBox = el('textarea', { spellcheck: 'false' }, [JSON.stringify({ scope: 'single-cell', crew_count: 2 }, null, 2)]);
+const aopSel = el('select', { 'aria-label': 'Bound AOP variant' });
+const ctxBox = el('textarea', { spellcheck: 'false', 'aria-label': 'Case context JSON' });
+const actionSel = el('select', { 'aria-label': 'Proposed action' });
+const paramsBox = el('textarea', { spellcheck: 'false', 'aria-label': 'Action parameter payload JSON' }, [JSON.stringify({ scope: 'single-cell', crew_count: 2 }, null, 2)]);
 const verdictBox = el('div', { class: 'verdict warn' }, ['Loading the exemplar AOP...']);
 const ruleBox = el('ul', { class: 'diags' });
 const historyBox = el('div', {});
