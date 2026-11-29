@@ -26,3 +26,20 @@ jobs:
         run: python3 tools/build_pages.py
       - name: Verify publication integrity and shared layout
         run: python3 tools/assurance.py
+      - name: Install browser assurance dependencies
+        run: npm install --no-save playwright axe-core
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser UX and accessibility assurance
+        run: |
+          mkdir -p artifacts
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/aop-site-server.log 2>&1 &
+          echo $! > /tmp/aop-site-server.pid
+          node tests/browser-assurance.mjs
+      - name: Upload browser assurance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-assurance-evidence
+          path: artifacts/
+          if-no-files-found: warn
