@@ -6,6 +6,7 @@ CSS + engine JS. Content pages are written here as structured HTML so the
 site is fully static: no build step beyond this generator, no client-side
 framework, no external dependencies.
 """
+import json
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
