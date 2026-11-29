@@ -284,3 +284,40 @@ html, body { min-width: 320px; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .site-main :where(*, *::before, *::after) { scroll-behavior: auto !important; }
 }
+
+
+/* CR-048 PR3: homepage experience and persona journey hierarchy */
+.site-main .home-hero { padding-block:clamp(36px,5vw,64px) clamp(30px,4vw,48px); }
+.home-hero-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr); align-items:center; gap:clamp(28px,5vw,64px); }
+.home-hero-copy { min-width:0; }
+.home-hero-copy h1 { max-width:760px; font-size:var(--text-display); line-height:1.04; letter-spacing:-.045em; margin:18px 0 20px; }
+.home-hero-copy .lead { max-width:68ch; font-size:clamp(17px,1.6vw,20px); }
+.home-hero-copy .home-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+.home-hero-note { margin-top:20px; padding-left:13px; border-left:3px solid var(--accent); color:var(--ink-soft); font-size:14px; }
+.home-hero-model { position:relative; min-width:0; padding:22px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(145deg,#fbfcff 0%,#fff 72%); box-shadow:var(--shadow-lg); }
+.home-model-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+.home-model-heading .home-kicker { color:var(--ink-soft); }
+.home-model-status { color:var(--ok); background:var(--ok-soft); border-radius:999px; padding:4px 9px; font-size:11px; font-weight:700; }
+.home-model-flow { list-style:none; padding:5px 0; margin:0; display:grid; }
+.home-model-flow li { position:relative; display:grid; grid-template-columns:34px minmax(0,1fr); gap:12px; align-items:start; padding:12px 0; }
+.home-model-flow li:not(:last-child)::after { content:""; position:absolute; left:16px; top:43px; bottom:-5px; width:1px; background:linear-gradient(var(--line-strong),var(--accent)); }
+.home-model-number { position:relative; z-index:1; display:grid; place-items:center; width:33px; height:33px; border-radius:10px; background:var(--accent-soft); color:var(--accent-ink); font:700 11px var(--mono); }
+.home-model-flow strong,.home-model-flow small { display:block; }
+.home-model-flow strong { font-size:14px; line-height:1.5; }
+.home-model-flow small { color:var(--ink-soft); font-size:12px; line-height:1.5; margin-top:2px; }
+.home-model-footer { display:flex; align-items:center; gap:9px; border-top:1px solid var(--line); padding-top:14px; color:var(--ink-soft); font-size:12px; }
+.home-model-pulse { width:8px; height:8px; flex:0 0 auto; border-radius:50%; background:var(--ok); box-shadow:0 0 0 4px var(--ok-soft); animation:home-pulse 2.4s ease-in-out infinite; }
+@keyframes home-pulse { 0%,100% { box-shadow:0 0 0 3px var(--ok-soft); } 50% { box-shadow:0 0 0 7px rgba(6,118,71,.08); } }
+.home-section-heading { max-width:var(--content-narrow); }
+.home-section-heading h2 { text-wrap:balance; }
+.home-personas .home-card { display:flex; flex-direction:column; min-height:220px; transition:transform var(--motion-standard) var(--ease-standard),border-color var(--motion-standard) var(--ease-standard),box-shadow var(--motion-standard) var(--ease-standard); }
+.home-personas .home-card h3 { margin:12px 0 8px; }
+.home-personas .home-card p { flex:1; }
+.home-personas .home-card-cta { display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-size:13px; font-weight:700; color:var(--accent); }
+.home-personas .home-card:hover,.home-personas .home-card:focus-visible { transform:translateY(-3px); border-color:#a9bde9; box-shadow:var(--shadow-lg); }
+.home-tools .home-tool { transition:transform var(--motion-standard) var(--ease-standard),border-color var(--motion-standard) var(--ease-standard),box-shadow var(--motion-standard) var(--ease-standard); }
+.home-tools .home-tool:focus-visible { outline-offset:4px; }
+.home-phase summary:focus-visible { outline-offset:5px; border-radius:6px; }
+@media(max-width:900px) { .home-hero-grid { grid-template-columns:minmax(0,1fr); } .home-hero-model { max-width:620px; } }
+@media(max-width:640px) { .home-hero-grid { gap:24px; } .home-hero-model { padding:18px; } .home-personas .home-card { min-height:0; } }
+@media(prefers-reduced-motion:reduce) { .home-model-pulse { animation:none; } .home-personas .home-card,.home-tools .home-tool { transition:none; } }
