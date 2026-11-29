@@ -200,8 +200,10 @@ def page(title, body, scripts=(), stamp=''):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='800' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-{body}
 {scripts_html}
+<main id="main-content" class="site-main">
+{body}
+</main>
 </body>
 </html>"""
 
