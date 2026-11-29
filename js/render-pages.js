@@ -131,21 +131,42 @@ if (page === 'exemplar.html') {
 if (page === 'pipeline.html') {
   renderShell('pipeline.html');
   const P = [
-    ['Observe', 'Task-level work context across systems, including the cross-application and legacy interactions that never appear in API logs. Declared capture surface; at-source exclusion of personal content; the work is modelled, not the person.', 'AOP-CRD: trust classes, minimisation'],
-    ['Model', 'Normalise events and stitch them into end-to-end cases: the Context Graph of Work with steps, actors, systems, decisions, exceptions and outcomes. Frequencies and evidence on every edge.', 'CASE, TASK, STEP, ACTOR, APPLICATION, DECISION, RULE, EXCEPTION, ESCALATION, OUTCOME'],
-    ['Compile', 'Mine variants with observed frequencies, extract decision rules with thresholds, identify exception and escalation patterns, attach governance bounds, version with provenance.', 'Variants, rules, thresholds, ratified status'],
-    ['Execute', 'Agents run against the AOP under a bounded-execution guardrail. Snapshot, match, authorise, execute, record, emit. Authority checked outside the model context.', 'Guardrail, budgets, scoped credentials, case record'],
+    ['Observe', 'Ground the procedure in real work', 'Capture task-level context across systems, including cross-application and legacy interactions that may not appear in API logs. Declare the capture surface, exclude personal content at source, and model the work rather than the person.', 'AOP-CRD: trust classes and minimisation', 'exemplar.html', 'Review the 5G source work', 'Context, cases, outcomes, constraints, human decisions, declared capture scope.'],
+    ['Model', 'Represent variation and decision context', 'Normalise events and stitch end-to-end cases into the Context Graph of Work: steps, actors, systems, decisions, exceptions and outcomes. Preserve frequencies and evidence on edges.', 'CASE · TASK · STEP · ACTOR · APPLICATION · DECISION · RULE · EXCEPTION · ESCALATION · OUTCOME', 'concepts.html', 'Explore AOP concepts', 'Observed variants, decision points, evidence, exceptions and outcome relationships.'],
+    ['Compile', 'Derive a versioned, governed procedure', 'Mine observed variants, derive decision rules and thresholds, identify exception and escalation patterns, attach governance bounds, and version with provenance. Validation and ratification precede use.', 'Variants · rules · thresholds · ratified status', 'specification.html', 'Inspect specification and clauses', 'Versioned AOP, rule provenance, validation diagnostics, ratification and decision-rights definitions.'],
+    ['Execute', 'Act only within delegated bounds', 'Agents execute against the AOP through an independent guardrail: snapshot, match, authorise, execute, record and emit. Authority checks remain outside model context.', 'Guardrail · budgets · scoped credentials · case record', 'replay.html', 'Replay a governed run', 'Decision trace, approvals, action record, integrity and replay evidence.'],
   ];
-  const pipe = document.getElementById('pipeline');
-  for (const [name, desc, note] of P) {
-    pipe.append(el('div', { class: 'card', style: 'margin-bottom:12px' }, [
-      el('h3', {}, [name]),
+  const root = document.getElementById('pipeline');
+  const nav = el('div', { class: 'lifecycle-stage-nav', role: 'group', 'aria-label': 'Lifecycle stages' });
+  const panel = el('div', { class: 'lifecycle-stage-panel', 'aria-live': 'polite' });
+  function showStage(index) {
+    const [name, title, desc, evidence, href, linkText, evidenceDesc] = P[index];
+    nav.querySelectorAll('button').forEach((b, i) => {
+      b.classList.toggle('active', i === index);
+      b.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+    });
+    panel.replaceChildren(
+      el('span', { class: 'pill mono' }, [String(index + 1).padStart(2, '0') + ' / 04']),
+      el('h2', {}, [name + ': ' + title]),
       el('p', {}, [desc]),
-      el('p', {}, [el('span', { class: 'pill mono' }, [note])]),
-    ]));
+      el('div', { class: 'lifecycle-evidence' }, [
+        el('h3', {}, ['What should be produced or evidenced']),
+        el('p', {}, [evidenceDesc]),
+        el('span', { class: 'pill mono' }, [evidence]),
+      ]),
+      el('a', { class: 'btn primary', href }, [linkText]),
+    );
   }
+  P.forEach(([name], index) => {
+    const button = el('button', { type: 'button', class: 'lifecycle-stage-button', 'aria-pressed': index === 0 ? 'true' : 'false', onclick: () => showStage(index) }, [
+      el('span', { class: 'lifecycle-stage-number' }, [String(index + 1).padStart(2, '0')]),
+      el('strong', {}, [name]),
+    ]);
+    nav.append(button);
+  });
+  root.append(nav, panel);
+  showStage(0);
 }
-
 if (page === 'governance.html') {
   renderShell('governance.html');
   try {

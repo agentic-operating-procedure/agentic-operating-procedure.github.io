@@ -11,12 +11,32 @@ const HIER = [
   ['6', 'Agentic Operations', 'The broader operating mode'],
 ];
 const hier = document.getElementById('hierarchy');
-const tbl = el('table', {}, [
-  el('thead', {}, [el('tr', {}, [el('th', {}, ['#']), el('th', {}, ['Concept']), el('th', {}, ['Architectural responsibility'])])]),
-  el('tbody', {}, HIER.map(([n, c, r]) => el('tr', {}, [el('td', {}, [n]), el('td', {}, [el('b', {}, [c])]), el('td', {}, [r])]))),
-]);
-hier.append(tbl, el('p', { style: 'margin-top:10px; color: var(--ink-soft); font-size:14px' },
-  ['Read top to bottom it is a discipline; read bottom to top it is a containment: the operating mode contains agents, agents run inside a harness, a harness is governed by an AOP, an AOP invokes skills.']));
+const hierarchyCards = el('div', { class: 'architecture-explorer grid cols-3' });
+const ARCH = [
+  ['Agentic Operating Engineering', 'The discipline', 'Design, develop and assure agentic operating procedures and supporting methods.', 'governance.html', 'Governance and sources'],
+  ['Agentic Operating Procedure', 'The operational specification', 'Defines intent, context, constraints, authority, capabilities, coordination, control and assurance for delegated work.', 'specification.html', 'Normative specification'],
+  ['Agent Skill', 'The reusable capability', 'Declares a bounded skill contract. Skills implement steps and do not confer authority.', 'tools.html', 'Tools workbench'],
+  ['Domain Agent Harness', 'The controlled execution environment', 'Enforces policy, identity, scope, credentials, approvals, records and other execution controls outside the model context.', 'concepts.html#trust', 'Trust architecture'],
+  ['Agent', 'The execution actor', 'Performs work by invoking declared skills under procedure and harness controls.', 'replay.html', 'Execution replay'],
+  ['Agentic Operations', 'The broader operating mode', 'An operating model in which humans and agents coordinate across governed processes and responsibilities.', 'adoption.html', 'Adoption pathway'],
+];
+for (const [n, c, r] of HIER) {
+  const match = ARCH.find(([name]) => name === c);
+  const card = el('article', { class: 'card architecture-card' }, [
+    el('span', { class: 'pill mono' }, ['Layer ' + n]),
+    el('h3', {}, [c]),
+    el('p', {}, [r]),
+    el('details', {}, [
+      el('summary', {}, ['Explore responsibility']),
+      el('p', {}, [match ? match[2] : r]),
+      el('a', { href: match ? match[3] : 'concepts.html' }, [match ? match[4] : 'Explore concepts']),
+    ]),
+  ]);
+  hierarchyCards.append(card);
+}
+hier.append(hierarchyCards, el('p', { class: 'architecture-note' }, [
+  'Read top to bottom as a discipline and design stack; read bottom to top as containment: the operating mode contains agents, agents run inside a harness, the harness enforces an AOP, and the AOP invokes skills. These relationships are explanatory, not a substitute for the normative source.'
+]));
 
 const DIMS = [
   ['Intent', 'The operational objective and desired outcome, stated as a verifiable outcome condition with an explicit scope boundary.'],
