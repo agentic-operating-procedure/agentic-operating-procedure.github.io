@@ -1,0 +1,120 @@
+{
+  "pages": [
+    {
+      "path": "index.html",
+      "title": "Home",
+      "category": "Entry point",
+      "description": "Homepage and persona journeys."
+    },
+    {
+      "path": "tools.html",
+      "title": "Tools Workbench",
+      "category": "Tools",
+      "description": "Guided catalogue of the five interactive tools."
+    },
+    {
+      "path": "concepts.html",
+      "title": "Concepts",
+      "category": "Learn",
+      "description": "Core concepts and trust architecture."
+    },
+    {
+      "path": "specification.html",
+      "title": "Specification",
+      "category": "Normative",
+      "description": "Normative clause families and schemas."
+    },
+    {
+      "path": "pipeline.html",
+      "title": "Pipeline",
+      "category": "Apply",
+      "description": "Observe, model, compile and execute lifecycle."
+    },
+    {
+      "path": "estate.html",
+      "title": "Ecosystem Explorer",
+      "category": "Discover",
+      "description": "Repository and publication inventory."
+    },
+    {
+      "path": "adoption.html",
+      "title": "Adoption",
+      "category": "Apply",
+      "description": "Adoption stages, operating modes and maturity."
+    },
+    {
+      "path": "exemplar.html",
+      "title": "5G Exemplar",
+      "category": "Demonstration",
+      "description": "Synthetic worked example and limitations."
+    },
+    {
+      "path": "governance.html",
+      "title": "Governance",
+      "category": "Govern",
+      "description": "Decision authority, CRs and findings."
+    },
+    {
+      "path": "playground.html",
+      "title": "Guardrail Playground",
+      "category": "Tool",
+      "description": "Decision testing with guardrails."
+    },
+    {
+      "path": "validator.html",
+      "title": "AOP Validator",
+      "category": "Tool",
+      "description": "Document validation."
+    },
+    {
+      "path": "visualizer.html",
+      "title": "Pipeline Visualizer",
+      "category": "Tool",
+      "description": "Lifecycle tracing."
+    },
+    {
+      "path": "ladder.html",
+      "title": "Decision-Rights Ladder",
+      "category": "Tool",
+      "description": "Authority-floor exploration."
+    },
+    {
+      "path": "replay.html",
+      "title": "Exemplar Replay",
+      "category": "Tool",
+      "description": "Case and evidence replay."
+    }
+  ],
+  "tools": [
+    {
+      "path": "playground.html",
+      "title": "Guardrail Playground",
+      "description": "Decision testing with guardrails."
+    },
+    {
+      "path": "validator.html",
+      "title": "AOP Validator",
+      "description": "Document validation."
+    },
+    {
+      "path": "visualizer.html",
+      "title": "Pipeline Visualizer",
+      "description": "Lifecycle tracing."
+    },
+    {
+      "path": "ladder.html",
+      "title": "Decision-Rights Ladder",
+      "description": "Authority-floor exploration."
+    },
+    {
+      "path": "replay.html",
+      "title": "Exemplar Replay",
+      "description": "Case and evidence replay."
+    }
+  ],
+  "reconciliation": {
+    "generated_page_count": 14,
+    "tool_count": 5,
+    "tool_destinations_are_pages": true
+  }
+}
