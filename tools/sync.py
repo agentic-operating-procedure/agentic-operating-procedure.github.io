@@ -24,9 +24,121 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent
 DATA = SITE / "data"
 ORG = "agentic-operating-procedure"
-REPOS = [".github", "aop-governance", "aop-foundations", "aop-landscape", "aop-spec",
-         "aop-architecture", "aop-context-graph", "aop-toolkit", "aop-reference-harness",
-         "aop-registry", "aop-conformance", "aop-evaluation", "aop-adoption", "aop-examples"]
+REPOSITORY_CATALOG = [
+  {
+    "slug": ".github",
+    "title": "Organisation Profile",
+    "authority": "Org Profile",
+    "group": "Front door",
+    "summary": "Organisation profile, reference architecture and community files.",
+    "url": "https://github.com/agentic-operating-procedure/.github"
+  },
+  {
+    "slug": "aop-governance",
+    "title": "Governance",
+    "authority": "Governance",
+    "group": "Governance",
+    "summary": "Decision records, change requests, findings, CR register and reviewer independence.",
+    "url": "https://github.com/agentic-operating-procedure/aop-governance"
+  },
+  {
+    "slug": "aop-foundations",
+    "title": "Foundations",
+    "authority": "Concept",
+    "group": "Foundations",
+    "summary": "Core concepts, hierarchy, glossary, principle and metamodel framing.",
+    "url": "https://github.com/agentic-operating-procedure/aop-foundations"
+  },
+  {
+    "slug": "aop-landscape",
+    "title": "Landscape",
+    "authority": "Landscape",
+    "group": "Landscape",
+    "summary": "Positioning, prior art, standards crosswalks and name-collision disambiguation.",
+    "url": "https://github.com/agentic-operating-procedure/aop-landscape"
+  },
+  {
+    "slug": "aop-spec",
+    "title": "Specification",
+    "authority": "Normative",
+    "group": "Specification",
+    "summary": "Normative model, schemas, validator, entity register and reconciliation closures.",
+    "url": "https://github.com/agentic-operating-procedure/aop-spec"
+  },
+  {
+    "slug": "aop-architecture",
+    "title": "Architecture",
+    "authority": "Architecture",
+    "group": "Architecture",
+    "summary": "Layers, trust architecture, pipeline, topologies and threat model.",
+    "url": "https://github.com/agentic-operating-procedure/aop-architecture"
+  },
+  {
+    "slug": "aop-context-graph",
+    "title": "Context Graph",
+    "authority": "Substrate",
+    "group": "Context Graph",
+    "summary": "Context Graph of Work, stitching, twin, drift and observation posture.",
+    "url": "https://github.com/agentic-operating-procedure/aop-context-graph"
+  },
+  {
+    "slug": "aop-toolkit",
+    "title": "Toolkit",
+    "authority": "Tooling",
+    "group": "Toolkit",
+    "summary": "SOP parser, variant miner, rule extractor, compiler, linter and CLI.",
+    "url": "https://github.com/agentic-operating-procedure/aop-toolkit"
+  },
+  {
+    "slug": "aop-reference-harness",
+    "title": "Reference Harness",
+    "authority": "Runtime",
+    "group": "Reference Runtime",
+    "summary": "Runtime loop, guardrail, broker, escalation, case record and replay module.",
+    "url": "https://github.com/agentic-operating-procedure/aop-reference-harness"
+  },
+  {
+    "slug": "aop-registry",
+    "title": "Registry",
+    "authority": "Registry",
+    "group": "Registry",
+    "summary": "Publication, resolution, revocation state and provenance-chain verification.",
+    "url": "https://github.com/agentic-operating-procedure/aop-registry"
+  },
+  {
+    "slug": "aop-conformance",
+    "title": "Conformance",
+    "authority": "Assurance",
+    "group": "Conformance",
+    "summary": "Profiles, must-fail fixtures, adversarial suite and certificates.",
+    "url": "https://github.com/agentic-operating-procedure/aop-conformance"
+  },
+  {
+    "slug": "aop-evaluation",
+    "title": "Evaluation",
+    "authority": "Evaluation",
+    "group": "Evaluation",
+    "summary": "Metrics, baselines, shadow mode, cohort protocol and reproducibility contract.",
+    "url": "https://github.com/agentic-operating-procedure/aop-evaluation"
+  },
+  {
+    "slug": "aop-adoption",
+    "title": "Adoption",
+    "authority": "Adoption",
+    "group": "Adoption",
+    "summary": "Playbook, maturity model, operating modes, scenarios and checklists.",
+    "url": "https://github.com/agentic-operating-procedure/aop-adoption"
+  },
+  {
+    "slug": "aop-examples",
+    "title": "Examples",
+    "authority": "Demonstration",
+    "group": "Examples",
+    "summary": "5G exemplar end to end, reproduction gate and Pi adapter.",
+    "url": "https://github.com/agentic-operating-procedure/aop-examples"
+  }
+]
+REPOS = [item["slug"] for item in REPOSITORY_CATALOG]
 WORK = Path("/tmp/aop-site-sync")
 
 def sh(*cmd):
@@ -115,6 +227,15 @@ def main():
         (DATA / "cr-register.md").write_text(t)
 
     (DATA / "versions.json").write_text(json.dumps(versions, indent=2))
+    (DATA / "ecosystem.json").write_text(json.dumps({
+        "organization": ORG,
+        "repositories": REPOSITORY_CATALOG,
+        "reconciliation": {
+            "expected_repository_count": len(REPOSITORY_CATALOG),
+            "version_inventory_count": len(versions),
+            "repository_inventory_matches_versions": sorted(item["slug"] for item in REPOSITORY_CATALOG) == sorted(versions),
+        }
+    }, indent=2))
 
     if failures:
         print("SYNC INCOMPLETE, missing:", "; ".join(failures))
