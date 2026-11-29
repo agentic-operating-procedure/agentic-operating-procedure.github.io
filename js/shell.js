@@ -18,7 +18,7 @@ export function el(tag, attrs = {}, children = []) {
 const NAV_GROUPS = [
   { label:'Explore', items:[['index.html','Home'],['concepts.html','Concepts'],['specification.html','Specification']] },
   { label:'Apply', items:[['pipeline.html','Pipeline'],['adoption.html','Adoption'],['exemplar.html','5G Exemplar']] },
-  { label:'Tools', items:[['playground.html','Guardrail Playground'],['validator.html','AOP Validator'],['visualizer.html','Pipeline Visualizer'],['ladder.html','Risk Ladder'],['replay.html','Exemplar Replay']] },
+  { label:'Tools', items:[['tools.html','Tools Workbench'],['playground.html','Guardrail Playground'],['validator.html','AOP Validator'],['visualizer.html','Pipeline Visualizer'],['ladder.html','Risk Ladder'],['replay.html','Exemplar Replay']] },
   { label:'Govern', items:[['estate.html','Estate'],['governance.html','Governance']] },
 ];
 export function renderShell(active) {
