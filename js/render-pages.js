@@ -63,49 +63,6 @@ if (page === 'specification.html') {
   }
 }
 
-if (page === 'estate.html') {
-  renderShell('estate.html');
-  versionBadges(document.getElementById('versions'));
-  const repos = [
-    ['aop-governance', 'Governance', 'Decision, change request, finding; the register; the independence layer.'],
-    ['aop-foundations', 'Concept', 'The hierarchy, the governing principle, the glossary, the non-goals, the metamodel map.'],
-    ['aop-landscape', 'Concept', 'Positioning, prior art, standards crosswalks, the name-collision disambiguation.'],
-    ['aop-spec', 'Specification', 'The normative model, schemas, validator, entity register, reconciliation closures.'],
-    ['aop-architecture', 'Architecture', 'Layers, trust architecture, pipeline, topologies, threat model T1 to T8.'],
-    ['aop-context-graph', 'Substrate', 'The Context Graph of Work, stitching, twin, drift, the observation posture.'],
-    ['aop-toolkit', 'Tooling', 'SOP parser, variant miner, rule extractor, compiler, linter, CLI.'],
-    ['aop-reference-harness', 'Runtime', 'The runtime loop, guardrail, broker, escalation, case record, the replay module.'],
-    ['aop-registry', 'Registry', 'Publication, resolution, revocation state, provenance chain verification.'],
-    ['aop-conformance', 'Assurance', 'Profiles AOP-DOC-1 and HAR-1, must-fail fixtures, the adversarial suite, certificates.'],
-    ['aop-evaluation', 'Evaluation', 'Metrics, baselines, shadow mode, the cohort protocol, the reproducibility contract.'],
-    ['aop-adoption', 'Adoption', 'The playbook, the maturity model, the operating modes, the scenarios, the checklists.'],
-    ['aop-examples', 'Demonstration', 'The 5G exemplar end to end, the reproduction gate, the Pi adapter.'],
-    ['.github', 'Front door', 'The organisation profile, the reference architecture, community files.'],
-  ];
-  const tbl = document.getElementById('repos');
-  const table = el('table', {}, [
-    el('thead', {}, [el('tr', {}, [el('th', {}, ['Repository']), el('th', {}, ['Authority']), el('th', {}, ['What it owns'])])]),
-    el('tbody', {}, repos.map(([slug, tier, desc]) => el('tr', {}, [
-      el('td', {}, [el('a', { href: `https://github.com/agentic-operating-procedure/${slug}`, target: '_blank', rel: 'noopener' }, [slug])]),
-      el('td', {}, [el('span', { class: 'pill' }, [tier])]),
-      el('td', {}, [desc]),
-    ]))),
-  ]);
-  tbl.append(table);
-
-  const cov = document.getElementById('coverage');
-  try {
-    const map = await loadData('coverage-map.json');
-    for (const r of map.coverage_map.requirements) {
-      cov.append(el('div', { class: 'card', style: 'margin-bottom:10px; display:flex; gap:14px; align-items:baseline' }, [
-        el('span', { class: `pill ${r.covered ? 'ok' : 'warn'}` }, [r.covered ? 'covered' : 'uncovered']),
-        el('span', { style: 'font-family:var(--mono); font-size:13px' }, [r.clause]),
-        el('span', { style: 'color:var(--ink-soft); font-size:13.5px' }, [r.note || (r.fixtures || []).join(', ')]),
-      ]));
-    }
-  } catch { /* data unavailable offline */ }
-}
-
 if (page === 'adoption.html') {
   renderShell('adoption.html');
   const STAGES = [
