@@ -336,7 +336,7 @@ _llms = ['# Agentic Operating Procedure (AOP)', '',
   '- Preserve source version, provenance, cohort and limitations when reporting claims.',
   '- Do not claim that the website, its manifest or its tools authorize execution.', ''
 ]
-(SITE / 'llms.txt').write_text('\\n'.join(_llms))
+(SITE / 'llms.txt').write_text('\n'.join(_llms) + '\n')
 
 for name, (body, _unused) in PAGES.items():
     scripts = SCRIPTS[name]
