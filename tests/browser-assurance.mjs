@@ -102,8 +102,7 @@ try {
   {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await page.goto(BASE_URL + '/', { waitUntil: 'networkidle' });
-    const target = page.locator('[data-tooltip]').first();
-    await target.evaluate(node => node.setAttribute('tabindex', '0'));
+    const target = page.locator('a[data-tooltip]').first();
     await page.evaluate(() => document.activeElement?.blur());
     let reachedTarget = false;
     for (let i = 0; i < 40; i += 1) {
@@ -111,10 +110,24 @@ try {
       reachedTarget = await target.evaluate(node => document.activeElement === node);
       if (reachedTarget) break;
     }
-    const tooltip = await target.evaluate(node => getComputedStyle(node, '::after').opacity);
-    const tooltipFocused = reachedTarget && Number(tooltip) > 0;
-    check(tooltipFocused, 'Homepage tooltip did not become visible when reached by keyboard Tab');
-    evidence.interactions.push({ test: 'tooltip keyboard focus', passed: tooltipFocused });
+    if (reachedTarget) {
+      await page.waitForFunction(() => {
+        const node = document.querySelector('a[data-tooltip]');
+        return node && getComputedStyle(node, '::after').visibility === 'visible'
+          && Number(getComputedStyle(node, '::after').opacity) > 0;
+      }, { timeout: 1500 }).catch(() => {});
+    }
+    const tooltip = await target.evaluate(node => ({
+      opacity: getComputedStyle(node, '::after').opacity,
+      visibility: getComputedStyle(node, '::after').visibility,
+      descriptionId: node.getAttribute('aria-describedby'),
+      description: node.getAttribute('aria-describedby')
+        ? document.getElementById(node.getAttribute('aria-describedby'))?.textContent?.trim() : '',
+    }));
+    const tooltipFocused = reachedTarget && tooltip.visibility === 'visible'
+      && Number(tooltip.opacity) > 0 && Boolean(tooltip.description);
+    check(tooltipFocused, 'Homepage tooltip must appear on keyboard focus and expose its description through aria-describedby');
+    evidence.interactions.push({ test: 'tooltip keyboard and assistive-technology description', passed: tooltipFocused, ...tooltip });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const animation = await page.locator('.home-model-pulse').evaluate(node => getComputedStyle(node).animationDuration);
     check(animation === '1e-05s' || animation === '0.00001s' || animation === '0s',
