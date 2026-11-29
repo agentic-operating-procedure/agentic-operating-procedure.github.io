@@ -10,6 +10,8 @@ export function createToolUI(root, name) {
 
   function setState(kind, message) {
     status.className = `tool-status ${kind ? 'is-' + kind : ''}`;
+    status.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+    status.setAttribute('aria-live', kind === 'error' ? 'assertive' : 'polite');
     status.textContent = message || '';
     status.hidden = !message;
   }
