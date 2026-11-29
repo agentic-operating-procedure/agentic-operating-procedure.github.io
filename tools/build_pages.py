@@ -104,16 +104,14 @@ PAGES = {
 """, ['render-pipeline']),
 
 "estate.html": ("""
-<div class="hero"><h1>The estate</h1>
-<p class="lead">Fourteen repositories, one authority each. Every repo's README states its authority in one sentence; everything is public and Apache-2.0 licensed.</p>
-<div id="versions" style="margin-top:20px; display:flex; gap:8px; flex-wrap:wrap"></div></div>
-<h2>Repositories</h2>
-<div id="repos"></div>
-<h2>Conformance coverage</h2>
-<p>The requirement-to-fixture coverage map states what is tested and, just as deliberately, what is not.</p>
-<div id="coverage"></div>
-""", ['render-estate']),
-
+<div class="hero"><span class="home-kicker">Source and publication inventory</span><h1>Explore the AOP ecosystem.</h1>
+<p class="lead">A reconciled view of the authoritative repository estate, the published website surface and its interactive tools. This site is a discovery layer. Normative authority remains with source repositories and governance records.</p>
+<div id="estate-reconciliation" class="estate-stats"></div></div>
+<section class="estate-section"><h2>Authoritative repositories</h2><p>Browse by responsibility, authority or repository name. The inventory and version projection are checked for matching repository membership.</p>
+<div class="estate-controls"><label for="estate-search">Search repositories</label><input id="estate-search" type="search" placeholder="Search by name, role, description…"><label for="estate-filter">Filter by responsibility</label><select id="estate-filter"><option value="">All responsibilities</option></select></div><div id="estate-repositories" class="grid cols-3 estate-cards"></div></section>
+<section class="estate-section"><h2>Published website inventory</h2><p>Pages and tools are counted separately. Tool destinations are a subset of the published page inventory, not additional pages.</p><div id="estate-publications" class="grid cols-3"></div></section>
+<section class="estate-section"><h2>Conformance coverage</h2><p>The requirement-to-fixture coverage map states what is tested and, just as deliberately, what is not.</p><div id="coverage"></div></section>
+""", ['render-estate-explorer']),
 "adoption.html": ("""
 <div class="hero"><h1>Adoption</h1>
 <p class="lead">The six-stage playbook, the five operating modes, the maturity model, and the organisational shift from corridor execution to exception ownership.</p></div>
@@ -216,7 +214,7 @@ SCRIPTS = {
   'concepts.html': ['js/shell.js', 'js/render-concepts.js', 'js/render-pages.js'],
   'specification.html': ['js/shell.js', 'js/render-pages.js'],
   'pipeline.html': ['js/shell.js', 'js/render-pages.js'],
-  'estate.html': ['js/shell.js', 'js/render-pages.js'],
+  'estate.html': ['js/shell.js', 'js/estate-explorer.js'],
   'adoption.html': ['js/shell.js', 'js/render-pages.js'],
   'exemplar.html': ['js/shell.js', 'js/render-pages.js'],
   'governance.html': ['js/shell.js', 'js/render-pages.js'],
@@ -226,6 +224,32 @@ SCRIPTS = {
   'ladder.html': ['js/shell.js', 'js/tool-ladder.js'],
   'replay.html': ['js/shell.js', 'js/tool-replay.js'],
 }
+
+# Generated publication inventory: derive the page list from the canonical page source.
+SITE_PAGE_META = {
+  'index.html': ('Home', 'Entry point', 'Homepage and persona journeys.'),
+  'tools.html': ('Tools Workbench', 'Tools', 'Guided catalogue of the five interactive tools.'),
+  'concepts.html': ('Concepts', 'Learn', 'Core concepts and trust architecture.'),
+  'specification.html': ('Specification', 'Normative', 'Normative clause families and schemas.'),
+  'pipeline.html': ('Pipeline', 'Apply', 'Observe, model, compile and execute lifecycle.'),
+  'estate.html': ('Ecosystem Explorer', 'Discover', 'Repository and publication inventory.'),
+  'adoption.html': ('Adoption', 'Apply', 'Adoption stages, operating modes and maturity.'),
+  'exemplar.html': ('5G Exemplar', 'Demonstration', 'Synthetic worked example and limitations.'),
+  'governance.html': ('Governance', 'Govern', 'Decision authority, CRs and findings.'),
+  'playground.html': ('Guardrail Playground', 'Tool', 'Decision testing with guardrails.'),
+  'validator.html': ('AOP Validator', 'Tool', 'Document validation.'),
+  'visualizer.html': ('Pipeline Visualizer', 'Tool', 'Lifecycle tracing.'),
+  'ladder.html': ('Decision-Rights Ladder', 'Tool', 'Authority-floor exploration.'),
+  'replay.html': ('Exemplar Replay', 'Tool', 'Case and evidence replay.'),
+}
+(DATA / 'site-inventory.json').write_text(json.dumps({
+  'pages': [{'path': name, 'title': SITE_PAGE_META[name][0], 'category': SITE_PAGE_META[name][1],
+             'description': SITE_PAGE_META[name][2]} for name in PAGES],
+  'tools': [{'path': name, 'title': SITE_PAGE_META[name][0], 'description': SITE_PAGE_META[name][2]}
+            for name in ('playground.html','validator.html','visualizer.html','ladder.html','replay.html')],
+  'reconciliation': {'generated_page_count': len(PAGES), 'tool_count': 5,
+                     'tool_destinations_are_pages': all(name in PAGES for name in ('playground.html','validator.html','visualizer.html','ladder.html','replay.html'))}
+}, indent=2))
 
 for name, (body, _unused) in PAGES.items():
     scripts = SCRIPTS[name]
