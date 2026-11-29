@@ -1,8 +1,12 @@
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 import axe from 'axe-core';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const BASE_URL = process.env.AOP_BASE_URL || 'http://127.0.0.1:8765';
+const BROWSER_NAME = process.env.AOP_BROWSER || 'chromium';
+const BROWSERS = { chromium, firefox, webkit };
+const browserType = BROWSERS[BROWSER_NAME];
+if (!browserType) throw new Error(`Unsupported AOP_BROWSER: ${BROWSER_NAME}`);
 const PAGES = [
   { path: '/', name: 'Home', tool: false },
   { path: '/playground.html', name: 'Guardrail Playground', tool: true },
@@ -16,7 +20,7 @@ const VIEWPORTS = [
   { name: 'tablet', width: 768, height: 1024 },
   { name: 'desktop', width: 1440, height: 1000 },
 ];
-const evidence = { baseUrl: BASE_URL, pages: [], interactions: [], accessibility: [], errors: [] };
+const evidence = { browser: BROWSER_NAME, baseUrl: BASE_URL, pages: [], interactions: [], accessibility: [], errors: [] };
 const failures = [];
 let fatalError = null;
 
@@ -25,7 +29,8 @@ function check(condition, message) {
 }
 
 await mkdir('artifacts', { recursive: true });
-const browser = await chromium.launch({ headless: true });
+const browser = await browserType.launch({ headless: true });
+evidence.browserVersion = browser.version();
 try {
   for (const pageSpec of PAGES) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
@@ -201,7 +206,7 @@ try {
   failures.push(`Browser assurance runner aborted: ${fatalError.message}`);
 } finally {
   await browser.close();
-  await writeFile('artifacts/browser-assurance.json', JSON.stringify(evidence, null, 2) + '\n');
+  await writeFile(`artifacts/browser-assurance-${BROWSER_NAME}.json`, JSON.stringify(evidence, null, 2) + '\n');
 }
 const serious = evidence.accessibility.flatMap(a => a.violations.filter(v => v.impact === 'serious').map(v => ({ page: a.page, id: v.id, nodes: v.nodes.length })));
 console.log(JSON.stringify({ pages: evidence.pages.length, interactions: evidence.interactions, criticalAccessibilityViolations: evidence.accessibility.reduce((n, a) => n + a.violations.filter(v => v.impact === 'critical').length, 0), seriousAccessibilityFindings: serious, failures }, null, 2));
