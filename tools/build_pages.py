@@ -251,6 +251,93 @@ SITE_PAGE_META = {
                      'tool_destinations_are_pages': all(name in PAGES for name in ('playground.html','validator.html','visualizer.html','ladder.html','replay.html'))}
 }, indent=2))
 
+
+# Machine-readable agent discovery and resource manifest.
+import json as _json
+from datetime import date as _date
+_ecosystem = _json.loads((DATA / 'ecosystem.json').read_text()) if (DATA / 'ecosystem.json').exists() else {'organization': 'agentic-operating-procedure', 'repositories': []}
+_versions = _json.loads((DATA / 'versions.json').read_text()) if (DATA / 'versions.json').exists() else {}
+_site_inventory = {
+    'pages': [{'path': name, 'title': SITE_PAGE_META[name][0], 'category': SITE_PAGE_META[name][1],
+               'description': SITE_PAGE_META[name][2]} for name in PAGES],
+    'tools': [{'path': name, 'title': SITE_PAGE_META[name][0], 'description': SITE_PAGE_META[name][2]}
+              for name in ('playground.html','validator.html','visualizer.html','ladder.html','replay.html')],
+}
+_tool_descriptions = {
+    'playground.html': {'id': 'guardrail-playground', 'purpose': 'Explore proposed actions, context facts and guardrail dispositions.', 'limitations': 'Educational browser simulation; not a production execution service.'},
+    'validator.html': {'id': 'aop-validator', 'purpose': 'Validate example AOP documents against the available schemas and rules.', 'limitations': 'Site validator scope is limited to the schemas and rules shipped with this release.'},
+    'visualizer.html': {'id': 'pipeline-visualizer', 'purpose': 'Explore lifecycle data and synthetic exemplar decisions.', 'limitations': 'Demonstration data; does not observe live operational systems.'},
+    'ladder.html': {'id': 'decision-rights-ladder', 'purpose': 'Explore minimum authority class from declared risk-axis assessments.', 'limitations': 'Interactive aid; normative authority is defined by source specification.'},
+    'replay.html': {'id': 'exemplar-replay', 'purpose': 'Inspect a synthetic governed execution and evidence trail.', 'limitations': 'Synthetic exemplar; not a production runtime or operational evidence.'},
+}
+_agent_manifest = {
+  'manifest_version': '1.0.0',
+  'generated_at': _date.today().isoformat(),
+  'name': 'Agentic Operating Procedure (AOP) public discovery manifest',
+  'organization': _ecosystem.get('organization', 'agentic-operating-procedure'),
+  'description': 'Discovery index for human- and agent-readable AOP resources. The website is a secondary discovery and learning layer; source repositories and governance records retain authority.',
+  'discovery': {
+    'manifest': '/agent-discovery.json',
+    'llms_txt': '/llms.txt',
+    'site_inventory': '/data/site-inventory.json',
+    'repository_inventory': '/data/ecosystem.json',
+    'version_projection': '/data/versions.json',
+  },
+  'authority_policy': {
+    'normative': 'The aop-spec repository and its versioned releases.',
+    'governance': 'The aop-governance repository, accepted decision records and change-request disposition.',
+    'repository_authority': 'Each repository has the authority role declared in repository_inventory.',
+    'website': 'Secondary discovery and explanation only; not normative and not an execution authority.',
+    'tools': 'Browser tools are educational/validation aids. They do not provide production execution or grant authority.',
+    'agent_rule': 'Do not infer normative authority, permission to execute, or production readiness from a website page, tool result, version badge or manifest entry.',
+  },
+  'source_repositories': [
+    {**repo, 'version': _versions.get(repo['slug'], {}).get('version'),
+     'head': _versions.get(repo['slug'], {}).get('head'),
+     'pushed': _versions.get(repo['slug'], {}).get('pushed')}
+    for repo in _ecosystem.get('repositories', [])
+  ],
+  'pages': _site_inventory['pages'],
+  'tools': [
+    {**page, **_tool_descriptions.get(page['path'], {})}
+    for page in _site_inventory['tools']
+  ],
+  'reconciliation': {
+    'repository_count': len(_ecosystem.get('repositories', [])),
+    'version_projection_count': len(_versions),
+    'repository_inventory_matches_versions': _ecosystem.get('reconciliation', {}).get('repository_inventory_matches_versions', False),
+    'page_count': len(_site_inventory['pages']),
+    'tool_count': len(_site_inventory['tools']),
+    'tool_destinations_are_pages': all(tool['path'] in {p['path'] for p in _site_inventory['pages']} for tool in _site_inventory['tools']),
+  }
+}
+(DATA / 'site-inventory.json').write_text(_json.dumps(_site_inventory, indent=2))
+(SITE / 'agent-discovery.json').write_text(_json.dumps(_agent_manifest, indent=2))
+_llms = ['# Agentic Operating Procedure (AOP)', '',
+  '> AOP is a framework for specifying, governing, executing and assuring delegated work by agents. This site is a discovery and learning layer; normative authority remains in the source repositories and governance records.', '',
+  '## Discovery and source authority', '',
+  '- [Agent discovery manifest](agent-discovery.json): machine-readable resources, repository roles, tools and limitations.',
+  '- [Repository inventory](data/ecosystem.json): source repository catalogue.',
+  '- [Version projection](data/versions.json): versions and source commit snapshots.',
+  '- [Site inventory](data/site-inventory.json): published pages and browser tools.',
+  '- [Governance](https://github.com/agentic-operating-procedure/aop-governance): accepted decisions, CRs and findings.',
+  '- [Normative specification](https://github.com/agentic-operating-procedure/aop-spec): authoritative AOP specification and schemas.', '',
+  '## Key learning resources', '',
+  '- [Concepts](concepts.html): concepts, hierarchy and trust architecture.',
+  '- [Specification](specification.html): clause families and schema overview.',
+  '- [Pipeline](pipeline.html): observe, model, compile and execute.',
+  '- [Adoption](adoption.html): adoption stages and operating modes.',
+  '- [5G exemplar](exemplar.html): synthetic worked example and limitations.',
+  '- [Tools Workbench](tools.html): browser tools and their scope.', '',
+  '## Agent operating boundaries', '',
+  '- Use the manifest to discover resources, not to infer permission or authority.',
+  '- Verify normative claims against the specification repository and governance decisions.',
+  '- Treat browser tools and exemplar data as educational or validation aids, not production services or live operational evidence.',
+  '- Preserve source version, provenance, cohort and limitations when reporting claims.',
+  '- Do not claim that the website, its manifest or its tools authorize execution.', ''
+]
+(SITE / 'llms.txt').write_text('\\n'.join(_llms))
+
 for name, (body, _unused) in PAGES.items():
     scripts = SCRIPTS[name]
     title = name.replace('.html', '').replace('-', ' ').capitalize()
