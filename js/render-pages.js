@@ -5,6 +5,13 @@ const page = location.pathname.split('/').pop() || 'index.html';
 
 if (page === 'index.html') {
   renderShell('index.html');
+  // Keep tooltip descriptions available to assistive technology as well as sighted pointer/keyboard users.
+  document.querySelectorAll('[data-tooltip]').forEach((target, index) => {
+    const descriptionId = `tooltip-description-${index + 1}`;
+    const description = el('span', { id: descriptionId, class: 'a11y-tooltip-description' }, [target.getAttribute('data-tooltip')]);
+    target.setAttribute('aria-describedby', descriptionId);
+    target.append(description);
+  });
   versionBadges(document.getElementById('versions'));
 }
 
