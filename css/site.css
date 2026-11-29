@@ -193,3 +193,28 @@ input, textarea, select, button { font:inherit; }
 
 /* CR-047 PR4 ecosystem explorer */
 .estate-section{margin:40px 0 56px}.estate-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}.estate-stat{display:flex;flex-direction:column;gap:4px}.estate-stat strong{font-size:32px;line-height:1.1}.estate-stat span{font-weight:700}.estate-stat small{color:var(--ink-soft)}.estate-status{grid-column:1/-1;padding:12px 14px;border-radius:10px;font-weight:700}.estate-status.ok{background:var(--accent-soft);color:var(--accent-ink)}.estate-status.warn{background:#fff4df;color:#825400}.estate-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;max-width:740px;margin:18px 0}.estate-controls label{font-size:13px;font-weight:700}.estate-controls input,.estate-controls select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0}.estate-cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.estate-repo,.estate-page-card{display:flex;flex-direction:column}.estate-card-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.estate-version{font-size:11px;color:var(--ink-soft)}.estate-repo h3,.estate-page-card h3{margin:12px 0 4px}.estate-repo-slug{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}.estate-repo p,.estate-page-card p{flex:1}.estate-meta{color:var(--ink-soft);font-size:12px;margin:10px 0}.estate-coverage-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:10px}.estate-coverage-row span:last-child{flex:1;color:var(--ink-soft);font-size:13px}.estate-empty{color:var(--ink-soft)}@media(max-width:600px){.estate-controls{grid-template-columns:1fr}.estate-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* CR-047 PR5: lifecycle and architecture explorers */
+.lifecycle-explorer { margin: 18px 0 22px; }
+.lifecycle-stage-nav { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
+.lifecycle-stage-button { display:flex; align-items:center; gap:10px; text-align:left; padding:14px; border:1px solid var(--line); border-radius:var(--radius); background:var(--paper); color:var(--ink); cursor:pointer; font:inherit; }
+.lifecycle-stage-button:hover, .lifecycle-stage-button.active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink); }
+.lifecycle-stage-number { font-family:var(--mono); color:var(--ink-faint); font-size:12px; }
+.lifecycle-stage-panel { min-height: 280px; border:1px solid var(--line); border-radius:var(--radius-lg); padding:24px; box-shadow:var(--shadow); }
+.lifecycle-stage-panel h2 { margin-top:14px; }
+.lifecycle-evidence { border-top:1px solid var(--line); margin:22px 0; padding-top:12px; }
+.lifecycle-evidence h3 { margin:0; font-size:15px; }
+.lifecycle-support { margin:24px 0; }
+.architecture-explorer { margin-top:14px; }
+.architecture-card h3 { margin-top:14px; }
+.architecture-card details { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+.architecture-card summary { cursor:pointer; font-weight:600; }
+.architecture-note { margin-top:14px; color:var(--ink-soft); font-size:14px; }
+@media (max-width: 720px) {
+  .lifecycle-stage-nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .lifecycle-stage-panel { padding:18px; }
+}
+@media (max-width: 420px) {
+  .lifecycle-stage-nav { grid-template-columns: 1fr; }
+}
