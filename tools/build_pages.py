@@ -106,7 +106,7 @@ PAGES = {
 "estate.html": ("""
 <div class="hero"><span class="home-kicker">Source and publication inventory</span><h1>Explore the AOP ecosystem.</h1>
 <p class="lead">A reconciled view of the authoritative repository estate, the published website surface and its interactive tools. This site is a discovery layer. Normative authority remains with source repositories and governance records.</p>
-<div id="estate-reconciliation" class="estate-stats"></div></div>
+<div id="versions" style="margin-top:20px; display:flex; gap:8px; flex-wrap:wrap"></div><div id="estate-reconciliation" class="estate-stats"></div></div>
 <section class="estate-section"><h2>Authoritative repositories</h2><p>Browse by responsibility, authority or repository name. The inventory and version projection are checked for matching repository membership.</p>
 <div class="estate-controls"><label for="estate-search">Search repositories</label><input id="estate-search" type="search" placeholder="Search by name, role, description…"><label for="estate-filter">Filter by responsibility</label><select id="estate-filter"><option value="">All responsibilities</option></select></div><div id="estate-repositories" class="grid cols-3 estate-cards"></div></section>
 <section class="estate-section"><h2>Published website inventory</h2><p>Pages and tools are counted separately. Tool destinations are a subset of the published page inventory, not additional pages.</p><div id="estate-publications" class="grid cols-3"></div></section>
