@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Operations — Circuit Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sheet: #e7eef5; --paper: #f4f8fb; --ink: #15263c; --muted: #4a6278;
+      --faint: #6d8296; --line: #8aa3b8; --signal: #0b8e99; --frame: #c5d3e0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--sheet); color: var(--ink); font-family: "IBM Plex Sans", sans-serif; }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+    .page { max-width: 1240px; margin: 0 auto; padding: 20px 24px 48px; }
+    header { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--frame); }
+    .brand { display: flex; gap: 12px; align-items: center; color: inherit; text-decoration: none; }
+    .die { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--ink); background: var(--paper); font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+    .brand strong { display: block; font-size: 15px; }
+    .brand small, .eyebrow { color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.04em; }
+    .github { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+    h1 { margin: 18px 0 6px; font-size: 28px; letter-spacing: -0.03em; }
+    .lede { margin: 0 0 16px; max-width: 68ch; color: #2c4662; }
+    .toolbar { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+    .filters, .zoom { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .filters button, .zoom button {
+      border: 1px solid var(--frame); background: transparent; color: var(--ink);
+      padding: 6px 10px; font-size: 13px;
+    }
+    .filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .zoom output { min-width: 3.2em; text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+    .layout { display: grid; grid-template-columns: 1fr 280px; gap: 16px; align-items: start; }
+    .viewport { overflow: auto; border: 1px solid var(--frame); background:
+      radial-gradient(circle, #c5d4e2 0.6px, transparent 0.7px) 0 0 / 16px 16px, var(--paper);
+      min-height: 420px; }
+    .stage { position: relative; transform-origin: 0 0; }
+    svg.sheet { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .trace { fill: none; stroke: #7e98ae; stroke-width: 1.4; }
+    .trace.hot { stroke: var(--signal); stroke-width: 2; }
+    .trace.held { stroke: #3d7f86; }
+    .trace.dim { opacity: 0.25; }
+    .pulse { fill: var(--signal); }
+    .pkg {
+      position: absolute; margin: 0; padding: 8px 10px; text-align: left;
+      background: rgba(244,248,251,0.94); border: 1px solid #3d5e7c; color: inherit;
+      display: flex; flex-direction: column; gap: 2px; overflow: hidden;
+    }
+    .pkg.cpu { background: #15263c; color: #f4f8fb; border-color: #15263c; }
+    .pkg.hot { border-color: var(--signal); box-shadow: inset 0 0 0 1px var(--signal); }
+    .pkg.dim { opacity: 0.38; }
+    .pkg .meta { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 10px; color: var(--faint); }
+    .pkg.cpu .meta { color: #9eb4c8; }
+    .pkg strong { font-size: 14px; letter-spacing: -0.02em; }
+    .pkg small { color: var(--muted); font-size: 11px; }
+    .pkg.cpu small { color: #c5d3e0; }
+    .pins { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 4px; }
+    .pins span { font-family: "IBM Plex Mono", monospace; font-size: 10px; color: var(--muted); }
+    .detail, .life { border: 1px solid var(--frame); background: var(--paper); padding: 14px; }
+    .detail .kicker { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--signal); }
+    .detail h2 { margin: 6px 0; font-size: 18px; letter-spacing: -0.02em; }
+    .detail p { margin: 0 0 10px; color: #2c4662; font-size: 14px; }
+    .detail a, .life a { display: block; color: var(--ink); text-decoration: none; border-top: 1px solid var(--frame); padding: 7px 0; font-size: 13px; }
+    .detail a span, .life small { color: var(--faint); font-family: "IBM Plex Mono", monospace; font-size: 10px; }
+    .life { margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0; }
+    .life a { padding: 12px 14px; }
+    .life strong { display: block; }
+    .stacked { display: none; }
+    .card { border: 1px solid var(--frame); background: var(--paper); margin: 0 0 8px; }
+    .card > button { width: 100%; text-align: left; background: transparent; border: 0; padding: 12px; color: inherit; }
+    .card .body { padding: 0 12px 12px; }
+    .card a { display: block; padding: 6px 0; color: var(--ink); border-top: 1px solid var(--frame); text-decoration: none; font-size: 14px; }
+    footer { margin-top: 18px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .viewport, .zoom { display: none; }
+      .stacked { display: block; }
+      .life { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <a class="brand" href="https://agentic-operation.github.io/">
+        <span class="die">AO</span>
+        <span><strong>Agentic Operations</strong><small>AO-SCH-001 · CIRCUIT MAP</small></span>
+      </a>
+      <a class="github" href="https://github.com/Agentic-Operation">GitHub</a>
+    </header>
+    <p class="eyebrow">INTERACTIVE SYSTEM MAP · SIX CONNECTED DOMAINS</p>
+    <h1>Explore the operating model</h1>
+    <p class="lede">Agentic Operations is the CPU. Six circuit domains connect enterprise goals, agent standards, execution, governance, methods and shared knowledge. This page is a rendering of that map. It is not AOP normative content.</p>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter system map by domain" id="filters"></div>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+        <output id="zoom-level">80%</output>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-reset">Reset</button>
+      </div>
+    </div>
+    <div class="layout">
+      <div>
+        <div class="viewport" id="viewport" tabindex="0">
+          <div class="stage" id="stage"></div>
+        </div>
+        <div class="stacked" id="stacked"></div>
+      </div>
+      <aside class="detail" id="detail" aria-live="polite"></aside>
+    </div>
+    <nav class="life" id="life" aria-label="Lifecycle"></nav>
+    <footer>Rendered from the Agentic Operations operating model. AOP site pages are unchanged.</footer>
+  </main>
+  <script type="application/json" id="model">{"sheet":{"w":1200,"h":668},"filters":[{"id":"all","label":"All domains"},{"id":"enterprise","label":"Enterprise"},{"id":"standards","label":"Standards"},{"id":"services","label":"Services"},{"id":"governance","label":"Governance"},{"id":"methodology","label":"Methods"},{"id":"repos","label":"Repositories"}],"neighbors":{"cpu":{"ArrowUp":"enterprise","ArrowLeft":"engineering","ArrowRight":"governance","ArrowDown":"transformation"},"enterprise":{"ArrowDown":"engineering","ArrowRight":"management"},"management":{"ArrowLeft":"enterprise","ArrowDown":"governance"},"engineering":{"ArrowUp":"enterprise","ArrowRight":"cpu","ArrowDown":"transformation"},"governance":{"ArrowUp":"management","ArrowLeft":"cpu","ArrowDown":"ecosystem"},"transformation":{"ArrowUp":"engineering","ArrowRight":"ecosystem"},"ecosystem":{"ArrowLeft":"transformation","ArrowUp":"governance"}},"lifecycle":[{"step":"01","verb":"Define","title":"Profile","detail":"Purpose · identity · authority","href":"https://agentic-operation.github.io/specs/spec-443/"},{"step":"02","verb":"Onboard","title":"Bootstrap","detail":"Models · tools · environment","href":"https://agentic-operation.github.io/specs/spec-444/"},{"step":"03","verb":"Discover","title":"Agent card","detail":"Publish · find · verify","href":"https://agentic-operation.github.io/specs/spec-445/"},{"step":"04","verb":"Operate","title":"Runtime","detail":"Coordinate · administer","href":"https://agentic-operation.github.io/services/"}],"nodes":[{"id":"cpu","ref":"U0","part":"AO-CPU","index":"00","title":"Agentic Operations","subtitle":"People + agents","domain":"cpu","kicker":"CENTRAL PROCESSING UNIT · U0","detailTitle":"Agentic Operations","copy":"Agentic Operations is the CPU. Six circuit domains connect enterprise goals, agent standards, execution, governance, methods and shared knowledge.","net":"VCC","box":{"x":450,"y":200,"w":300,"h":168},"links":[{"pin":"About","label":"About the organization","href":"https://agentic-operation.github.io/about/","kind":"Page"},{"pin":"Knowledge","label":"Documentation hub","href":"https://agentic-operation.github.io/docs-hub/","kind":"Guide"},{"pin":"Organization","label":"Agentic-Operation repositories","href":"https://github.com/Agentic-Operation","kind":"Repo"},{"pin":"Triad","label":"Triad overview","href":"https://agentic-operation.github.io/specs/triad/","kind":"Spec"}],"route":null},{"id":"enterprise","ref":"U1","part":"ENT-MODEL","index":"01","title":"Enterprise operating model","subtitle":"Outcomes · capabilities · decision rights","domain":"enterprise","kicker":"DOMAIN 01 · ENTERPRISE MODEL","detailTitle":"Outcomes, capabilities and decision rights","copy":"Start with the work to be done and how value is created across a coordinated human and non-human workforce.","net":"BUS_ENT","box":{"x":20,"y":16,"w":300,"h":140},"links":[{"pin":"Evaluators","label":"Evaluator and leadership path","href":"https://agentic-operation.github.io/personas/evaluators/","kind":"Page"},{"pin":"Foundations","label":"Operating model foundations","href":"https://agentic-operation.github.io/about/","kind":"Guide"}],"route":{"d":"M 530 200 V 178 H 170 V 156","joints":[{"x":530,"y":178},{"x":170,"y":178}],"label":{"x":350,"y":170},"from":{"x":530,"y":200}}},{"id":"management","ref":"U2","part":"AGT-MGMT","index":"02","title":"Agent management","subtitle":"Identity · onboarding · discovery","domain":"standards","kicker":"DOMAIN 02 · AGENT MANAGEMENT","detailTitle":"Define, onboard and discover agents","copy":"The agent triad connects a profile, its bootstrap configuration and its discoverable card.","net":"BUS_AGT","box":{"x":880,"y":16,"w":300,"h":164},"links":[{"pin":"Triad","label":"Triad overview","href":"https://agentic-operation.github.io/specs/triad/","kind":"Spec"},{"pin":"Spec-443","label":"Spec-443 · Define","href":"https://agentic-operation.github.io/specs/spec-443/","kind":"Spec"},{"pin":"Spec-444","label":"Spec-444 · Onboard","href":"https://agentic-operation.github.io/specs/spec-444/","kind":"Spec"},{"pin":"Spec-445","label":"Spec-445 · Source","href":"https://agentic-operation.github.io/specs/spec-445/","kind":"Spec"}],"route":{"d":"M 670 200 V 190 H 1030 V 180","joints":[{"x":670,"y":190},{"x":1030,"y":190}],"label":{"x":850,"y":182},"from":{"x":670,"y":200}}},{"id":"engineering","ref":"U3","part":"ENG-EXEC","index":"03","title":"Engineering & execution","subtitle":"Procedures · skills · orchestration","domain":"services","kicker":"DOMAIN 03 · ENGINEERING & EXECUTION","detailTitle":"Connect procedures with runtime services","copy":"Explore orchestration, model and tool dependencies, and runtime services that coordinate authorized work.","net":"BUS_ENG","box":{"x":20,"y":218,"w":276,"h":132},"links":[{"pin":"Runtime","label":"Runtime services","href":"https://agentic-operation.github.io/services/","kind":"Guide"},{"pin":"AOP","label":"Agentic Operating Procedure relationship","href":"https://agentic-operation.github.io/about/#relationship-with-agentic-operating-procedure-aop","kind":"Page"}],"route":{"d":"M 450 284 H 296","joints":[],"label":{"x":373,"y":274},"from":{"x":450,"y":284}}},{"id":"governance","ref":"U4","part":"GOV-ASR","index":"04","title":"Governance & assurance","subtitle":"Trust · conformance · evidence","domain":"governance","kicker":"DOMAIN 04 · GOVERNANCE & ASSURANCE","detailTitle":"Bound authority and retain evidence","copy":"Identity, delegated authority, policy, conformance and operational evidence work together across the lifecycle.","net":"BUS_GOV","box":{"x":904,"y":210,"w":276,"h":148},"links":[{"pin":"Accountability","label":"Governance and accountability","href":"https://agentic-operation.github.io/personas/evaluators/","kind":"Guide"},{"pin":"Runtime","label":"Runtime services","href":"https://agentic-operation.github.io/services/","kind":"Page"},{"pin":"About","label":"About the organization","href":"https://agentic-operation.github.io/about/","kind":"Page"}],"route":{"d":"M 750 284 H 904","joints":[],"label":{"x":827,"y":274},"from":{"x":750,"y":284}}},{"id":"transformation","ref":"U5","part":"XFM-MTH","index":"05","title":"Transformation & methods","subtitle":"Assess · design · adopt · improve","domain":"methodology","kicker":"DOMAIN 05 · TRANSFORMATION & METHODS","detailTitle":"Assess, design, adopt and improve","copy":"Use the role journeys and knowledge hub to connect evaluation, architecture guidance and adoption material.","net":"BUS_XFM","box":{"x":20,"y":446,"w":320,"h":148},"links":[{"pin":"Evaluators","label":"Evaluator and leadership path","href":"https://agentic-operation.github.io/personas/evaluators/","kind":"Page"},{"pin":"Docs hub","label":"Documentation hub","href":"https://agentic-operation.github.io/docs-hub/","kind":"Guide"}],"route":{"d":"M 530 368 V 400 H 180 V 446","joints":[{"x":530,"y":400},{"x":180,"y":400}],"label":{"x":355,"y":392},"from":{"x":530,"y":368}}},{"id":"ecosystem","ref":"U6","part":"ECO-MEM","index":"06","title":"Ecosystem & knowledge","subtitle":"Standards · services · repositories","domain":"repos","kicker":"DOMAIN 06 · ECOSYSTEM & KNOWLEDGE","detailTitle":"Explore standards, repositories and assets","copy":"Browse the organization’s standards, reference services, validators and supporting knowledge in context. All twelve public repositories are listed on this memory map.","net":"BUS_ECO","box":{"x":688,"y":418,"w":492,"h":208},"links":[{"pin":"Docs hub","label":"Documentation hub","href":"https://agentic-operation.github.io/docs-hub/","kind":"Guide"},{"pin":"Org repos","label":"Agentic-Operation repositories","href":"https://github.com/Agentic-Operation","kind":"Repo"},{"pin":"Pages","label":"GitHub Pages source repository","href":"https://github.com/Agentic-Operation/Agentic-Operation.github.io","kind":"Repo"},{"pin":".github","label":".github — standards index","href":"https://github.com/Agentic-Operation/.github","kind":"Repo"},{"pin":"Std docs","label":"agent-standard-docs","href":"https://github.com/Agentic-Operation/agent-standard-docs","kind":"Repo"},{"pin":"Profile","label":"agent-profile-management","href":"https://github.com/Agentic-Operation/agent-profile-management","kind":"Repo"},{"pin":"Bootstrap","label":"agent-bootstrap-management","href":"https://github.com/Agentic-Operation/agent-bootstrap-management","kind":"Repo"},{"pin":"Discovery","label":"agent-discovery-card","href":"https://github.com/Agentic-Operation/agent-discovery-card","kind":"Repo"},{"pin":"Registry","label":"agent-registry","href":"https://github.com/Agentic-Operation/agent-registry","kind":"Repo"},{"pin":"Models","label":"model-authority","href":"https://github.com/Agentic-Operation/model-authority","kind":"Repo"},{"pin":"Rollout","label":"agent-rollout-controller","href":"https://github.com/Agentic-Operation/agent-rollout-controller","kind":"Repo"},{"pin":"Orchestrator","label":"agent-orchestrator","href":"https://github.com/Agentic-Operation/agent-orchestrator","kind":"Repo"},{"pin":"MCP tools","label":"tool-mcp-manager","href":"https://github.com/Agentic-Operation/tool-mcp-manager","kind":"Repo"},{"pin":"Conformance","label":"agent-conformance","href":"https://github.com/Agentic-Operation/agent-conformance","kind":"Repo"}],"route":{"d":"M 670 368 V 394 H 934 V 418","joints":[{"x":670,"y":394},{"x":934,"y":394}],"label":{"x":802,"y":386},"from":{"x":670,"y":368}}}]}</script>
+  <script>
+    const model = JSON.parse(document.getElementById("model").textContent);
+    const nodes = model.nodes;
+    const byId = Object.fromEntries(nodes.map((node) => [node.id, node]));
+    let selected = "enterprise";
+    let preview = null;
+    let filter = "all";
+    let scale = 0.8;
+    const stage = document.getElementById("stage");
+    const detail = document.getElementById("detail");
+    const filters = document.getElementById("filters");
+    const stacked = document.getElementById("stacked");
+    const life = document.getElementById("life");
+
+    function visible(id) {
+      if (id === "cpu" || filter === "all") return true;
+      return byId[id].domain === filter;
+    }
+    function shownId() {
+      return preview && visible(preview) ? preview : selected;
+    }
+
+    model.filters.forEach((item) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = item.label;
+      button.dataset.filter = item.id;
+      button.setAttribute("aria-pressed", item.id === "all" ? "true" : "false");
+      button.addEventListener("click", () => {
+        filter = item.id;
+        preview = null;
+        if (!visible(selected)) {
+          const next = nodes.find((node) => node.id !== "cpu" && visible(node.id));
+          if (next) selected = next.id;
+        }
+        filters.querySelectorAll("button").forEach((candidate) => {
+          candidate.setAttribute("aria-pressed", String(candidate.dataset.filter === filter));
+        });
+        draw();
+      });
+      filters.append(button);
+    });
+
+    model.lifecycle.forEach((step) => {
+      const link = document.createElement("a");
+      link.href = step.href;
+      link.innerHTML = "<small>" + step.step + " · " + step.verb + "</small><strong>" + step.title + "</strong><span>" + step.detail + "</span>";
+      life.append(link);
+    });
+
+    function traceClass(id) {
+      if (!visible(id)) return "trace dim";
+      if (preview === id) return "trace hot";
+      if (selected === id && !preview) return "trace hot";
+      if (selected === id) return "trace held";
+      return "trace";
+    }
+
+    function draw() {
+      const w = model.sheet.w;
+      const h = model.sheet.h;
+      stage.style.width = w + "px";
+      stage.style.height = h + "px";
+      stage.style.transform = "scale(" + scale + ")";
+      stage.parentElement.style.height = Math.round(h * scale) + "px";
+      document.getElementById("zoom-level").textContent = Math.round(scale * 100) + "%";
+      const paths = nodes.filter((node) => node.route).map((node) => {
+        const cls = traceClass(node.id);
+        const motion = cls.includes("dim") ? "" : `
+          <circle class="pulse" r="2.4"><animateMotion dur="2.8s" repeatCount="indefinite" path="${node.route.d}"></animateMotion></circle>
+          <circle class="pulse" r="2.4"><animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="${node.route.d}"></animateMotion></circle>`;
+        const joints = (node.route.joints || []).map((point) => `<circle cx="${point.x}" cy="${point.y}" r="2.2" fill="#3d5e7c"></circle>`).join("");
+        return `<path id="bus-${node.id}" class="${cls}" d="${node.route.d}"></path>${joints}${motion}
+          <text x="${node.route.label.x}" y="${node.route.label.y}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4a6278">${node.net}</text>`;
+      }).join("");
+      const pkgs = nodes.map((node) => {
+        const hot = preview === node.id || (selected === node.id && !preview);
+        const dim = !visible(node.id);
+        const pins = node.links.slice(0, node.id === "ecosystem" ? 8 : 6).map((link, index) => `<span>P${index + 1} ${link.pin}</span>`).join("");
+        return `<button class="pkg ${node.id === "cpu" ? "cpu" : ""} ${hot ? "hot" : ""} ${dim ? "dim" : ""}" type="button" data-id="${node.id}" style="left:${node.box.x}px;top:${node.box.y}px;width:${node.box.w}px;height:${node.box.h}px" aria-pressed="${selected === node.id}">
+          <span class="meta"><span>${node.ref}</span><span>${node.part}</span><span>${node.index}</span></span>
+          <strong>${node.title}</strong>
+          <small>${node.subtitle}</small>
+          <span class="pins">${pins}</span>
+        </button>`;
+      }).join("");
+      stage.innerHTML = `<svg class="sheet" viewBox="0 0 ${w} ${h}" aria-hidden="true">${paths}</svg>${pkgs}`;
+      stage.querySelectorAll(".pkg").forEach((button) => {
+        const id = button.dataset.id;
+        button.addEventListener("mouseenter", () => { preview = id; paintState(); });
+        button.addEventListener("mouseleave", () => { preview = null; paintState(); });
+        button.addEventListener("focus", () => { preview = id; paintState(); });
+        button.addEventListener("blur", () => { preview = null; paintState(); });
+        button.addEventListener("click", () => { selected = id; preview = null; draw(); });
+        button.addEventListener("keydown", (event) => {
+          const next = (model.neighbors[id] || {})[event.key];
+          if (!next || !visible(next)) return;
+          event.preventDefault();
+          stage.querySelector('[data-id="' + next + '"]')?.focus();
+        });
+      });
+      const current = byId[shownId()];
+      detail.innerHTML = `<div class="kicker">${current.kicker}</div><h2>${current.detailTitle}</h2><p>${current.copy}</p>` +
+        current.links.map((link) => `<a href="${link.href}"><span>${link.kind} · ${link.pin}</span><br>${link.label}</a>`).join("");
+      stacked.innerHTML = nodes.filter((node) => visible(node.id)).map((node) => `
+        <article class="card">
+          <button type="button" data-id="${node.id}" aria-expanded="${selected === node.id}">
+            <span class="meta">${node.ref} · ${node.net}</span><br><strong>${node.title}</strong><br><small>${node.subtitle}</small>
+          </button>
+          ${selected === node.id ? `<div class="body"><p>${node.copy}</p>${node.links.map((link) => `<a href="${link.href}">${link.label}</a>`).join("")}</div>` : ""}
+        </article>`).join("");
+      stacked.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => {
+          selected = button.dataset.id;
+          preview = null;
+          draw();
+        });
+      });
+    }
+
+    function paintState() {
+      stage.querySelectorAll(".pkg").forEach((button) => {
+        const id = button.dataset.id;
+        button.classList.toggle("hot", preview === id || (selected === id && !preview));
+        button.setAttribute("aria-pressed", String(selected === id));
+      });
+      stage.querySelectorAll(".trace").forEach((path) => {
+        const id = path.id.replace("bus-", "");
+        path.setAttribute("class", traceClass(id));
+      });
+      const current = byId[shownId()];
+      detail.querySelector(".kicker").textContent = current.kicker;
+      detail.querySelector("h2").textContent = current.detailTitle;
+      detail.querySelector("p").textContent = current.copy;
+      detail.querySelectorAll("a").forEach((anchor) => anchor.remove());
+      current.links.forEach((link) => {
+        const anchor = document.createElement("a");
+        anchor.href = link.href;
+        anchor.innerHTML = "<span>" + link.kind + " · " + link.pin + "</span><br>" + link.label;
+        detail.append(anchor);
+      });
+    }
+
+    function setScale(next) {
+      scale = Math.max(0.6, Math.min(1.6, Math.round(next * 10) / 10));
+      draw();
+    }
+    document.getElementById("zoom-in").addEventListener("click", () => setScale(scale + 0.1));
+    document.getElementById("zoom-out").addEventListener("click", () => setScale(scale - 0.1));
+    document.getElementById("zoom-reset").addEventListener("click", () => setScale(0.8));
+    document.getElementById("viewport").addEventListener("wheel", (event) => {
+      if (!event.ctrlKey) return;
+      event.preventDefault();
+      setScale(scale + (event.deltaY < 0 ? 0.1 : -0.1));
+    }, { passive: false });
+    draw();
+  </script>
+</body>
+</html>
