@@ -111,7 +111,7 @@ try {
     const target = page.locator('a[data-tooltip]').first();
     await page.evaluate(() => document.activeElement?.blur());
     let reachedTarget = false;
-    for (let i = 0; i < 40; i += 1) {
+    for (let i = 0; i < 80; i += 1) {
       await page.keyboard.press('Tab');
       reachedTarget = await target.evaluate(node => document.activeElement === node);
       if (reachedTarget) break;

@@ -8,6 +8,10 @@ All notable changes to this site are documented here. The site is a rendering su
 
 - Schematic front door: the homepage is an interactive system map onto the procedure site, the operating-model site, the browser tools and both GitHub organisations. Existing pages and tools are unchanged in purpose.
 
+### Fixed
+
+- Homepage assurance: keep the reduced-motion pulse marker, and give keyboard tooltip traversal enough stops to reach the first described link.
+
 ### Changed
 
 - Site chrome uses the schematic palette (ink, paper, cyan signal) so the map, tools and reading pages share one instrument.
