@@ -33,6 +33,10 @@ const NAV_GROUPS = [
   { label:'Govern', items:[['estate.html','Estate'],['governance.html','Governance']] },
 ];
 export function renderShell(active) {
+  if (new URLSearchParams(location.search).has("embed")) {
+    document.documentElement.classList.add("is-embed");
+    return;
+  }
   const nav = el('nav', { class:'top', 'aria-label':'Primary navigation' });
   for (const group of NAV_GROUPS) {
     const isActive = group.items.some(([href]) => href === active);
