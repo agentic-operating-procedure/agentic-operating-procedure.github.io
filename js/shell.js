@@ -45,13 +45,20 @@ export function renderShell(active) {
   }
   document.addEventListener('click', event => { if (!nav.contains(event.target)) nav.querySelectorAll('details[open]').forEach(d => d.open=false); });
   const header = el('header', { class:'site-header' }, [el('div', { class:'inner' }, [
-    el('a', { class:'brand', href:'index.html' }, [el('span', { class:'mark', 'aria-hidden':'true' }, ['AOP']), 'Agentic Operating Procedure']),
+    el('a', { class:'brand', href:'index.html' }, [
+      el('span', { class:'mark', 'aria-hidden':'true' }, ['AO']),
+      el('span', { class:'brand-name' }, [
+        el('strong', {}, ['Agentic Operation']),
+        el('small', {}, ['Procedure · Operating model']),
+      ]),
+    ]),
     nav,
   ])]);
   const footer = el('footer', { class:'site-footer' }, [el('div', { class:'inner' }, [
     el('span', {}, ['© 2026 Agentic Operating Procedure. Apache-2.0 licensed.']),
     el('span', {}, ['Auto-synced from the estate repositories on main.']),
-    el('a', { href:'https://github.com/agentic-operating-procedure', target:'_blank', rel:'noopener' }, ['GitHub organisation']),
+    el('a', { href:'https://github.com/agentic-operating-procedure', target:'_blank', rel:'noopener' }, ['AOP on GitHub']),
+    el('a', { href:'https://github.com/Agentic-Operation', target:'_blank', rel:'noopener' }, ['Agentic-Operation']),
   ])]);
   document.body.prepend(header); document.body.append(footer);
 }

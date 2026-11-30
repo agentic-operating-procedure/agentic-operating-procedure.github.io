@@ -6,10 +6,11 @@ All notable changes to this site are documented here. The site is a rendering su
 
 ### Added
 
-- Circuit map at `circuit-map/`: an interactive electrical schematic of the Agentic Operations operating model (central CPU, six domains, source links). It is a rendering surface and does not change the AOP documentation pages.
+- Schematic front door: the homepage is an interactive system map onto the procedure site, the operating-model site, the browser tools and both GitHub organisations. Existing pages and tools are unchanged in purpose.
 
 ### Changed
 
+- Site chrome uses the schematic palette (ink, paper, cyan signal) so the map, tools and reading pages share one instrument.
 - The site pages and the footer state the Apache-2.0 licence (CR-046 follow-up).
 
 ### Changed
