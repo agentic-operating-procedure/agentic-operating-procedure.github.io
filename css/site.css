@@ -272,6 +272,7 @@ html, body { min-width: 320px; overflow-x: clip; }
   transition: opacity var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard), visibility var(--motion-fast);
 }
 .site-main [data-tooltip]:hover::after,
+.site-main [data-tooltip]:focus::after,
 .site-main [data-tooltip]:focus-visible::after,
 .site-main [data-tooltip][aria-expanded="true"]::after {
   opacity: 1; visibility: visible; transform: translate(-50%, 0);
