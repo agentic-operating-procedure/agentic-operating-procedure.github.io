@@ -10,6 +10,7 @@ All notable changes to this site are documented here. The site is a rendering su
 
 ### Fixed
 
+- Tooltip contrast with keyboard focus in WebKit, which does not always match :focus-visible.
 - Homepage assurance: keep the reduced-motion pulse marker, and give keyboard tooltip traversal enough stops to reach the first described link.
 
 ### Changed
