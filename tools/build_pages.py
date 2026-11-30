@@ -13,8 +13,9 @@ SITE = Path(__file__).resolve().parent.parent
 DATA = SITE / 'data'
 PAGES = {
 "index.html": ("""
-<div class="hero home-hero"><div class="home-hero-grid"><div class="home-hero-copy"><span class="pill">A procedure-first operating model for agentic execution</span><h1>From delegated intent to governed execution.</h1><p class="lead">Agentic Operating Procedure (AOP) provides an engineering and operational framework for specifying, governing, executing and assuring work performed by AI agents. It makes delegation explicit: what may be done, under whose authority, within what constraints, and what evidence must be returned.</p><div class="home-actions"><a class="btn primary" href="concepts.html" data-tooltip="Understand the conceptual model and trust architecture">Understand AOP</a><a class="btn" href="pipeline.html">Explore lifecycle</a><a class="btn" href="playground.html" data-tooltip="Test proposed actions against guardrails">Try a live tool</a></div><div class="home-hero-note">Procedures define boundaries and accountability; agents do not create their own authority.</div></div><aside class="home-hero-model" aria-label="AOP execution contract"><div class="home-model-heading"><span class="home-kicker">The execution contract</span><span class="home-model-status">Authority stays external</span></div><ol class="home-model-flow"><li><span class="home-model-number">01</span><span><strong>Procedure</strong><small>Declares intent, scope and constraints</small></span></li><li><span class="home-model-number">02</span><span><strong>Independent guardrail</strong><small>Checks authority before action</small></span></li><li><span class="home-model-number">03</span><span><strong>Agent execution</strong><small>Acts only within delegated bounds</small></span></li><li><span class="home-model-number">04</span><span><strong>Evidence record</strong><small>Returns decisions, outcomes and provenance</small></span></li></ol><div class="home-model-footer"><span class="home-model-pulse" aria-hidden="true"></span>Delegation is bounded. Accountability remains traceable.</div></aside></div></div>
-<section class="home-section"><div class="home-section-heading"><span class="home-kicker">Start with your objective</span><h2>Where do you want to begin?</h2><p>Choose an entry point based on the work you want to accomplish.</p></div><div class="grid cols-3 home-personas">
+<section class="circuit-intro"><span class="home-kicker">Interactive system map · six connected domains</span><h1>Explore Agentic Operation.</h1><p class="lead">The operating model and the procedure share this front door. Agentic Operations organises the work. Agentic Operating Procedure specifies, bounds and evidences delegated execution. Open a package to reach the page, tool or repository.</p></section>
+<section class="circuit-home" data-circuit-home aria-label="Interactive system map"></section>
+<section class="home-section"><div class="home-section-heading"><span class="home-kicker">Start with your objective</span><h2>Where do you want to begin?</h2><p>The map above is the front door. These paths open the same work if you already know where you are going.</p></div><div class="grid cols-3 home-personas">
 <a class="card home-card" href="adoption.html" data-tooltip="Explore adoption stages and transformation pathways"><span class="home-card-label">Executive / Transformation</span><h3>Adopt agentic operations</h3><p>Operating-model change, adoption stages, delegation modes and maturity.</p><span class="home-card-cta">Adoption playbook →</span></a>
 <a class="card home-card" href="exemplar.html" data-tooltip="Follow an operational procedure through a worked example"><span class="home-card-label">Operations / Process Owner</span><h3>Convert operational work</h3><p>See how operational procedures can become bounded agent work with evidence.</p><span class="home-card-cta">Worked exemplar →</span></a>
 <a class="card home-card" href="concepts.html" data-tooltip="Understand the conceptual model and trust architecture"><span class="home-card-label">Architect</span><h3>Design the procedure</h3><p>Ground designs in concepts, dimensions, hierarchy and trust architecture.</p><span class="home-card-cta">Concepts →</span></a>
@@ -196,6 +197,9 @@ def page(title, body, scripts=(), stamp=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — Agentic Operating Procedure</title>
 <link rel="stylesheet" href="css/site.css?v={stamp}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <meta name="description" content="The governance layer for delegated operational execution by agents: specifications, live tools, and a worked 5G exemplar.">
 
 <script>window.__errs = []; window.addEventListener('error', (e) => window.__errs.push('error: ' + e.message + ' @ ' + (e.filename || '') + ':' + e.lineno)); window.addEventListener('unhandledrejection', (e) => window.__errs.push('rejection: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason))));</script>
@@ -213,7 +217,7 @@ import datetime
 _STAMP = datetime.datetime.now(datetime.UTC).strftime('%Y%m%d%H%M')
 
 SCRIPTS = {
-  'index.html': ['js/shell.js', 'js/render-pages.js'],
+  'index.html': ['js/shell.js', 'js/render-pages.js', 'js/circuit-home.js'],
   'tools.html': ['js/shell.js'],
   'concepts.html': ['js/shell.js', 'js/render-concepts.js', 'js/render-pages.js'],
   'specification.html': ['js/shell.js', 'js/render-pages.js'],
