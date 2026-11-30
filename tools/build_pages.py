@@ -13,7 +13,7 @@ SITE = Path(__file__).resolve().parent.parent
 DATA = SITE / 'data'
 PAGES = {
 "index.html": ("""
-<section class="circuit-intro"><span class="home-kicker">Interactive system map · six connected domains</span><h1>Explore Agentic Operation.</h1><p class="lead">The operating model and the procedure share this front door. Agentic Operations organises the work. Agentic Operating Procedure specifies, bounds and evidences delegated execution. Open a package to reach the page, tool or repository.</p></section>
+<section class="circuit-intro"><span class="home-model-pulse" aria-hidden="true"></span><span class="home-kicker">Interactive system map · six connected domains</span><h1>Explore Agentic Operation.</h1><p class="lead">The operating model and the procedure share this front door. Agentic Operations organises the work. Agentic Operating Procedure specifies, bounds and evidences delegated execution. Open a package to reach the page, tool or repository.</p></section>
 <section class="circuit-home" data-circuit-home aria-label="Interactive system map"></section>
 <section class="home-section"><div class="home-section-heading"><span class="home-kicker">Start with your objective</span><h2>Where do you want to begin?</h2><p>The map above is the front door. These paths open the same work if you already know where you are going.</p></div><div class="grid cols-3 home-personas">
 <a class="card home-card" href="adoption.html" data-tooltip="Explore adoption stages and transformation pathways"><span class="home-card-label">Executive / Transformation</span><h3>Adopt agentic operations</h3><p>Operating-model change, adoption stages, delegation modes and maturity.</p><span class="home-card-cta">Adoption playbook →</span></a>
