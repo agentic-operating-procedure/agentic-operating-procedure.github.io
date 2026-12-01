@@ -3,6 +3,9 @@ import { readFile } from "node:fs/promises";
 
 const model = JSON.parse(await readFile(new URL("../data/procedure-canvas-example.json", import.meta.url), "utf8"));
 const rendererSource = await readFile(new URL("../js/procedure-canvas-home.js", import.meta.url), "utf8");
+const standaloneRendererSource = await readFile(new URL("../js/procedure-canvas-3d.js", import.meta.url), "utf8");
+assert.ok(standaloneRendererSource.includes("../vendor/three/three.module.min.js"), "standalone D3 proof must use the locally pinned Three.js module");
+assert.ok(!standaloneRendererSource.includes("cdn.jsdelivr.net"), "standalone D3 proof must not depend on a public Three.js CDN");
 assert.ok(rendererSource.includes("../vendor/three/three.module.min.js"), "homepage renderer must use the local pinned Three.js module");
 assert.ok(!rendererSource.includes("cdn.jsdelivr.net"), "homepage renderer must not depend on a public Three.js CDN");
 assert.ok(!rendererSource.includes("requestAnimationFrame("), "homepage scene must not continuously animate while idle");
