@@ -54,6 +54,20 @@ try {
         `${pageSpec.path}: no terminal tool status (received "${status}")`);
       check(await page.locator('#tool-root .tool-frame').count() === 1,
         `${pageSpec.path}: shared tool frame was not mounted`);
+      const frameContract = await page.locator('#tool-root .tool-frame').evaluate(frame => {
+        const status = frame.querySelector(':scope > .tool-status');
+        const content = frame.querySelector(':scope > .tool-frame-content');
+        return {
+          statusFirst: Boolean(status && content
+            && (status.compareDocumentPosition(content) & Node.DOCUMENT_POSITION_FOLLOWING)),
+          statusRole: status?.getAttribute('role'),
+          statusLive: status?.getAttribute('aria-live'),
+          workspace: Boolean(content?.querySelector(':scope > .tool')),
+        };
+      });
+      check(frameContract.statusFirst && frameContract.statusRole === 'status'
+        && frameContract.statusLive === 'polite' && frameContract.workspace,
+        `${pageSpec.path}: shared workspace status/content contract is incomplete`);
     }
 
     // Audit rendered pages with axe. Critical violations fail the gate;
