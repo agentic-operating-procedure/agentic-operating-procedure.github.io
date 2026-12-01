@@ -23,7 +23,7 @@ function setInspector(node) {
   $("procedure-inspector-output").textContent = node.output;
   $("procedure-inspector-relationships").textContent = node.relationships;
   $("procedure-inspector-source").textContent = node.sourceNote;
-  document.querySelectorAll("[data-procedure-object]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.procedureObject===node.id)));
+  document.querySelectorAll("[data-procedure-object], [data-procedure-mobile-object]").forEach(button => button.setAttribute("aria-pressed",String((button.dataset.procedureObject||button.dataset.procedureMobileObject)===node.id)));
   updateEmphasis();
 }
 function makeObjectDirectory() {
@@ -40,6 +40,26 @@ function makeObjectDirectory() {
     list.append(button);
   });
   $("procedure-object-count").textContent=model.nodes.length+" objects · "+model.relationships.length+" relationships";
+}
+function makeMobileFlow() {
+  const host=$("procedure-mobile-flow");
+  host.replaceChildren();
+  for(const [pathName,label] of [["permitted","Permitted path"],["review","Review / escalation path"]]) {
+    const section=document.createElement("section");section.className="procedure-mobile-path";
+    const heading=document.createElement("h3");heading.textContent=label;section.append(heading);
+    const list=document.createElement("ol");
+    (model.paths[pathName]||[]).forEach((id,index)=>{
+      const node=model.nodes.find(item=>item.id===id);if(!node)return;
+      const item=document.createElement("li");
+      const button=document.createElement("button");button.type="button";button.dataset.procedureMobileObject=node.id;
+      button.setAttribute("aria-pressed",String(node.id===selectedId));
+      const title=document.createElement("strong");title.textContent=node.label;
+      const type=document.createElement("small");type.textContent=node.short;
+      button.append(title,type);button.addEventListener("click",()=>setInspector(node));
+      item.append(button);list.append(item);
+    });
+    section.append(list);host.append(section);
+  }
 }
 function updateEmphasis() {
   if (!THREE || !objects.size) return;
@@ -174,7 +194,7 @@ $("procedure-reset").addEventListener("click",()=>{
 async function init(){
   try{
     const response=await fetch(MODEL_URL);if(!response.ok)throw new Error("Procedure model unavailable: "+response.status);
-    model=await response.json();makeObjectDirectory();setInspector(model.nodes.find(node=>node.id===selectedId));
+    model=await response.json();makeObjectDirectory();makeMobileFlow();setInspector(model.nodes.find(node=>node.id===selectedId));
     try{THREE=await import(THREE_URL);buildScene();}
     catch(error){console.error("Procedure Canvas renderer unavailable",error);setStatus("3D renderer unavailable · semantic view remains available",true);}
   }catch(error){console.error("Procedure Canvas model unavailable",error);setStatus("Procedure model unavailable · consult the source data",true);}
