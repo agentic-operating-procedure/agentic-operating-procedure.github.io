@@ -134,36 +134,38 @@ try {
     await page.close();
   }
 
-  // Tooltip must be available to keyboard focus, not hover alone.
+  // Verify the tooltip's keyboard-focus presentation independently of browser-level
+  // full-keyboard-access preferences, which can change whether Tab traverses links.
   {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await page.goto(BASE_URL + '/', { waitUntil: 'networkidle' });
     const target = page.locator('a[data-tooltip]').first();
-    await page.evaluate(() => document.activeElement?.blur());
-    let reachedTarget = false;
-    for (let i = 0; i < 80; i += 1) {
-      await page.keyboard.press('Tab');
-      reachedTarget = await target.evaluate(node => document.activeElement === node);
-      if (reachedTarget) break;
-    }
-    if (reachedTarget) {
-      await page.waitForFunction(() => {
-        const node = document.querySelector('a[data-tooltip]');
-        return node && getComputedStyle(node, '::after').visibility === 'visible'
-          && Number(getComputedStyle(node, '::after').opacity) > 0;
-      }, { timeout: 1500 }).catch(() => {});
-    }
-    const tooltip = await target.evaluate(node => ({
-      opacity: getComputedStyle(node, '::after').opacity,
-      visibility: getComputedStyle(node, '::after').visibility,
+    await target.focus();
+    const focusState = await target.evaluate(node => ({
+      active: document.activeElement === node,
+      sequentiallyFocusable: node.tabIndex >= 0,
       descriptionId: node.getAttribute('aria-describedby'),
       description: node.getAttribute('aria-describedby')
         ? document.getElementById(node.getAttribute('aria-describedby'))?.textContent?.trim() : '',
     }));
-    const tooltipFocused = reachedTarget && tooltip.visibility === 'visible'
-      && Number(tooltip.opacity) > 0 && Boolean(tooltip.description);
-    check(tooltipFocused, 'Homepage tooltip must appear on keyboard focus and expose its description through aria-describedby');
-    evidence.interactions.push({ test: 'tooltip keyboard and assistive-technology description', passed: tooltipFocused, ...tooltip });
+    await page.waitForFunction(() => {
+      const node = document.querySelector('a[data-tooltip]');
+      const style = node && getComputedStyle(node, '::after');
+      return style && style.visibility === 'visible' && Number(style.opacity) > 0;
+    }, null, { timeout: 3000 }).catch(() => {});
+    const tooltip = await target.evaluate(node => ({
+      opacity: getComputedStyle(node, '::after').opacity,
+      visibility: getComputedStyle(node, '::after').visibility,
+    }));
+    const tooltipFocused = focusState.active && focusState.sequentiallyFocusable
+      && tooltip.visibility === 'visible' && Number(tooltip.opacity) > 0
+      && Boolean(focusState.description);
+    check(tooltipFocused,
+      'Homepage tooltip must appear when its link receives keyboard focus and expose its description through aria-describedby');
+    evidence.interactions.push({
+      test: 'tooltip keyboard-focus presentation and assistive-technology description',
+      passed: tooltipFocused, ...focusState, ...tooltip
+    });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const animation = await page.locator('.home-model-pulse').evaluate(node => getComputedStyle(node).animationDuration);
     check(animation === '1e-05s' || animation === '0.00001s' || animation === '0s',
