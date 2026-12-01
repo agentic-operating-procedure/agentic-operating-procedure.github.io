@@ -23,7 +23,9 @@ jobs:
       - name: Install build dependency
         run: pip install pyyaml
       - name: Check JavaScript syntax
-        run: for file in js/*.js tools/*.mjs; do node --check "$file"; done
+        run: for file in js/*.js tools/*.mjs tests/*.mjs; do node --check "$file"; done
+      - name: Check Procedure Canvas D3 semantic model
+        run: node tests/procedure-canvas.test.mjs
       - name: Check JavaScript and Python fixture parity
         run: node tools/parity.mjs
       - name: Generate all published pages and discovery artefacts

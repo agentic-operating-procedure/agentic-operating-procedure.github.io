@@ -1,0 +1,35 @@
+{
+  "id": "illustrative-operational-request-assessment",
+  "title": "Operational request assessment",
+  "status": "illustrative",
+  "source": {
+    "type": "prototype-derived",
+    "path": "prototypes/procedure-canvas.html",
+    "note": "D3 reuses the D2 illustrative procedure structure and explanatory content. It is not a normative AOP document."
+  },
+  "nodes": [
+    {"id":"trigger","type":"trigger","label":"Request received","short":"Start condition","summary":"A new operational request enters the procedure and establishes the reason for initiating work.","actor":"Requesting party or originating system.","inputs":"Request payload, source identity and initial context.","control":"Validate that the request is in scope for this procedure before processing.","output":"A traceable request reference and initial context.","relationships":"Entry point; leads to Assess request.","sourceNote":"Illustrative trigger; not a normative AOP clause.","position":[-8,0,0]},
+    {"id":"assess","type":"step","label":"Assess request","short":"Procedure step · 01","summary":"Classify the incoming request and establish sufficient operating context.","actor":"Assigned agent, subject to the procedure's authority constraints.","inputs":"Request details, source, context and applicable policy.","control":"Do not infer permission from request content. Confirm the permitted scope before action.","output":"Structured assessment, classification and evidence references.","relationships":"Follows Request received; precedes the delegated-scope decision.","sourceNote":"Illustrative prototype data. No normative clause is asserted.","position":[-4,0,0]},
+    {"id":"decision","type":"decision","label":"Within delegated scope?","short":"Decision gate","summary":"Determine whether the requested work is permitted under the declared authority and applicable constraints.","actor":"Agent may evaluate conditions; accountable authority remains defined by the governing procedure.","inputs":"Assessment, declared scope, policy constraints and risk signals.","control":"If scope is absent, ambiguous or exceeded, do not proceed autonomously.","output":"Permitted path or human-review / escalation path.","relationships":"Permitted path leads to preparation; otherwise route to human review.","sourceNote":"Illustrative decision. Exact authority semantics belong to the canonical specification.","position":[0,0,0]},
+    {"id":"authority","type":"authority","label":"Scope and policy check","short":"Authority control","summary":"Make the boundary of permitted action explicit before delegated work proceeds.","actor":"Policy source and designated authority owner; an agent may check but does not create authority.","inputs":"Declared delegation, constraints, approval requirements and context.","control":"Authority must be explicit, bounded and traceable.","output":"Applicable constraints and an allow / review / deny disposition.","relationships":"Constrains the decision gate and any subsequent agent activity.","sourceNote":"Conceptual illustration; consult aop-spec for normative requirements.","position":[0,3,-0.8]},
+    {"id":"agent","type":"agent","label":"Prepare permitted action","short":"Agent activity · 02A","summary":"Prepare the next action only when the decision path and authority conditions permit it.","actor":"Assigned non-human agent invoking an assigned skill.","inputs":"Approved task context, permitted scope and required skill inputs.","control":"Remain within the declared scope; stop and escalate on uncertainty or boundary breach.","output":"Proposed action and execution-ready evidence references.","relationships":"Reached only through the permitted decision path; contributes to the outcome record.","sourceNote":"Illustrative actor/skill relationship. See aop-foundations and aop-spec.","position":[4,2,0]},
+    {"id":"human","type":"human","label":"Review / escalate","short":"Human activity · 02B","summary":"Route the request to a responsible human when the work exceeds scope or requires human judgement.","actor":"Designated human decision owner or operational reviewer.","inputs":"Request, assessment, reason for escalation and relevant evidence.","control":"Human review resolves uncertainty or makes the decision reserved to the human role.","output":"Decision, revised instruction, rejection or referral.","relationships":"Alternative path from the delegated-scope decision; decision is recorded as evidence.","sourceNote":"Illustrative human oversight path.","position":[4,-2,0]},
+    {"id":"evidence","type":"evidence","label":"Decision and rationale","short":"Evidence record","summary":"Record what was decided, why, under which conditions and by whom or what.","actor":"Procedure-defined evidence producer; may include agent-generated records and human decisions.","inputs":"Assessment, control result, action or escalation, timestamps and references.","control":"Evidence must be attributable and linked to the relevant procedure step.","output":"Traceable decision and outcome record.","relationships":"Cross-cutting record associated with decision and completion.","sourceNote":"Illustrative evidence object; exact evidence requirements are source-defined.","position":[0,-3,1]},
+    {"id":"outcome","type":"outcome","label":"Resolved or referred","short":"Completion state","summary":"Close the procedure path with an explicit outcome rather than an ambiguous end state.","actor":"Procedure-defined completion authority; human confirmation where required.","inputs":"Action result, review decision and evidence record.","control":"Completion requires the applicable outcome and evidence conditions to be satisfied.","output":"Resolved, rejected or referred status with supporting record.","relationships":"Terminal state reached after permitted action or human review.","sourceNote":"Illustrative terminal state.","position":[8,0,0]}
+  ],
+  "relationships": [
+    {"id":"r1","from":"trigger","to":"assess","type":"sequence","label":"initiates"},
+    {"id":"r2","from":"assess","to":"decision","type":"sequence","label":"informs"},
+    {"id":"r3","from":"authority","to":"decision","type":"constrains","label":"sets boundary"},
+    {"id":"r4","from":"decision","to":"agent","type":"branch","branch":"permitted","label":"permitted"},
+    {"id":"r5","from":"decision","to":"human","type":"branch","branch":"review","label":"review / escalate"},
+    {"id":"r6","from":"agent","to":"outcome","type":"sequence","label":"proposed result"},
+    {"id":"r7","from":"human","to":"outcome","type":"sequence","label":"review result"},
+    {"id":"r8","from":"decision","to":"evidence","type":"evidence","label":"decision record"},
+    {"id":"r9","from":"evidence","to":"outcome","type":"evidence","label":"supports closure"}
+  ],
+  "paths": {
+    "permitted": ["trigger","assess","decision","agent","outcome"],
+    "review": ["trigger","assess","decision","human","outcome"]
+  }
+}

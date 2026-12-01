@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const model = JSON.parse(await readFile(new URL("../data/procedure-canvas-example.json", import.meta.url), "utf8"));
+const ids = new Set(model.nodes.map(node => node.id));
+assert.equal(model.status, "illustrative");
+assert.equal(model.source.path, "prototypes/procedure-canvas.html");
+assert.equal(ids.size, model.nodes.length, "node identifiers must be unique");
+for (const node of model.nodes) {
+  assert.ok(node.id && node.label && node.type, "each node needs an id, label and type");
+  assert.equal(node.position.length, 3, "each node needs a 3D position");
+  for (const field of ["summary","actor","inputs","control","output","relationships","sourceNote"]) assert.ok(node[field], node.id + " missing " + field);
+}
+for (const edge of model.relationships) {
+  assert.ok(ids.has(edge.from) && ids.has(edge.to), "relationship endpoints must exist: " + edge.id);
+}
+for (const [name,path] of Object.entries(model.paths)) {
+  assert.ok(path.length >= 3, name + " path must contain a meaningful traversal");
+  path.forEach(id => assert.ok(ids.has(id), name + " path contains unknown node " + id));
+}
+assert.ok(model.paths.permitted.includes("agent"));
+assert.ok(model.paths.review.includes("human"));
+assert.ok(!model.nodes.some(node => node.execution || node.runtimeAction), "illustrative model must not declare runtime actions");
+console.log("Procedure Canvas D3 model checks passed.");
