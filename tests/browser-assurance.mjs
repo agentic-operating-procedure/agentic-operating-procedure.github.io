@@ -128,7 +128,7 @@ try {
     await page.getByRole('button', { name: 'Permitted', exact: true }).click();
     check(await page.locator('#procedure-inspector-title').innerText() === 'Prepare permitted action',
       'Homepage Procedure Canvas: permitted path did not select the agent activity');
-    await page.getByRole('button', { name: 'Review / escalate' }).click();
+    await page.getByRole('button', { name: 'Review / escalate', exact: true }).click();
     check(await page.locator('#procedure-inspector-title').innerText() === 'Review / escalate',
       'Homepage Procedure Canvas: review path did not select the human activity');
     const actors = page.locator('[data-procedure-layer="actors"]');
