@@ -40,14 +40,14 @@ function render() {
   out.replaceChildren(
     el('div', { class: 'ladder-result-heading' }, [
       el('div', { class: 'ladder-kicker' }, ['Derived minimum']),
-      el('div', { class: `verdict ${mc === 'autonomous' ? 'pass' : 'warn'}`, role: 'status', 'aria-live': 'polite' }, [
+      el('div', { class: `verdict ${mc === 'autonomous' ? 'pass' : 'warn'}` }, [
         `MINIMUM AUTHORITY CLASS: ${mc.toUpperCase()}`,
       ]),
     ]),
     el('p', { class: 'ladder-result-explanation' }, [
       mc === 'autonomous'
-        ? 'None of the selected axes triggers the approval-required floor. Autonomous rules may still be subject to ratification, provenance and all other applicable constraints.'
-        : 'At least one selected axis triggers the approval-required floor. Rules for this decision family must carry the required ratification and authority status.',
+        ? 'None of the selected axes triggers the approval-required floor. This decision family may carry autonomous rules, subject to ratification on observed provenance (NM-AUT-7) and all other applicable constraints.'
+        : 'At least one selected axis triggers the approval-required floor. Rules for this family must carry status ratified AND authority approval-required. Prohibited rules need no ratification: they grant nothing.',
     ]),
     el('h3', {}, ['Assessment basis']),
     el('ul', { class: 'diags ladder-assessment' }, summary.map(value => el('li', { class: 'info' }, [value]))),
