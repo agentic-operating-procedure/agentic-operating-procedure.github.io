@@ -282,6 +282,17 @@ try {
   {
     const page = await browser.newPage();
     await page.goto(BASE_URL + '/ladder.html', { waitUntil: 'networkidle' });
+    const ladderContract = await page.locator('.tool-ladder').evaluate(tool => ({
+      axes: ['risk-risk', 'risk-reversibility', 'risk-operational-impact', 'risk-authority-threshold', 'risk-assurance-requirement']
+        .every(id => Boolean(tool.querySelector('#' + id))),
+      inputs: Boolean(tool.querySelector('.ladder-axes[aria-label="Risk-axis assessment"]')),
+      result: Boolean(tool.querySelector('.ladder-result[aria-label="Derived authority constraint"]')),
+      boundary: tool.querySelector('.ladder-boundary[aria-label="Interpretation boundary"]')?.innerText || '',
+      assessment: Boolean(tool.querySelector('.ladder-assessment')),
+    }));
+    check(ladderContract.axes && ladderContract.inputs && ladderContract.result
+      && ladderContract.assessment && /does not approve|not an authorisation decision/i.test(ladderContract.boundary),
+      'Decision-Rights Ladder: five-axis input, derived result and interpretation boundary composition is incomplete');
     await page.locator('#tool-root select').nth(1).selectOption('irreversible');
     const result = await page.locator('#tool-root').innerText();
     check(result.includes('APPROVAL-REQUIRED'), 'Decision-Rights Ladder: irreversible risk did not raise authority floor');
