@@ -3,7 +3,7 @@ const THREE_URL = "../vendor/three/three.module.min.js";
 const palette = {trigger:0x285b78,step:0x547b91,decision:0xb78331,authority:0x9b681e,agent:0x6653a0,human:0x147b75,evidence:0x2b8a80,outcome:0x71838d};
 const $ = id => document.getElementById(id);
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let model, THREE, renderer, scene, camera, raycaster, pointer, objects = new Map(), edges = [], selectedId = "assess", pathIds = [], drag = null, suppressClickUntil = 0, animationFrame = 0;
+let model, THREE, renderer, scene, camera, raycaster, pointer, objects = new Map(), edges = [], selectedId = "assess", pathIds = [], drag = null, suppressClickUntil = 0;
 const layerState = {actors:true,authority:true,evidence:true};
 
 function setStatus(message, fallback=false) {
@@ -131,7 +131,7 @@ function buildScene() {
   renderer.domElement.addEventListener("click",onPick);
   window.addEventListener("resize",resize);
   setLayerVisibility();setStatus("3D view ready · "+model.nodes.length+" objects · "+model.relationships.length+" relationships");
-  if(!reducedMotion)animate();else renderOnce();
+  renderOnce();
 }
 function onPointerDown(event) {
   drag={x:event.clientX,y:event.clientY,moved:false,pointerId:event.pointerId};
@@ -173,7 +173,6 @@ function resize() {
   const host=$("procedure-scene");camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();
   renderer.setSize(host.clientWidth,host.clientHeight);renderOnce();
 }
-function animate(){animationFrame=requestAnimationFrame(animate);renderOnce();}
 function fitView(){if(!camera)return;camera.position.set(12,10,20);camera.lookAt(0,0,0);renderOnce();}
 function setLayerVisibility(){
   for(const [id,{node,mesh}] of objects){const layer=node.type==="agent"||node.type==="human"?"actors":node.type==="authority"?"authority":node.type==="evidence"?"evidence":null;mesh.visible=!layer||layerState[layer];}
@@ -191,12 +190,19 @@ $("procedure-reset").addEventListener("click",()=>{
   document.querySelectorAll("[data-procedure-layer]").forEach(button=>button.setAttribute("aria-pressed","true"));
   setLayerVisibility();fitView();setInspector(model.nodes.find(node=>node.id==="assess"));
 });
+const mobileViewport=window.matchMedia("(max-width: 620px)");
+async function loadRenderer(){
+  if(renderer||mobileViewport.matches||!model)return;
+  try{THREE=await import(THREE_URL);buildScene();}
+  catch(error){console.error("Procedure Canvas renderer unavailable",error);setStatus("3D renderer unavailable · semantic view remains available",true);}
+}
+mobileViewport.addEventListener("change",event=>{if(!event.matches)loadRenderer();});
 async function init(){
   try{
     const response=await fetch(MODEL_URL);if(!response.ok)throw new Error("Procedure model unavailable: "+response.status);
     model=await response.json();makeObjectDirectory();makeMobileFlow();setInspector(model.nodes.find(node=>node.id===selectedId));
-    try{THREE=await import(THREE_URL);buildScene();}
-    catch(error){console.error("Procedure Canvas renderer unavailable",error);setStatus("3D renderer unavailable · semantic view remains available",true);}
+    if(mobileViewport.matches){setStatus("Mobile vertical procedure view · 3D scene available on wider screens");return;}
+    await loadRenderer();
   }catch(error){console.error("Procedure Canvas model unavailable",error);setStatus("Procedure model unavailable · consult the source data",true);}
 }
 init();
