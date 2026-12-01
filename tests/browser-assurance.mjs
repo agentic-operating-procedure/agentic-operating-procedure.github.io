@@ -68,6 +68,17 @@ try {
       check(frameContract.statusFirst && frameContract.statusRole === 'status'
         && frameContract.statusLive === 'polite' && frameContract.workspace,
         `${pageSpec.path}: shared workspace status/content contract is incomplete`);
+      if (pageSpec.path === '/validator.html') {
+        const validatorContract = await page.locator('.tool-validator').evaluate(tool => ({
+          fixtureSelection: Boolean(tool.querySelector('.validator-fixture select[aria-label="Published AOP validation fixture"]')),
+          documentEditor: Boolean(tool.querySelector('.validator-document textarea[aria-label="AOP document JSON"]')),
+          verdict: Boolean(tool.querySelector('.validator-verdict .verdict')),
+          diagnostics: Boolean(tool.querySelector('.validator-diagnostics .diags')),
+          validationBasis: Boolean(tool.querySelector('.validator-provenance-panel .validator-provenance')),
+        }));
+        check(Object.values(validatorContract).every(Boolean),
+          'AOP Validator: fixture, document, verdict, diagnostics and validation-basis composition is incomplete');
+      }
       if (pageSpec.path === '/playground.html') {
         const playgroundContract = await page.locator('.tool-playground').evaluate(tool => ({
           context: Boolean(tool.querySelector('.playground-context-note')),
