@@ -6,6 +6,8 @@ All notable changes to this site are documented here. The site is a rendering su
 
 ### Changed
 
+- Align Exemplar Replay around case selection, visible case context, ordered step navigation, selected-step evidence and an explicit synthetic-data boundary.
+
 - Align the Decision-Rights Ladder workspace around five risk-axis inputs, a distinct derived minimum-authority result and an explicit non-authorisation boundary.
 
 - Align the Pipeline Visualizer around stage context, evidence outputs and an explicit boundary distinguishing the published exemplar from live operations.\n- Align the AOP Validator around published fixture selection and document editing alongside validation verdicts, diagnostics and the declared validation basis.

@@ -302,6 +302,18 @@ try {
   {
     const page = await browser.newPage();
     await page.goto(BASE_URL + '/replay.html', { waitUntil: 'networkidle' });
+    const replayContract = await page.locator('.tool-replay').evaluate(tool => ({
+      caseSelector: Boolean(tool.querySelector('#replay-case[aria-label="Select a synthetic case"]')),
+      context: Boolean(tool.querySelector('.replay-case-context')),
+      sequence: Boolean(tool.querySelector('.replay-sequence[aria-label="Ordered replay steps"]')),
+      detail: Boolean(tool.querySelector('.replay-detail[aria-label="Selected step detail and evidence"]')),
+      boundary: tool.querySelector('.replay-boundary[aria-label="Interpretation boundary"]')?.innerText || '',
+      stepCount: tool.querySelectorAll('.replay-step-button').length,
+    }));
+    check(replayContract.caseSelector && replayContract.context && replayContract.sequence
+      && replayContract.detail && replayContract.stepCount >= 2
+      && /synthetic case corpus|not a live operational record/i.test(replayContract.boundary),
+      'Exemplar Replay: case context, ordered sequence, selected-step detail or interpretation boundary is incomplete');
     const next = page.getByRole('button', { name: /^Next/ });
     await next.click();
     check((await page.locator('.tool-status').innerText()).includes('Replay step 2'),
@@ -309,7 +321,11 @@ try {
     await page.getByRole('button', { name: 'Back' }).click();
     check((await page.locator('.tool-status').innerText()).includes('Replay step 1'),
       'Exemplar Replay: Back did not announce the prior step');
-    evidence.interactions.push({ test: 'replay forward/back announcements', passed: true });
+    await page.locator('.replay-step-button').nth(1).click();
+    check((await page.locator('.tool-status').innerText()).includes('Replay step 2')
+      && await page.locator('.replay-step-button').nth(1).getAttribute('aria-current') === 'step',
+      'Exemplar Replay: direct sequence selection did not synchronise the selected step');
+    evidence.interactions.push({ test: 'replay case context, ordered navigation and step selection', passed: true });
     await page.close();
   }
 
