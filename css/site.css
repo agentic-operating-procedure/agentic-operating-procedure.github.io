@@ -499,3 +499,20 @@ nav.top .nav-group > summary:focus-visible { outline:3px solid var(--accent); ou
 .procedure-boundary strong{color:var(--ink)}
 @media(max-width:900px){.procedure-workspace{grid-template-columns:1fr}.procedure-inspector{display:grid;grid-template-columns:1fr 1fr}.procedure-inspector-head{grid-column:1/-1}.procedure-inspector-source{align-self:end}.procedure-object-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.procedure-canvas-section{padding:13px;margin:24px -4px 42px}.procedure-canvas-heading{display:block}.procedure-model-status{display:inline-block;margin-top:12px}.procedure-canvas-context{gap:8px 14px}.procedure-canvas-context span{font-size:11px}.procedure-canvas-toolbar{align-items:flex-start}.procedure-canvas-actions{width:100%}.procedure-canvas-actions .btn{flex:1;justify-content:center}#procedure-scene{height:390px}.procedure-scene-label{height:auto;min-height:42px;align-items:flex-start;flex-direction:column;justify-content:center;padding:8px 12px;gap:2px}.procedure-controls{display:grid}.procedure-inspector{display:block}.procedure-object-heading{display:block}.procedure-object-heading>span{display:block;margin-top:7px}.procedure-object-list{grid-template-columns:repeat(2,minmax(0,1fr))}.procedure-object-list button{padding:9px}.aop-home-hero .home-actions .btn{width:100%;justify-content:center}}
+
+.procedure-mobile-flow{display:none}
+@media(max-width:620px){
+  .procedure-mobile-flow{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .procedure-scene-shell{display:none}
+  .procedure-canvas-actions{display:none}
+  .procedure-mobile-path{border:1px solid var(--line);background:#fff;padding:12px}
+  .procedure-mobile-path h3{font-size:14px;margin:0 0 10px}
+  .procedure-mobile-path ol{list-style:none;counter-reset:procedure-step;margin:0;padding:0 0 0 10px;border-left:1px solid var(--line-strong)}
+  .procedure-mobile-path li{position:relative;padding:0 0 12px 12px}
+  .procedure-mobile-path li:last-child{padding-bottom:0}
+  .procedure-mobile-path li::before{content:"";position:absolute;left:-14px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 1px var(--line-strong)}
+  .procedure-mobile-path button{width:100%;text-align:left;padding:10px 11px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  .procedure-mobile-path button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+  .procedure-mobile-path button strong{display:block;font-size:12px}
+  .procedure-mobile-path button small{display:block;margin-top:3px;font:9px var(--mono);color:var(--ink-faint)}
+}
