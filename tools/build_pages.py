@@ -372,7 +372,7 @@ _llms = ['# Agentic Operating Procedure (AOP)', '',
 
 for name, (body, _unused) in PAGES.items():
     scripts = SCRIPTS[name]
-    title = name.replace('.html', '').replace('-', ' ').capitalize()
+    title = 'Home' if name == 'index.html' else name.replace('.html', '').replace('-', ' ').capitalize()
     stamped = [f'{src}?v={_STAMP}' for src in scripts]
     (SITE / name).write_text(page(title.capitalize(), body, stamped, _STAMP))
     print('wrote', name)
