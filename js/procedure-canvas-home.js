@@ -170,8 +170,9 @@ function onPick(event) {
 }
 function resize() {
   if(!renderer||!camera)return;
-  const host=$("procedure-scene");camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();
-  renderer.setSize(host.clientWidth,host.clientHeight);renderOnce();
+  const host=$("procedure-scene"),width=host.clientWidth,height=host.clientHeight;
+  if(!width||!height)return;
+  camera.aspect=width/height;camera.updateProjectionMatrix();renderer.setSize(width,height);renderOnce();
 }
 function fitView(){if(!camera)return;camera.position.set(12,10,20);camera.lookAt(0,0,0);renderOnce();}
 function setLayerVisibility(){
