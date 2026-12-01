@@ -786,3 +786,68 @@ nav.top .nav-menu a { border-radius:3px; }
 @media (max-width: 760px) {
   .tool-frame .tool-playground { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+
+/* D5.5.3.2: AOP Validator task composition */
+.tool-frame .tool-validator {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+.tool-frame .tool-validator .validator-input,
+.tool-frame .tool-validator .validator-results {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+}
+.tool-frame .tool-validator section + section {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.tool-frame .tool-validator section h4 {
+  color: var(--text-primary);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.tool-frame .tool-validator .validator-help,
+.tool-frame .tool-validator .validator-provenance {
+  margin: 8px 0 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.tool-frame .tool-validator select,
+.tool-frame .tool-validator textarea {
+  width: 100%;
+}
+.tool-frame .tool-validator textarea {
+  min-height: 520px;
+  resize: vertical;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+.tool-frame .tool-validator .validator-verdict .verdict { margin-top: 8px; }
+.tool-frame .tool-validator .validator-diagnostics .diags {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+}
+.tool-frame .tool-validator .validator-diagnostics .diags li {
+  padding: 9px 11px;
+  background: var(--surface);
+}
+.tool-frame .tool-validator .validator-provenance-panel {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f7f9fb;
+}
+.tool-frame .tool-validator .validator-provenance-panel h4 { margin-bottom: 6px; }
+.tool-frame .tool-validator .validator-provenance { margin: 0; }
+@media (max-width: 760px) {
+  .tool-frame .tool-validator { grid-template-columns: minmax(0, 1fr); }
+  .tool-frame .tool-validator textarea { min-height: 360px; }
+}

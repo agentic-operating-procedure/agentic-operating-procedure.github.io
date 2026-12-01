@@ -13,7 +13,7 @@ const pick = el('select', { 'aria-label': 'Published AOP validation fixture' });
 const box = el('textarea', { spellcheck: 'false', 'aria-label': 'AOP document JSON' });
 const verdict = el('div', { class: 'verdict warn' }, ['Paste an AOP document or pick a fixture.']);
 const diags = el('ul', { class: 'diags' });
-const schemaInfo = el('p', { style: 'font-size:12.5px; color:var(--ink-faint)' });
+const schemaInfo = el('p', { class: 'validator-provenance' });
 
 const fixtures = {};
 let schema = null;
@@ -49,18 +49,32 @@ pick.addEventListener('change', () => {
 box.addEventListener('input', run);
 
 ui.mount(
-  el('div', { class: 'tool' }, [
-    el('div', { class: 'pane' }, [
-      el('h4', {}, ['The AOP document (JSON)']),
-      pick,
-      el('div', { style: 'height:10px' }),
-      box,
+  el('div', { class: 'tool tool-validator' }, [
+    el('div', { class: 'pane validator-input' }, [
+      el('section', { class: 'validator-fixture', 'aria-labelledby': 'validator-fixture-heading' }, [
+        el('h4', { id: 'validator-fixture-heading' }, ['1. Select a published fixture']),
+        pick,
+        el('p', { class: 'validator-help' }, ['Choose a valid, must-fail or adversarial example to load it into the document editor.']),
+      ]),
+      el('section', { class: 'validator-document', 'aria-labelledby': 'validator-document-heading' }, [
+        el('h4', { id: 'validator-document-heading' }, ['2. AOP document input']),
+        el('p', { class: 'validator-help' }, ['Edit the JSON directly. Validation reruns as the document changes.']),
+        box,
+      ]),
     ]),
-    el('div', { class: 'pane' }, [
-      el('h4', {}, ['Verdict (the real engine, in your browser)']),
-      verdict,
-      diags,
-      schemaInfo,
+    el('div', { class: 'pane validator-results' }, [
+      el('section', { class: 'validator-verdict', 'aria-labelledby': 'validator-verdict-heading' }, [
+        el('h4', { id: 'validator-verdict-heading' }, ['3. Validation result']),
+        verdict,
+      ]),
+      el('section', { class: 'validator-diagnostics', 'aria-labelledby': 'validator-diagnostics-heading' }, [
+        el('h4', { id: 'validator-diagnostics-heading' }, ['Diagnostics and clause checks']),
+        diags,
+      ]),
+      el('section', { class: 'validator-provenance-panel', 'aria-labelledby': 'validator-provenance-heading' }, [
+        el('h4', { id: 'validator-provenance-heading' }, ['Validation basis']),
+        schemaInfo,
+      ]),
     ]),
   ]),
 );
@@ -80,7 +94,7 @@ ui.mount(
   if (!fixtureCount) { ui.empty('No validator fixtures are published. You can still paste an AOP document to validate it.'); }
   const first = fx.valid?.[0];
   if (first) { pick.value = `valid/${first.name}`; box.value = JSON.stringify(first.json, null, 2); }
-  schemaInfo.textContent = `Schema: aop-document v${schema.$id ? '' : ''}with ${Object.keys(schema.properties || {}).length} top-level properties; the JS engine is parity-verified against the Python reference on all ${Object.values(fx).flat().length} fixtures.`;
+  schemaInfo.textContent = `Schema: aop-document with ${Object.keys(schema.properties || {}).length} top-level properties. The JavaScript engine is parity-verified against the Python reference on all ${fixtureCount} published fixtures.`;
   run();
   if (fixtureCount) ui.ready(`Validator ready. ${fixtureCount} published fixtures are available.`);
 })().catch((error) => ui.error('Validator data could not be loaded. ' + error.message));
