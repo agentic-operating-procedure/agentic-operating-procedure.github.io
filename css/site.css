@@ -628,3 +628,25 @@ nav.top .nav-menu a { border-radius:3px; }
   .source-authority { grid-template-columns:1fr; align-items:start; }
   .source-authority a { white-space:normal; }
 }
+
+
+/* D5.4 — lifecycle / architecture page archetype */
+.page-lifecycle { --page-reading-width: 100%; }
+.page-lifecycle .page-intro { max-width: 100%; }
+.page-lifecycle .lifecycle-overview { padding:24px; border:1px solid var(--line); background:var(--surface); }
+.page-lifecycle .lifecycle-stage-nav { margin-bottom:0; }
+.page-lifecycle .lifecycle-stage-panel { min-height:220px; }
+.page-lifecycle .lifecycle-stage-panel > h2 { margin:12px 0 10px; }
+.page-lifecycle .lifecycle-evidence { margin-top:20px; }
+.page-lifecycle .lifecycle-shadow .lifecycle-explanation {
+  max-width:900px; padding:20px 22px; border-left:3px solid var(--accent);
+  background:var(--surface); color:var(--ink-soft);
+}
+.page-lifecycle .lifecycle-shadow .lifecycle-explanation p:first-child { margin-top:0; }
+.page-lifecycle .lifecycle-shadow .lifecycle-explanation p:last-child { margin-bottom:0; }
+.page-lifecycle .lifecycle-actions { padding:22px 24px; border:1px solid var(--line); background:var(--surface); }
+@media (max-width:700px) {
+  .page-lifecycle .lifecycle-overview,
+  .page-lifecycle .lifecycle-actions { padding:16px; }
+  .page-lifecycle .lifecycle-stage-panel { min-height:0; }
+}
