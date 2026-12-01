@@ -229,6 +229,77 @@ try {
     await page.close();
   }
 
+  // The isolated D3 Procedure Canvas has its own contract: it intentionally does not use the shared site shell.
+  {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+    page.on('pageerror', error => evidence.errors.push({ page: '/prototypes/procedure-canvas-3d.html', message: error.message }));
+    const response = await page.goto(BASE_URL + '/prototypes/procedure-canvas-3d.html', { waitUntil: 'domcontentloaded' });
+    check(response?.ok(), 'D3 Procedure Canvas: route did not return a successful response');
+    await page.locator('#node-list button').nth(7).waitFor({ state: 'visible', timeout: 15000 });
+    check(await page.locator('#node-list button').count() === 8, 'D3 Procedure Canvas: semantic object list must contain all eight model objects');
+    check(await page.locator('h1').innerText() === 'Explore the structure in space.', 'D3 Procedure Canvas: primary heading missing or unexpected');
+
+    // Three.js may be unavailable in a headless browser. The semantic list and inspector must remain functional either way.
+    await page.waitForFunction(() => document.querySelector('#scene canvas') || document.querySelector('#load-error.visible'), { timeout: 20000 });
+    const rendererState = await page.evaluate(() => ({
+      canvas: Boolean(document.querySelector('#scene canvas')),
+      fallback: document.querySelector('#load-error')?.classList.contains('visible') || false,
+      status: document.querySelector('#scene-status')?.textContent || ''
+    }));
+    check(rendererState.canvas || rendererState.fallback,
+      'D3 Procedure Canvas: neither the WebGL canvas nor its explicit fallback state was rendered');
+
+    await page.getByRole('button', { name: 'Permitted path' }).click();
+    check(await page.locator('#inspect-title').innerText() === 'Prepare permitted action',
+      'D3 Procedure Canvas: permitted path did not select the agent activity');
+    await page.getByRole('button', { name: 'Review / escalation' }).click();
+    check(await page.locator('#inspect-title').innerText() === 'Review / escalate',
+      'D3 Procedure Canvas: review path did not select the human activity');
+    await page.getByRole('button', { name: 'Clear path' }).click();
+
+    const actorLayer = page.getByRole('button', { name: 'Actors' });
+    await actorLayer.click();
+    check(await actorLayer.getAttribute('aria-pressed') === 'false',
+      'D3 Procedure Canvas: actor layer did not expose its hidden state');
+    await actorLayer.click();
+    check(await actorLayer.getAttribute('aria-pressed') === 'true',
+      'D3 Procedure Canvas: actor layer did not restore its visible state');
+
+    await page.getByRole('button', { name: 'Scope and policy check' }).focus();
+    await page.keyboard.press('Enter');
+    check(await page.locator('#inspect-title').innerText() === 'Scope and policy check',
+      'D3 Procedure Canvas: keyboard selection did not synchronise the inspector');
+
+    await page.getByRole('button', { name: 'Reset view' }).click();
+    await page.addScriptTag({ content: axe.source });
+    const audit = await page.evaluate(async () => {
+      const result = await window.axe.run(document, {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }
+      });
+      return result.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => n.target) }));
+    });
+    evidence.accessibility.push({ page: '/prototypes/procedure-canvas-3d.html', violations: audit });
+    check(!audit.some(v => v.impact === 'critical'),
+      'D3 Procedure Canvas: critical accessibility violations: ' + audit.filter(v => v.impact === 'critical').map(v => v.id).join(', '));
+
+    const dimensions = [];
+    for (const viewport of VIEWPORTS) {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      const metrics = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth, bodyWidth: document.body.scrollWidth }));
+      const overflow = Math.max(metrics.documentWidth, metrics.bodyWidth) > metrics.width + 1;
+      check(!overflow, `D3 Procedure Canvas: horizontal overflow at ${viewport.name} (${JSON.stringify(metrics)})`);
+      dimensions.push({ ...viewport, ...metrics, horizontalOverflow: overflow });
+    }
+    evidence.pages.push({ path: '/prototypes/procedure-canvas-3d.html', name: 'Procedure Canvas D3', dimensions, rendererState });
+    evidence.interactions.push(
+      { test: 'D3 semantic list and renderer fallback', passed: rendererState.canvas || rendererState.fallback, rendererState },
+      { test: 'D3 permitted and review path traversal', passed: true },
+      { test: 'D3 semantic layer state', passed: true },
+      { test: 'D3 keyboard object selection', passed: true }
+    );
+    await page.close();
+  }
+
   check(evidence.errors.length === 0,
     `Browser runtime errors: ${evidence.errors.map(e => e.message).join('; ')}`);
 } catch (error) {

@@ -160,7 +160,7 @@ function fitView() { if(!camera)return;camera.position.set(12,10,20);camera.look
 function setLayer(layer,visible) {
   const types = layer==="actors" ? ["agent","human"] : layer==="authority" ? ["authority"] : ["evidence"];
   types.forEach(type=>model.nodes.filter(node=>node.type===type).forEach(node=>{const entry=objects.get(node.id);if(entry)entry.mesh.visible=visible;}));
-  model.relationships.forEach((edge,index)=>{const from=objects.get(edge.from),to=objects.get(edge.to);edges[index].line.visible=from.mesh.visible&&to.mesh.visible;});
+  model.relationships.forEach((edge,index)=>{const from=objects.get(edge.from),to=objects.get(edge.to);if(from&&to&&edges[index])edges[index].line.visible=from.mesh.visible&&to.mesh.visible;});
   if (reducedMotion && renderer) renderer.render(scene,camera);
 }
 async function init() {
