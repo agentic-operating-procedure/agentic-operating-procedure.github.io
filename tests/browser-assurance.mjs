@@ -135,7 +135,12 @@ try {
     await actors.click();
     check(await actors.getAttribute('aria-pressed') === 'false',
       'Homepage Procedure Canvas: actor layer state did not toggle');
-    evidence.interactions.push({ test: 'homepage semantic canvas, inspector, paths and layer controls', passed: true, renderer: rendererState });
+    await page.setViewportSize({ width: 390, height: 844 });
+    check(await page.locator('.procedure-mobile-flow').isVisible(),
+      'Homepage Procedure Canvas: mobile vertical path representation is not visible');
+    check(await page.locator('[data-procedure-mobile-object]').count() >= 8,
+      'Homepage Procedure Canvas: mobile vertical paths do not expose the procedure objects');
+    evidence.interactions.push({ test: 'homepage semantic canvas, inspector, paths, layers and mobile vertical representation', passed: true, renderer: rendererState });
     await page.close();
   }
 
