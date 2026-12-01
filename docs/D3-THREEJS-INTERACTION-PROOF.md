@@ -45,7 +45,8 @@ Demonstrate spatial navigation and semantic interaction for the accepted Procedu
 
 - `node tests/procedure-canvas.test.mjs` validates the data model.
 - The existing site-assurance workflow syntax-checks `js/*.js` and builds the static site.
-- Browser interaction, WebGL availability, keyboard and touch behaviour, reduced-motion behaviour, and all three browser engines require CI or manual browser evidence. Do not infer those results from the model test alone.
+- The browser assurance suite now exercises the D3 route in Chromium, Firefox and WebKit: semantic object availability, explicit WebGL/fallback state, decision-path traversal, semantic-layer state, keyboard object selection, critical axe findings and responsive overflow. Results must be read from the actual workflow run; the model test alone does not establish browser behaviour.
+- Pointer orbit, drag-versus-click behaviour, wheel zoom, touch gesture quality and WebGL visual fidelity still require hands-on review in a graphical browser. Automated route checks do not claim these aspects are fully validated.
 
 ## Review boundary
 
