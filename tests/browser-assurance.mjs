@@ -92,11 +92,11 @@ try {
   {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await page.goto(BASE_URL + '/', { waitUntil: 'networkidle' });
-    const explore = page.locator('nav[aria-label="Primary navigation"] summary').filter({ hasText: 'Explore' });
+    const explore = page.locator('nav[aria-label="Primary navigation"] summary').filter({ hasText: 'Understand' });
     await explore.focus();
     await page.keyboard.press('Enter');
     check(await explore.locator('xpath=..').evaluate(node => node.open),
-      'Primary navigation: Explore group did not open with Enter');
+      'Primary navigation: Understand group did not open with Enter');
     await page.keyboard.press('Tab');
     const menuLinkFocused = await page.evaluate(() => document.activeElement?.closest('.nav-menu') !== null);
     check(menuLinkFocused, 'Primary navigation: keyboard focus did not enter the expanded menu');
