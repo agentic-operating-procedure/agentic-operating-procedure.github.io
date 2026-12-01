@@ -41,6 +41,10 @@ try {
     check(await page.locator('h1').count() > 0, `${pageSpec.path}: missing primary heading`);
     check(await page.locator('nav[aria-label="Primary navigation"]').count() === 1,
       `${pageSpec.path}: primary navigation missing`);
+    const navigationGroups = await page.locator('nav[aria-label="Primary navigation"] summary').allTextContents();
+    check(['Understand','Specify','Engineer','Assure & publish','Adopt & learn','Govern']
+      .every(label => navigationGroups.includes(label)),
+      `${pageSpec.path}: organisation navigation groups are incomplete`);
 
     if (pageSpec.tool) {
       await page.locator('.tool-status.is-ready, .tool-status.is-empty, .tool-status.is-error')
