@@ -145,7 +145,7 @@ function onPick(event) {
   pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
   raycaster.setFromCamera(pointer,camera);
   const hits=raycaster.intersectObjects([...objects.values()].map(entry=>entry.mesh),false);
-  if(hits.length){const node=model.nodes.find(item=>item.id===hits[0].object.userData.nodeId);setInspector(node);}
+  if(hits.length){const node=model.nodes.find(item=>item.id===hits[0].object.userData.nodeId);setInspector(node);focusNode(node.id);}
 }
 function resize() {
   if(!renderer || !camera)return;
@@ -158,7 +158,7 @@ function fitView() { if(!camera)return;camera.position.set(12,10,20);camera.look
 function setLayer(layer,visible) {
   const types = layer==="actors" ? ["agent","human"] : layer==="authority" ? ["authority"] : ["evidence"];
   types.forEach(type=>model.nodes.filter(node=>node.type===type).forEach(node=>{const entry=objects.get(node.id);if(entry)entry.mesh.visible=visible;}));
-  model.relationships.forEach((edge,index)=>{const a=model.nodes.find(node=>node.id===edge.from),b=model.nodes.find(node=>node.id===edge.to);if(types.includes(a.type)||types.includes(b.type))edges[index].line.visible=visible;});
+  model.relationships.forEach((edge,index)=>{const from=objects.get(edge.from),to=objects.get(edge.to);edges[index].line.visible=from.mesh.visible&&to.mesh.visible;});
 }
 async function init() {
   try {
