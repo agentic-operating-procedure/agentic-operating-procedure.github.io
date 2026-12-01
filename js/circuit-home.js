@@ -1,4 +1,4 @@
-// Home system map. A schematic front door onto this site and the Agentic-Operation organisation.
+// Home system map. A schematic front door onto the Agentic Operating Procedure organisation.
 // Packages preview on hover and commit on click. Pins are the real pages and repositories.
 
 const AOP_ORG = "https://github.com/agentic-operating-procedure";
