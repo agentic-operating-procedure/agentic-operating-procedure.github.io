@@ -15,37 +15,43 @@
 </head>
 <body>
 <script type="module" src="js/shell.js?v=202611301510"></script><script type="module" src="js/render-concepts.js?v=202611301510"></script><script type="module" src="js/render-pages.js?v=202611301510"></script>
-<main id="main-content" class="site-main">
+<main id="main-content" class="site-main page-archetype page-editorial">
 
-<div class="hero"><h1>Concepts</h1>
-<p class="lead">The six-level hierarchy, the eight mandatory dimensions, the governing principle, and the trust architecture.</p></div>
+<header class="hero page-intro page-intro-editorial"><p class="page-eyebrow">Understand / Conceptual reference</p><h1>Concepts</h1>
+<p class="lead">The six-level hierarchy, the eight mandatory dimensions, the governing principle, and the trust architecture.</p><p class="page-intro-note">An explanatory guide to the concepts and relationships that shape Agentic Operating Procedure engineering.</p></header>
 
-<h2>The six-level hierarchy</h2>
+<section class="page-section page-section-featured" aria-labelledby="hierarchy-heading"><div class="section-heading"><span class="section-index">01 / STRUCTURE</span><h2 id="hierarchy-heading">The six-level hierarchy</h2><p>Understand the discipline, specification, execution components and operating mode as distinct levels.</p></div>
 <div id="hierarchy"></div>
 
-<h2>The eight mandatory dimensions</h2>
+</section>
+<section class="page-section" aria-labelledby="dimensions-heading"><div class="section-heading"><span class="section-index">02 / MODEL</span><h2 id="dimensions-heading">The eight mandatory dimensions</h2>
 <p>Every AOP populates all eight. An AOP that omits one is not a degraded AOP; it is not an AOP.</p>
 <div id="dimensions" class="grid cols-2"></div>
 
-<h2 id="trust">The trust architecture</h2>
+</section>
+<section class="page-section" aria-labelledby="trust-heading"><div class="section-heading"><span class="section-index">03 / ASSURANCE</span><h2 id="trust-heading">The trust architecture</h2>
 <p>Four assurance mechanisms, and the order matters: prevent is structural, verify is independent, oversee is human, audit is total.</p>
 <div class="grid cols-2" data-section="trust-architecture"></div>
 
-<h2>The governing principle</h2>
+</section>
+<section class="page-section" aria-labelledby="principle-heading"><div class="section-heading"><span class="section-index">04 / GOVERNING PRINCIPLE</span><h2 id="principle-heading">The governing principle</h2></div>
 <div class="card"><h3>The procedure governs the agent</h3>
 <p>The agent operates within the authority, the constraints and the assurance requirements the AOP establishes. It cannot self-authorise: the authority check is performed by a component outside the model context, so the agent cannot influence the outcome of the check that governs it.</p>
 <p>This is the single technical commitment on which the rest of the estate rests. Every other design decision is downstream of it.</p></div>
 
-<h2>The compile-and-run loop</h2>
+</section>
+<section class="page-section" aria-labelledby="loop-heading"><div class="section-heading"><span class="section-index">05 / LIFECYCLE</span><h2 id="loop-heading">The compile-and-run loop</h2></div>
 <pre>   observe --&gt; model --&gt; compile --&gt; execute
       ^                               |
       |                               v
       +--------- observed cases &lt;--- evidence</pre>
 <p>Execution evidence becomes new observation; the AOP stays true to the work because it is continuously re-derived from the work. Loop hygiene rules (origin tagging, the protected human reservoir) keep the baseline from learning the agent's own behaviour.</p>
 
-<h2>Relationship to the Zero-Trust Agent Framework</h2>
+</section>
+<section class="page-section" aria-labelledby="framework-heading"><div class="section-heading"><span class="section-index">06 / RELATED FRAMEWORK</span><h2 id="framework-heading">Relationship to the Zero-Trust Agent Framework</h2></div>
 <p><a href="https://github.com/Zero-TAF" target="_blank" rel="noopener">Zero-TAF</a> is the recognised trust framework whose runtime realisation AOP profiles: Zero-TAF defines the trust semantics (no implicit trust; the decision as the protected unit; per-task signed mandates); this programme binds them into procedural execution. The mapping direction is one-way and recorded in <a href="https://github.com/agentic-operating-procedure/aop-governance" target="_blank" rel="noopener">aop-governance</a> (CR-038).</p>
 
+</section>
 </main>
 </body>
 </html>
