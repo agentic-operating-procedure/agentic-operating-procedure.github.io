@@ -68,6 +68,20 @@ try {
       check(frameContract.statusFirst && frameContract.statusRole === 'status'
         && frameContract.statusLive === 'polite' && frameContract.workspace,
         `${pageSpec.path}: shared workspace status/content contract is incomplete`);
+      if (pageSpec.path === '/playground.html') {
+        const playgroundContract = await page.locator('.tool-playground').evaluate(tool => ({
+          context: Boolean(tool.querySelector('.playground-context-note')),
+          proposal: Boolean(tool.querySelector('.playground-proposal #playground-proposal-heading')),
+          decision: Boolean(tool.querySelector('.playground-decision .verdict')),
+          ruleBasis: Boolean(tool.querySelector('.playground-decision .diags')),
+          history: Boolean(tool.querySelector('.playground-history')),
+          actionControl: Boolean(tool.querySelector('select[aria-label="Proposed action"]')),
+          contextControl: Boolean(tool.querySelector('textarea[aria-label="Case context JSON"]')),
+          parameterControl: Boolean(tool.querySelector('textarea[aria-label="Action parameter payload JSON"]')),
+        }));
+        check(Object.values(playgroundContract).every(Boolean),
+          'Playground: task-specific context, proposal, decision, rule basis and history composition is incomplete');
+      }
     }
 
     // Audit rendered pages with axe. Critical violations fail the gate;
