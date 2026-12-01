@@ -235,7 +235,7 @@ SCRIPTS = {
 
 # Generated publication inventory: derive the page list from the canonical page source.
 SITE_PAGE_META = {
-  'index.html': ('Home', 'Entry point', 'Homepage and persona journeys.'),
+  'index.html': ('Home', 'Organisation front door', 'AOP organisation map, repository domains and persona journeys.'),
   'tools.html': ('Tools Workbench', 'Tools', 'Guided catalogue of the five interactive tools.'),
   'concepts.html': ('Concepts', 'Learn', 'Core concepts and trust architecture.'),
   'specification.html': ('Specification', 'Normative', 'Normative clause families and schemas.'),
