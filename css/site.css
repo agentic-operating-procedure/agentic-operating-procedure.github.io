@@ -516,3 +516,66 @@ nav.top .nav-group > summary:focus-visible { outline:3px solid var(--accent); ou
   .procedure-mobile-path button strong{display:block;font-size:12px}
   .procedure-mobile-path button small{display:block;margin-top:3px;font:9px var(--mono);color:var(--ink-faint)}
 }
+
+
+/* CR-AO-WEB-003 D5.3: shared foundation and shell refinement */
+:root {
+  --page: #f7f9fb;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-soft);
+  --content-wide: var(--maxw);
+  --paper: var(--surface);
+}
+body { background:var(--page); color:var(--text-primary); }
+.site-header {
+  background:rgba(255,255,255,.97);
+  border-bottom-color:#d8e0e7;
+}
+.site-header .inner {
+  min-height:68px;
+  padding-inline:clamp(16px,2.4vw,28px);
+}
+.brand { gap:11px; }
+.brand .mark {
+  width:36px; height:36px;
+  font-size:10px; font-weight:650; letter-spacing:-.04em;
+}
+.brand-name strong { font-size:15px; line-height:1.2; }
+.brand-name small {
+  margin-top:3px; font-family:var(--sans); font-size:10px;
+  font-weight:550; letter-spacing:.045em; text-transform:uppercase;
+}
+nav.top .nav-group > summary {
+  border:1px solid transparent;
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease;
+}
+nav.top .nav-group[open] > summary { border-color:var(--line); }
+nav.top .nav-menu {
+  border-radius:4px; background:var(--surface);
+  box-shadow:0 12px 30px -18px rgba(21,38,60,.38);
+}
+nav.top .nav-menu a { border-radius:3px; }
+.site-footer { background:var(--page); }
+.site-footer .inner { row-gap:10px; }
+.skip-link {
+  position:fixed; z-index:1000; top:8px; left:8px;
+  transform:translateY(-160%); padding:10px 14px;
+  border:1px solid var(--ink); background:#fff; color:var(--ink);
+  font-weight:650; text-decoration:none;
+}
+.skip-link:focus {
+  transform:translateY(0);
+  outline:3px solid var(--accent); outline-offset:3px;
+}
+:where(a,button,summary,input,select,textarea):focus-visible {
+  outline:3px solid var(--accent); outline-offset:3px;
+}
+@media(max-width:700px) {
+  .site-header .inner { padding-inline:16px; }
+  .brand-name strong { font-size:14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  nav.top .nav-group > summary { transition:none; }
+}
