@@ -181,10 +181,13 @@ try {
       passed: tooltipFocused, ...focusState, ...tooltip
     });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    const animation = await page.locator('.home-model-pulse').evaluate(node => getComputedStyle(node).animationDuration);
-    check(animation === '1e-05s' || animation === '0.00001s' || animation === '0s',
-      `Reduced motion: homepage pulse animation remained active (${animation})`);
-    evidence.interactions.push({ test: 'reduced motion', animationDuration: animation });
+    const reducedMotionState = await page.evaluate(() => ({
+      preference: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      runningAnimations: document.getAnimations().filter(animation => animation.playState === 'running').length,
+    }));
+    check(reducedMotionState.preference && reducedMotionState.runningAnimations === 0,
+      `Reduced motion: expected the preference to be active with no running animations (${JSON.stringify(reducedMotionState)})`);
+    evidence.interactions.push({ test: 'reduced motion', ...reducedMotionState });
     await page.close();
   }
 
