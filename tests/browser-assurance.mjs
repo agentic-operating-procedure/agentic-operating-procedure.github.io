@@ -116,6 +116,10 @@ try {
     await page.locator('#procedure-object-list button').nth(7).waitFor({ state: 'visible', timeout: 15000 });
     check(await page.locator('#procedure-object-list button').count() === 8,
       'Homepage Procedure Canvas: semantic object directory must contain all eight model objects');
+    await page.waitForFunction(() =>
+      document.querySelector('#procedure-scene canvas')
+      || document.querySelector('#procedure-scene-status')?.classList.contains('is-fallback'),
+      { timeout: 20000 });
     const rendererState = await page.evaluate(() => ({
       canvas: Boolean(document.querySelector('#procedure-scene canvas')),
       fallback: document.querySelector('#procedure-scene-status')?.classList.contains('is-fallback') || false,
