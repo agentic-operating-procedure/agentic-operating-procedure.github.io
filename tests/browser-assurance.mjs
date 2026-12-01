@@ -41,6 +41,10 @@ try {
     check(await page.locator('h1').count() > 0, `${pageSpec.path}: missing primary heading`);
     check(await page.locator('nav[aria-label="Primary navigation"]').count() === 1,
       `${pageSpec.path}: primary navigation missing`);
+    const navigationGroups = await page.locator('nav[aria-label="Primary navigation"] summary').allTextContents();
+    check(['Understand','Specify','Engineer','Assure & publish','Adopt & learn','Govern']
+      .every(label => navigationGroups.includes(label)),
+      `${pageSpec.path}: organisation navigation groups are incomplete`);
 
     if (pageSpec.tool) {
       await page.locator('.tool-status.is-ready, .tool-status.is-empty, .tool-status.is-error')
@@ -92,11 +96,11 @@ try {
   {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await page.goto(BASE_URL + '/', { waitUntil: 'networkidle' });
-    const explore = page.locator('nav[aria-label="Primary navigation"] summary').filter({ hasText: 'Explore' });
+    const explore = page.locator('nav[aria-label="Primary navigation"] summary').filter({ hasText: 'Understand' });
     await explore.focus();
     await page.keyboard.press('Enter');
     check(await explore.locator('xpath=..').evaluate(node => node.open),
-      'Primary navigation: Explore group did not open with Enter');
+      'Primary navigation: Understand group did not open with Enter');
     await page.keyboard.press('Tab');
     const menuLinkFocused = await page.evaluate(() => document.activeElement?.closest('.nav-menu') !== null);
     check(menuLinkFocused, 'Primary navigation: keyboard focus did not enter the expanded menu');

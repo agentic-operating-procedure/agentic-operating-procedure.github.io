@@ -402,3 +402,27 @@ html, body { min-width: 320px; overflow-x: clip; }
 }
 @media (prefers-reduced-motion: reduce) { .circuit-pulse { display:none; } }
 
+
+/* CR-AO-WEB-001 I1: organisation-domain navigation refinements */
+nav.top { gap:4px; }
+nav.top .nav-group > summary { font-size:13px; padding-inline:9px; }
+nav.top .nav-menu { max-height:min(72vh,680px); overflow-y:auto; overscroll-behavior:contain; }
+nav.top .nav-menu a[target="_blank"]::after {
+  content:"↗"; display:inline-block; margin-left:8px; color:var(--ink-faint); font-size:11px;
+}
+nav.top .nav-menu a:focus-visible,
+nav.top .nav-group > summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+@media (min-width:1101px) {
+  .site-header .inner { gap:14px; }
+  nav.top { margin-left:auto; }
+}
+@media (max-width:1100px) {
+  nav.top { display:flex; flex-wrap:wrap; gap:4px; }
+  nav.top .nav-menu { position:absolute; }
+}
+@media (max-width:700px) {
+  nav.top { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; }
+  nav.top .nav-group > summary { text-align:center; padding:9px 5px; white-space:normal; }
+  nav.top .nav-menu { left:0; right:auto; min-width:min(280px,calc(100vw - 32px)); }
+  nav.top .nav-group:nth-last-child(-n+2) .nav-menu { left:auto; right:0; }
+}

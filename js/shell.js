@@ -26,24 +26,78 @@ export function el(tag, attrs = {}, children = []) {
   for (const child of children) node.append(child);
   return node;
 }
+// Navigation is organised around the organisation's repository domains.
+// Internal routes remain stable; repository links take visitors to authoritative sources.
 const NAV_GROUPS = [
-  { label:'Explore', items:[['index.html','Home'],['concepts.html','Concepts'],['specification.html','Specification']] },
-  { label:'Apply', items:[['pipeline.html','Pipeline'],['adoption.html','Adoption'],['exemplar.html','5G Exemplar']] },
-  { label:'Tools', items:[['tools.html','Tools Workbench'],['playground.html','Guardrail Playground'],['validator.html','AOP Validator'],['visualizer.html','Pipeline Visualizer'],['ladder.html','Risk Ladder'],['replay.html','Exemplar Replay']] },
-  { label:'Govern', items:[['estate.html','Estate'],['governance.html','Governance']] },
+  { label:'Understand', items:[
+    ['index.html','Home'], ['concepts.html','Concepts'],
+    ['https://github.com/agentic-operating-procedure/aop-foundations','Foundations','external'],
+    ['https://github.com/agentic-operating-procedure/aop-landscape','Landscape','external'],
+  ] },
+  { label:'Specify', items:[
+    ['specification.html','Specification'],
+    ['pipeline.html','Lifecycle pipeline'],
+    ['https://github.com/agentic-operating-procedure/aop-architecture','Reference architecture','external'],
+  ] },
+  { label:'Engineer', items:[
+    ['https://github.com/agentic-operating-procedure/aop-context-graph','Operational grounding','external'],
+    ['tools.html','Tools workbench'], ['playground.html','Guardrail playground'],
+    ['validator.html','AOP validator'], ['visualizer.html','Pipeline visualizer'],
+    ['ladder.html','Decision-rights ladder'], ['replay.html','Exemplar replay'],
+    ['https://github.com/agentic-operating-procedure/aop-reference-harness','Reference runtime','external'],
+    ['https://github.com/agentic-operating-procedure/aop-toolkit','Toolkit source','external'],
+  ] },
+  { label:'Assure & publish', items:[
+    ['https://github.com/agentic-operating-procedure/aop-conformance','Conformance','external'],
+    ['https://github.com/agentic-operating-procedure/aop-evaluation','Evaluation','external'],
+    ['https://github.com/agentic-operating-procedure/aop-registry','Registry','external'],
+    ['estate.html','Repository estate'],
+  ] },
+  { label:'Adopt & learn', items:[
+    ['adoption.html','Adoption playbook'], ['exemplar.html','5G worked exemplar'],
+    ['https://github.com/agentic-operating-procedure/aop-examples','Example source','external'],
+    ['https://github.com/agentic-operating-procedure/aop-adoption','Adoption source','external'],
+  ] },
+  { label:'Govern', items:[
+    ['governance.html','Governance'],
+    ['https://github.com/agentic-operating-procedure/aop-governance','Governance records','external'],
+    ['https://github.com/agentic-operating-procedure/.github','Contribute','external'],
+    ['https://github.com/agentic-operating-procedure','GitHub organisation','external'],
+  ] },
 ];
 export function renderShell(active) {
   const nav = el('nav', { class:'top', 'aria-label':'Primary navigation' });
   for (const group of NAV_GROUPS) {
     const isActive = group.items.some(([href]) => href === active);
-    const summary = el('summary', {}, [group.label]);
-    const menu = el('div', { class:'nav-menu' }, group.items.map(([href,label]) =>
-      el('a', { href, class:href===active?'active':'', ...(href===active?{'aria-current':'page'}:{}) }, [label])));
+    const summary = el('summary', { 'aria-label':group.label }, [group.label]);
+    const menu = el('div', { class:'nav-menu' }, group.items.map(([href,label,kind]) =>
+      el('a', {
+        href,
+        class:href===active?'active':'',
+        ...(href===active?{'aria-current':'page'}:{}),
+        ...(kind==='external'?{target:'_blank',rel:'noopener noreferrer'}:{})
+      }, [label])));
     const details = el('details', { class:isActive?'nav-group active-group':'nav-group' }, [summary,menu]);
-    details.addEventListener('toggle', () => { if (details.open) nav.querySelectorAll('details[open]').forEach(other => { if (other!==details) other.open=false; }); });
+    details.addEventListener('toggle', () => {
+      if (details.open) nav.querySelectorAll('details[open]').forEach(other => { if (other!==details) other.open=false; });
+    });
+    summary.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && details.open) {
+        details.open = false;
+        summary.focus();
+      }
+    });
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        details.open = false;
+        summary.focus();
+      }
+    });
     nav.append(details);
   }
-  document.addEventListener('click', event => { if (!nav.contains(event.target)) nav.querySelectorAll('details[open]').forEach(d => d.open=false); });
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target)) nav.querySelectorAll('details[open]').forEach(d => { d.open=false; });
+  });
   const header = el('header', { class:'site-header' }, [el('div', { class:'inner' }, [
     el('a', { class:'brand', href:'index.html' }, [
       el('span', { class:'mark', 'aria-hidden':'true' }, ['AO']),
