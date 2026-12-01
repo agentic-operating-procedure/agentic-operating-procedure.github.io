@@ -6,6 +6,10 @@ All notable changes to this site are documented here. The site is a rendering su
 
 ### Changed
 
+- Align the Guardrail Playground around case context and proposal inputs alongside decision, rule-basis and session-history results.
+
+### Changed
+
 - Refine the shared browser-tool workspace frame, controls, result states and responsive panel surfaces without changing tool behaviour.
 
 ### Added
