@@ -5,6 +5,7 @@ const model = JSON.parse(await readFile(new URL("../data/procedure-canvas-exampl
 const rendererSource = await readFile(new URL("../js/procedure-canvas-home.js", import.meta.url), "utf8");
 assert.ok(rendererSource.includes("../vendor/three/three.module.min.js"), "homepage renderer must use the local pinned Three.js module");
 assert.ok(!rendererSource.includes("cdn.jsdelivr.net"), "homepage renderer must not depend on a public Three.js CDN");
+assert.ok(!rendererSource.includes("requestAnimationFrame("), "homepage scene must not continuously animate while idle");
 const ids = new Set(model.nodes.map(node => node.id));
 assert.equal(model.status, "illustrative");
 assert.equal(model.source.path, "prototypes/procedure-canvas.html");
