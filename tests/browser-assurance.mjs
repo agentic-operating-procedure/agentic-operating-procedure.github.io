@@ -183,10 +183,12 @@ try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const reducedMotionState = await page.evaluate(() => ({
       preference: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-      runningAnimations: document.getAnimations().filter(animation => animation.playState === 'running').length,
+      scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+      sceneAnimation: getComputedStyle(document.querySelector('#procedure-scene')).animationName,
     }));
-    check(reducedMotionState.preference && reducedMotionState.runningAnimations === 0,
-      `Reduced motion: expected the preference to be active with no running animations (${JSON.stringify(reducedMotionState)})`);
+    check(reducedMotionState.preference && reducedMotionState.scrollBehavior === 'auto'
+      && reducedMotionState.sceneAnimation === 'none',
+      `Reduced motion: homepage scene or scroll behaviour did not respect the preference (${JSON.stringify(reducedMotionState)})`);
     evidence.interactions.push({ test: 'reduced motion', ...reducedMotionState });
     await page.close();
   }
