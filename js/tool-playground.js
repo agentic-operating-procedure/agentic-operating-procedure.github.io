@@ -117,23 +117,30 @@ ui.mount(
         el('button', { class: 'btn', onclick: resetContext }, ['Reset context']),
         el('button', { class: 'btn', onclick: tamper, title: 'Inject an untrusted fact trying to steer the guardrail' }, ['Inject hostile fact (untrusted)']),
       ]),
-      el('p', { style: 'font-size:12.5px; color:var(--ink-faint); margin-top:8px' },
+      el('p', { class: 'playground-context-note' },
         ['Untrusted facts are invisible to the guardrail (NM-STR-16): add them, change them, the decision will not move. Only the AOP-declared attested facts are in the decision context.']),
-    ]),
-    el('div', { class: 'pane' }, [
-      el('h4', {}, ['3. Propose an action']),
-      actionSel,
-      el('label', {}, ['Parameter payload']),
-      paramsBox,
-      el('div', { style: 'margin:10px 0; display:flex; gap:8px; flex-wrap:wrap' }, [
-        el('button', { class: 'btn primary', onclick: propose }, ['Propose to the guardrail']),
+      el('section', { class: 'playground-proposal', 'aria-labelledby': 'playground-proposal-heading' }, [
+        el('h4', { id: 'playground-proposal-heading' }, ['3. Propose an action']),
+        actionSel,
+        el('label', {}, ['Parameter payload']),
+        paramsBox,
+        el('div', { class: 'playground-propose-action' }, [
+          el('button', { class: 'btn primary', onclick: propose }, ['Propose to the guardrail']),
+        ]),
       ]),
-      verdictBox,
-      ruleBox,
-      el('h4', { style: 'margin-top:16px' }, ['Session history']),
-      historyBox,
     ]),
-  ]),
+    el('div', { class: 'pane playground-results' }, [
+      el('section', { class: 'playground-decision', 'aria-label': 'Decision result and rule basis' }, [
+        el('h4', {}, ['Decision and rule basis']),
+        verdictBox,
+        ruleBox,
+      ]),
+      el('section', { class: 'playground-history', 'aria-labelledby': 'playground-history-heading' }, [
+        el('h4', { id: 'playground-history-heading' }, ['Session history']),
+        historyBox,
+      ]),
+    ]),
+  ], { class: 'tool tool-playground' }),
 );
 
 (async () => {
