@@ -68,6 +68,19 @@ try {
       check(frameContract.statusFirst && frameContract.statusRole === 'status'
         && frameContract.statusLive === 'polite' && frameContract.workspace,
         `${pageSpec.path}: shared workspace status/content contract is incomplete`);
+      if (pageSpec.path === '/visualizer.html') {
+        const visualizerContract = await page.locator('.tool-visualizer').evaluate(tool => ({
+          context: Boolean(tool.querySelector('.visualizer-context[aria-label="Pipeline stage context"]')),
+          stageControl: Boolean(tool.querySelector('#pipeline-stage')),
+          evidence: Boolean(tool.querySelector('.visualizer-evidence[aria-label="Stage evidence and outputs"]')),
+          boundary: Boolean(tool.querySelector('.visualizer-boundary[aria-label="Interpretation boundary"]')),
+          boundaryText: tool.querySelector('.visualizer-boundary')?.innerText || '',
+        }));
+        check(visualizerContract.context && visualizerContract.stageControl
+          && visualizerContract.evidence && visualizerContract.boundary
+          && /not a live operational pipeline/i.test(visualizerContract.boundaryText),
+          'Pipeline Visualizer: stage context, evidence output and interpretation boundary composition is incomplete');
+      }
       if (pageSpec.path === '/validator.html') {
         const validatorContract = await page.locator('.tool-validator').evaluate(tool => ({
           fixtureSelection: Boolean(tool.querySelector('.validator-fixture select[aria-label="Published AOP validation fixture"]')),
