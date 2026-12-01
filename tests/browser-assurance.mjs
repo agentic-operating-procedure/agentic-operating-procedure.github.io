@@ -108,6 +108,32 @@ try {
     await page.close();
   }
 
+  // The homepage map must expose the six AOP domains and every organisation repository.
+  {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    await page.goto(BASE_URL + '/', { waitUntil: 'networkidle' });
+    const expectedDomains = ['Understand', 'Specify and design', 'Engineer',
+      'Assure and publish', 'Adopt and learn', 'Govern'];
+    const filters = await page.locator('.circuit-filters button').allTextContents();
+    check(expectedDomains.every(label => filters.includes(label)),
+      'Homepage system map: one or more organisation domains are missing');
+    const expectedRepos = ['.github', 'aop-governance', 'aop-foundations', 'aop-landscape',
+      'aop-spec', 'aop-architecture', 'aop-context-graph', 'aop-toolkit',
+      'aop-reference-harness', 'aop-registry', 'aop-conformance', 'aop-evaluation',
+      'aop-adoption', 'aop-examples'];
+    const discovered = new Set();
+    for (const id of ['cpu','model','principles','spec','execute','assure','sources']) {
+      await page.locator(`.circuit-pkg[data-id="${id}"]`).click();
+      const links = await page.locator('.circuit-detail a[href^="https://github.com/agentic-operating-procedure/"]').evaluateAll(nodes => nodes.map(node => new URL(node.href).pathname.split('/').filter(Boolean).at(-1)));
+      links.forEach(slug => discovered.add(slug));
+    }
+    const missing = expectedRepos.filter(slug => !discovered.has(slug));
+    check(missing.length === 0,
+      `Homepage system map: organisation repositories missing from map links: ${missing.join(', ')}`);
+    evidence.interactions.push({ test: 'homepage six-domain and repository-map coverage', passed: missing.length === 0, repositoryCount: discovered.size });
+    await page.close();
+  }
+
   // Tooltip must be available to keyboard focus, not hover alone.
   {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
