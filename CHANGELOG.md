@@ -6,8 +6,12 @@ All notable changes to this site are documented here. The site is a rendering su
 
 ### Changed
 
+- Align the AOP Validator around published fixture selection and document editing alongside validation verdicts, diagnostics and the declared validation basis.
 - Align the Guardrail Playground around case context and proposal inputs alongside decision, rule-basis and session-history results.
 - Refine the shared browser-tool workspace frame, controls, result states and responsive panel surfaces without changing tool behaviour.
+- Site chrome uses the schematic palette (ink, paper, cyan signal) so the map, tools and reading pages share one instrument.
+- The site pages and the footer state the Apache-2.0 licence (CR-046 follow-up).
+- Licence: the site repository now carries the Apache-2.0 LICENSE (CR-046).
 
 ### Added
 
@@ -17,15 +21,6 @@ All notable changes to this site are documented here. The site is a rendering su
 
 - Tooltip contrast with keyboard focus in WebKit, which does not always match :focus-visible.
 - Homepage assurance: keep the reduced-motion pulse marker, and give keyboard tooltip traversal enough stops to reach the first described link.
-
-### Changed
-
-- Site chrome uses the schematic palette (ink, paper, cyan signal) so the map, tools and reading pages share one instrument.
-- The site pages and the footer state the Apache-2.0 licence (CR-046 follow-up).
-
-### Changed
-
-- Licence: the site repository now carries the Apache-2.0 LICENSE (CR-046).
 
 ## [0.1.0] - 2026-11-24
 
