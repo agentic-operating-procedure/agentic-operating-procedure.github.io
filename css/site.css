@@ -908,3 +908,24 @@ nav.top .nav-menu a { border-radius:3px; }
   .tool-frame .tool-visualizer { grid-template-columns: minmax(0, 1fr); }
   .tool-frame .tool-visualizer .visualizer-boundary { grid-column: 1; }
 }
+
+
+/* D5.5.3 — Decision-Rights Ladder workspace */
+.tool-ladder { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items:stretch; }
+.ladder-axes, .ladder-result { min-width:0; }
+.ladder-panel-heading { margin-bottom:22px; }
+.ladder-panel-heading h2 { margin:0 0 8px; font-size:21px; }
+.ladder-panel-heading p, .ladder-axis-question { color:var(--ink-soft); font-size:13.5px; margin:0 0 8px; }
+.ladder-axis { padding:13px 0 15px; border-top:1px solid var(--line); }
+.ladder-axis label { margin:0 0 5px; text-transform:capitalize; }
+.ladder-axis select { max-width:100%; }
+.ladder-result-heading { border-bottom:1px solid var(--line); padding-bottom:14px; }
+.ladder-kicker { color:var(--ink-faint); font:500 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; }
+.ladder-result-heading .verdict { margin:0; overflow-wrap:anywhere; }
+.ladder-result-explanation { color:var(--ink-soft); font-size:14px; }
+.ladder-assessment { margin-bottom:20px; }
+.ladder-assessment li { overflow-wrap:anywhere; }
+.ladder-boundary { margin-top:22px; padding:14px 16px; border:1px solid var(--line-strong); border-left:3px solid var(--accent); background:var(--neutral-soft); }
+.ladder-boundary strong { display:block; font-size:13px; margin-bottom:4px; }
+.ladder-boundary p { margin:0; color:var(--ink-soft); font-size:13px; }
+@media (max-width:900px) { .tool-ladder { grid-template-columns:minmax(0,1fr); } }

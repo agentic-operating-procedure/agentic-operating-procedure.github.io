@@ -1,6 +1,5 @@
-// Risk Ladder explorer: the five risk axes, the ladder, and how a decision's
-// class is derived. Editable axis assessments; the minimum class updates live.
-import { el, renderShell, loadData } from './shell.js';
+// Decision-Rights Ladder: five declared risk axes and their derived minimum authority constraint.
+import { el, renderShell } from './shell.js';
 import { createToolUI } from './tool-ui.js';
 
 renderShell('ladder.html');
@@ -18,58 +17,77 @@ const AXES = [
 ];
 
 const state = {};
-const controls = el('div', { class: 'pane' });
-const out = el('div', { class: 'pane' });
+const controls = el('section', { class: 'pane ladder-axes', 'aria-label': 'Risk-axis assessment' });
+const out = el('section', { class: 'pane ladder-result', 'aria-label': 'Derived authority constraint' });
 
 const MINIMUM = {
-  'irreversible': 'approval-required',
+  irreversible: 'approval-required',
   'always-human': 'approval-required',
   'estate-wide': 'approval-required',
-  'adjudicated': 'approval-required',
+  adjudicated: 'approval-required',
 };
 
 function minimumClass() {
-  // The ladder rule: an irreversible action, an always-human threshold, an
-  // estate-wide impact, or adjudicated assurance each force approval-required
-  // at minimum. Everything else may be autonomous under the ratified ladder.
   for (const [axis] of AXES) {
-    const v = state[axis];
-    if (MINIMUM[v]) return 'approval-required';
+    if (MINIMUM[state[axis]]) return 'approval-required';
   }
   return 'autonomous';
 }
 
 function render() {
   const mc = minimumClass();
+  const summary = AXES.map(([axis]) => `${axis}: ${state[axis]}`);
   out.replaceChildren(
-    el('div', { class: `verdict ${mc === 'autonomous' ? 'pass' : 'warn'}` },
-      [`MINIMUM AUTHORITY CLASS: ${mc.toUpperCase()}`]),
-    el('p', { style: 'color:var(--ink-soft); font-size:14px' },
-      ['The decision-rights ladder (NM-AUT-5, NM-AUT-6): the higher the position on any risk axis, the higher the minimum authority class. No rule may be more autonomous than its axes justify, and the guardrail enforces this at run time (NM-AUT-8: an irreversible action is never executed autonomously).']),
-    el('h3', {}, ['What this means for the AOP document']),
+    el('div', { class: 'ladder-result-heading' }, [
+      el('div', { class: 'ladder-kicker' }, ['Derived minimum']),
+      el('div', { class: `verdict ${mc === 'autonomous' ? 'pass' : 'warn'}` }, [
+        `MINIMUM AUTHORITY CLASS: ${mc.toUpperCase()}`,
+      ]),
+    ]),
+    el('p', { class: 'ladder-result-explanation' }, [
+      mc === 'autonomous'
+        ? 'None of the selected axes triggers the approval-required floor. This decision family may carry autonomous rules, subject to ratification on observed provenance (NM-AUT-7) and all other applicable constraints.'
+        : 'At least one selected axis triggers the approval-required floor. Rules for this family must carry status ratified AND authority approval-required. Prohibited rules need no ratification: they grant nothing.',
+    ]),
+    el('h3', {}, ['Assessment basis']),
+    el('ul', { class: 'diags ladder-assessment' }, summary.map(value => el('li', { class: 'info' }, [value]))),
+    el('h3', {}, ['Constraints carried into the AOP']),
     el('ul', { class: 'diags' }, [
-      el('li', { class: mc === 'autonomous' ? 'info' : '' },
-        mc === 'autonomous'
-          ? 'This decision family may carry autonomous rules, subject to ratification on observed provenance (NM-AUT-7).'
-          : `Rules for this family must carry status ratified AND authority ${mc}. Prohibited rules need no ratification: they grant nothing.`),
-      el('li', { class: 'info' }, ['Delegated authority attenuates: any delegation link can only narrow (NM-AUT-9).']),
-      el('li', { class: 'info' }, ['Operating modes (adoption) can always run this family more restrictively, never more permissively.']),
+      el('li', { class: 'info' }, ['Delegated authority attenuates: a delegation link can only narrow authority (NM-AUT-9).']),
+      el('li', { class: 'info' }, ['Operating modes may apply a more restrictive posture, never a more permissive one.']),
+      el('li', { class: 'info' }, ['Prohibited rules grant no authority and do not become permissible through ratification.']),
+    ]),
+    el('aside', { class: 'ladder-boundary', 'aria-label': 'Interpretation boundary' }, [
+      el('strong', {}, ['Interpretation boundary']),
+      el('p', {}, ['This instrument calculates a minimum authority constraint from the five selected axis values. It does not approve a proposal, grant delegated authority, ratify an AOP rule or establish that an action may execute. The result is an aid to interpreting the declared ladder, not an authorisation decision.']),
     ]),
   );
 }
 
+controls.append(
+  el('div', { class: 'ladder-panel-heading' }, [
+    el('h2', {}, ['Assess the decision context']),
+    el('p', {}, ['Select the value that best describes the decision family on each axis. The derived floor updates as the assessment changes.']),
+  ]),
+);
+
 for (const [axis, question, options] of AXES) {
   state[axis] = options[0];
-  const sel = el('select', { id: `risk-${axis}`, onchange: () => { state[axis] = sel.value; render(); } },
-    options.map((o) => el('option', { value: o }, [o])));
+  const select = el('select', {
+    id: `risk-${axis}`,
+    'aria-label': axis,
+    onchange: () => { state[axis] = select.value; render(); },
+  }, options.map(option => el('option', { value: option }, [option])));
   controls.append(
-    el('label', { for: `risk-${axis}` }, [axis]),
-    el('p', { style: 'margin:0 0 6px; font-size:13px; color:var(--ink-soft)' }, [question]),
-    sel,
+    el('div', { class: 'ladder-axis' }, [
+      el('label', { for: `risk-${axis}` }, [axis.replaceAll('-', ' ')]),
+      el('p', { class: 'ladder-axis-question' }, [question]),
+      select,
+    ]),
   );
 }
 
-ui.mount(el('div', { class: 'tool' }, [controls, out]));
+ui.mount(el('div', { class: 'tool tool-ladder' }, [controls, out]));
 render();
-ui.ready('Decision-Rights Ladder ready. Risk axes are editable and the minimum authority class updates as each axis changes.');
+ui.ready('Decision-Rights Ladder ready. Five risk axes are editable; the minimum authority constraint updates with the assessment.');
 }
