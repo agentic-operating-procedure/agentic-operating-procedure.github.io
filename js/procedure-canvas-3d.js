@@ -1,5 +1,5 @@
 const MODEL_URL = "../data/procedure-canvas-example.json";
-const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
+const THREE_URL = "../vendor/three/three.module.min.js";
 const palette = {trigger:0x285b78,step:0x547b91,decision:0xb78331,authority:0x9b681e,agent:0x6653a0,human:0x147b75,evidence:0x2b8a80,outcome:0x71838d};
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
