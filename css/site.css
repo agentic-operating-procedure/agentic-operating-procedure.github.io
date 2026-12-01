@@ -851,3 +851,60 @@ nav.top .nav-menu a { border-radius:3px; }
   .tool-frame .tool-validator { grid-template-columns: minmax(0, 1fr); }
   .tool-frame .tool-validator textarea { min-height: 360px; }
 }
+
+
+/* D5.5.3.3: Pipeline Visualizer stage-and-evidence composition */
+.tool-frame .tool-visualizer {
+  grid-template-columns: minmax(260px, .82fr) minmax(0, 1.38fr);
+  align-items: start;
+}
+.tool-frame .tool-visualizer > .pane {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.tool-frame .tool-visualizer > .pane > h4 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.tool-frame .tool-visualizer .visualizer-stage-control {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f7f9fb;
+}
+.tool-frame .tool-visualizer .visualizer-stage-control label {
+  margin: 0;
+}
+.tool-frame .tool-visualizer .visualizer-stage-control select {
+  width: 100%;
+}
+.tool-frame .tool-visualizer .visualizer-boundary {
+  grid-column: 1 / -1;
+  padding: 14px 17px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: #f7f9fb;
+}
+.tool-frame .tool-visualizer .visualizer-boundary strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+.tool-frame .tool-visualizer .visualizer-boundary p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  .tool-frame .tool-visualizer { grid-template-columns: minmax(0, 1fr); }
+  .tool-frame .tool-visualizer .visualizer-boundary { grid-column: 1; }
+}

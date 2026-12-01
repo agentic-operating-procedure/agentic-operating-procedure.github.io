@@ -10,9 +10,13 @@ else {
 const ui = createToolUI(root, 'Pipeline Visualizer');
 
 const stageSel = el('select');
-const left = el('div', { class: 'pane' });
-const right = el('div', { class: 'pane' });
-const tool = el('div', { class: 'tool', style: 'grid-template-columns: 320px 1fr' }, [left, right]);
+const left = el('section', { class: 'pane visualizer-context', 'aria-label': 'Pipeline stage context' });
+const right = el('section', { class: 'pane visualizer-evidence', 'aria-label': 'Stage evidence and outputs' });
+const boundary = el('aside', { class: 'visualizer-boundary', 'aria-label': 'Interpretation boundary' }, [
+  el('strong', {}, ['Interpretation boundary']),
+  el('p', {}, ['This workspace presents a published 5G exemplar corpus and locally calculated stage views. It is not a live operational pipeline, telemetry feed or execution environment. The execute-stage replay evaluates sample actions with the browser guardrail engine; it does not perform actions in enterprise systems.']),
+]);
+const tool = el('div', { class: 'tool tool-visualizer' }, [left, right, boundary]);
 ui.mount(tool);
 
 let corpus, aop, guardrail;
@@ -41,11 +45,14 @@ function card(title, body) {
 function renderStage() {
   const stage = stageSel.value;
   left.replaceChildren(
-    el('label', { for: 'pipeline-stage' }, ['Pipeline stage']),
-    stageSel,
+    el('h4', {}, ['Stage context']),
+    el('div', { class: 'visualizer-stage-control' }, [
+      el('label', { for: 'pipeline-stage' }, ['Pipeline stage']),
+      stageSel,
+    ]),
   );
   stageSel.id = 'pipeline-stage';
-  right.replaceChildren();
+  right.replaceChildren(el('h4', {}, ['Evidence and outputs']));
 
   if (stage === 'observe') {
     left.append(card('What observation sees', 'Task-level work context across the network assurance platform, KPI analytics, the element manager and the field-service system: including the UI-driven steps that never appear in API logs. The capture surface is declared; personal content is excluded at source; the work is modelled, not the person.'));
