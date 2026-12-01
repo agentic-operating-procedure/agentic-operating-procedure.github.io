@@ -4,6 +4,10 @@ All notable changes to this site are documented here. The site is a rendering su
 
 ## [Unreleased]
 
+### Changed
+
+- Refine the shared browser-tool workspace frame, controls, result states and responsive panel surfaces without changing tool behaviour.
+
 ### Added
 
 - Schematic front door: the homepage is an interactive system map onto the procedure site, the operating-model site, the browser tools and both GitHub organisations. Existing pages and tools are unchanged in purpose.
