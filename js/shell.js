@@ -99,11 +99,11 @@ export function renderShell(active) {
     if (!nav.contains(event.target)) nav.querySelectorAll('details[open]').forEach(d => { d.open=false; });
   });
   const header = el('header', { class:'site-header' }, [el('div', { class:'inner' }, [
-    el('a', { class:'brand', href:'index.html' }, [
-      el('span', { class:'mark', 'aria-hidden':'true' }, ['AO']),
+    el('a', { class:'brand', href:'index.html', 'aria-label':'Agentic Operating Procedure home' }, [
+      el('span', { class:'mark', 'aria-hidden':'true' }, ['AOP']),
       el('span', { class:'brand-name' }, [
-        el('strong', {}, ['Agentic Operation']),
-        el('small', {}, ['Procedure · Operating model']),
+        el('strong', {}, ['Agentic Operating Procedure']),
+        el('small', {}, ['Procedural engineering']),
       ]),
     ]),
     nav,
@@ -114,7 +114,8 @@ export function renderShell(active) {
     el('a', { href:'https://github.com/agentic-operating-procedure', target:'_blank', rel:'noopener' }, ['AOP on GitHub']),
     el('a', { href:'https://github.com/Agentic-Operation', target:'_blank', rel:'noopener' }, ['Agentic-Operation']),
   ])]);
-  document.body.prepend(header); document.body.append(footer);
+  const skipLink = el('a', { class:'skip-link', href:'#main-content' }, ['Skip to main content']);
+  document.body.prepend(header); document.body.prepend(skipLink); document.body.append(footer);
 }
 export async function versionBadges(target) {
   try {
