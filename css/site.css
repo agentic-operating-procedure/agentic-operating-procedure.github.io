@@ -729,3 +729,60 @@ nav.top .nav-menu a { border-radius:3px; }
   .tool-frame .tool > .pane { padding: 17px; }
   .tool-frame .tool .pane h4 { margin-bottom: 10px; }
 }
+
+
+/* D5.5.3.1: Guardrail Playground task composition */
+.tool-frame .tool-playground {
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: start;
+}
+.tool-frame .tool-playground .playground-context-note {
+  margin: 10px 0 22px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.tool-frame .tool-playground .playground-proposal {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.tool-frame .tool-playground .playground-proposal h4 {
+  color: var(--text-primary);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.tool-frame .tool-playground .playground-proposal select,
+.tool-frame .tool-playground .playground-proposal textarea {
+  width: 100%;
+}
+.tool-frame .tool-playground .playground-proposal textarea {
+  min-height: 112px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+.tool-frame .tool-playground .playground-propose-action { margin-top: 12px; }
+.tool-frame .tool-playground .playground-results {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+.tool-frame .tool-playground .playground-results > section + section {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.tool-frame .tool-playground .playground-results h4 {
+  color: var(--text-primary);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.tool-frame .tool-playground .playground-decision .verdict { margin-top: 8px; }
+.tool-frame .tool-playground .playground-history .kv {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .tool-frame .tool-playground { grid-template-columns: minmax(0, 1fr); }
+}
