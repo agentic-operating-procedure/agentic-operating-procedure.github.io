@@ -1,0 +1,27 @@
+{
+  "id": "example.operational-request-assessment",
+  "title": "Operational request assessment",
+  "status": "Illustrative synthetic example",
+  "description": "A compact example showing how intent, work, decisions, actors, authority and evidence relate in a governed procedure.",
+  "nodes": [
+    {"id":"trigger","type":"trigger","label":"Request received","detail":"A new operational request enters the procedure.","actor":"Requesting party or originating system","inputs":"Request payload, source identity and initial context","control":"Confirm that the request is in scope before processing.","output":"Traceable request reference and initial context","source":"Illustrative trigger; not a normative AOP clause.","position":[-7,0,0]},
+    {"id":"assess","type":"step","label":"Assess request","detail":"Classify the request and establish sufficient operating context.","actor":"Assigned agent, subject to declared authority constraints","inputs":"Request details, source, context and applicable policy","control":"Do not infer permission from request content.","output":"Structured assessment and evidence references","source":"Illustrative prototype data. No normative clause is asserted.","position":[-3.5,0,0]},
+    {"id":"decision","type":"decision","label":"Within delegated scope?","detail":"Determine whether the requested work is permitted under declared authority and constraints.","actor":"Agent may evaluate conditions; accountable authority remains procedure-defined","inputs":"Assessment, declared scope, policy constraints and risk signals","control":"If scope is absent, ambiguous or exceeded, do not proceed autonomously.","output":"Permitted path or human-review path","source":"Illustrative decision; exact authority semantics belong to aop-spec.","position":[0,0,0]},
+    {"id":"authority","type":"authority","label":"Scope and policy check","detail":"Make the boundary of permitted action explicit before delegated work proceeds.","actor":"Policy source and designated authority owner","inputs":"Declared delegation, constraints and approval requirements","control":"Authority must be explicit, bounded and traceable.","output":"Applicable constraints and allow, review or deny disposition","source":"Conceptual illustration; consult aop-spec for normative requirements.","position":[0,2.4,-0.2]},
+    {"id":"agent","type":"agent","label":"Prepare permitted action","detail":"Prepare the next action only when the decision path and authority conditions permit it.","actor":"Assigned non-human agent invoking an assigned skill","inputs":"Approved task context, permitted scope and required skill inputs","control":"Remain within declared scope; stop and escalate on uncertainty or boundary breach.","output":"Proposed action and execution-ready evidence references","source":"Illustrative actor/skill relationship. See aop-foundations and aop-spec.","position":[3.8,2.1,0]},
+    {"id":"human","type":"human","label":"Review or escalate","detail":"Route the request to a responsible human when work exceeds scope or requires human judgement.","actor":"Designated human decision owner or operational reviewer","inputs":"Request, assessment, escalation reason and relevant evidence","control":"Human review resolves uncertainty or makes a reserved decision.","output":"Decision, revised instruction, rejection or referral","source":"Illustrative human oversight path.","position":[3.8,-2.1,0]},
+    {"id":"evidence","type":"evidence","label":"Decision and rationale","detail":"Record what was decided, why, under which conditions and by whom or what.","actor":"Procedure-defined evidence producer","inputs":"Assessment, control result, action or escalation and references","control":"Evidence must be attributable and linked to the relevant procedure step.","output":"Traceable decision and outcome record","source":"Illustrative evidence object; exact requirements are source-defined.","position":[7.3,0,-0.2]},
+    {"id":"outcome","type":"outcome","label":"Resolved or referred","detail":"The procedure reaches a recorded terminal state.","actor":"Procedure-defined completion owner","inputs":"Permitted action result or human decision and evidence record","control":"Completion is recorded; this visualisation does not execute or attest it.","output":"Recorded resolution or referral","source":"Illustrative completion state.","position":[10.8,0,0]}
+  ],
+  "edges": [
+    {"from":"trigger","to":"assess","kind":"sequence"},
+    {"from":"assess","to":"decision","kind":"sequence"},
+    {"from":"authority","to":"decision","kind":"constraint"},
+    {"from":"decision","to":"agent","kind":"permitted"},
+    {"from":"decision","to":"human","kind":"exception"},
+    {"from":"agent","to":"evidence","kind":"evidence"},
+    {"from":"human","to":"evidence","kind":"evidence"},
+    {"from":"evidence","to":"outcome","kind":"sequence"}
+  ],
+  "sourceBoundary": "Synthetic illustrative data only. This example is not a normative AOP document, execution runtime, conformance result or evidence of operational effectiveness."
+}
