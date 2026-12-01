@@ -443,3 +443,76 @@ nav.top .nav-group > summary:focus-visible { outline:3px solid var(--accent); ou
 @media(max-width:640px) {
   .circuit-intro .home-map-count { line-height:1.7; }
 }
+
+
+/* CR-AO-WEB-002 D4: Procedure Canvas homepage */
+.aop-home-hero{padding:clamp(30px,5vw,58px) 0 34px;border-bottom:1px solid var(--line)}
+.aop-home-hero h1{max-width:980px;font-size:clamp(38px,5.2vw,62px);line-height:1.04;letter-spacing:-.045em;margin:14px 0 18px}
+.aop-home-hero .lead{max-width:850px;font-size:clamp(17px,1.7vw,20px);color:var(--ink-soft)}
+.procedure-canvas-section{margin:34px 0 58px;padding:clamp(16px,2.4vw,28px);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.procedure-canvas-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:18px}
+.procedure-canvas-heading h2{margin:0 0 8px;font-size:clamp(24px,3vw,34px);letter-spacing:-.03em}
+.procedure-canvas-heading p{max-width:760px;margin:0;color:var(--ink-soft)}
+.procedure-model-status{flex-shrink:0;font:10px var(--mono);letter-spacing:.06em;color:var(--ink-faint);border:1px solid var(--line);padding:7px 9px}
+.procedure-canvas-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.procedure-canvas-context{display:flex;gap:20px;flex-wrap:wrap;color:var(--ink-soft);font-size:12px}
+.procedure-canvas-context span{display:flex;gap:6px}.procedure-canvas-context b{color:var(--ink);font-weight:650}
+.procedure-canvas-actions{display:flex;gap:8px}
+.procedure-workspace{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(260px,.8fr);gap:14px;margin-top:14px;align-items:stretch}
+.procedure-scene-column{min-width:0}
+.procedure-scene-shell{position:relative;min-width:0;background:#f8fafb;border:1px solid var(--line);overflow:hidden}
+.procedure-scene-label{height:42px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);background:#fff;font-size:12px}
+.procedure-scene-label span{color:var(--ink-faint);font-size:11px}
+#procedure-scene{height:clamp(390px,43vw,570px);position:relative;overflow:hidden;background-color:#f8fafb;background-image:radial-gradient(#d7e0e5 .7px,transparent .7px);background-size:22px 22px;touch-action:none}
+#procedure-scene canvas{display:block;width:100%;height:100%;outline:none}
+.procedure-scene-hint{position:absolute;z-index:1;right:12px;top:12px;padding:6px 8px;background:#ffffffdf;border:1px solid var(--line);font:9px var(--mono);letter-spacing:.05em;color:var(--ink-faint);pointer-events:none}
+.procedure-scene-status{position:absolute;left:12px;bottom:10px;z-index:1;padding:5px 8px;background:#ffffffdf;border:1px solid var(--line);font:10px var(--mono);color:var(--ink-faint);pointer-events:none}
+.procedure-scene-status.is-fallback{color:#825400;border-color:#e5c98e}
+.procedure-controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+.procedure-layer-controls,.procedure-path-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.procedure-layer-controls>span,.procedure-path-controls>span{font:9px var(--mono);letter-spacing:.07em;color:var(--ink-faint);margin-right:4px}
+.procedure-controls button{min-height:32px;padding:5px 9px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);font:11px var(--sans);cursor:pointer}
+.procedure-controls button:hover,.procedure-controls button[aria-pressed=true]{background:var(--accent-soft);border-color:#9ccfd1;color:var(--accent-ink)}
+.procedure-inspector{min-width:0;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.procedure-inspector-head{padding:17px 18px 14px;border-bottom:1px solid var(--line)}
+.procedure-inspector-head>span{font:9px var(--mono);letter-spacing:.08em;color:var(--accent)}
+.procedure-inspector-head h3{font-size:20px;line-height:1.2;letter-spacing:-.02em;margin:8px 0}
+.procedure-inspector-head p{font-size:12px;line-height:1.5;color:var(--ink-soft);margin:0}
+.procedure-inspector-fields{margin:0;padding:5px 18px;flex:1}
+.procedure-inspector-fields>div{padding:11px 0;border-bottom:1px solid #edf1f3}
+.procedure-inspector-fields>div:last-child{border:0}
+.procedure-inspector-fields dt{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:4px}
+.procedure-inspector-fields dd{font-size:12px;line-height:1.5;margin:0;color:var(--ink-soft)}
+.procedure-inspector-source{margin:0 14px 14px;padding:10px;background:#f2f6f8;font-size:10px;color:var(--ink-faint)}
+.procedure-inspector-source b{display:block;color:var(--ink);margin-bottom:3px}
+.procedure-object-directory{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.procedure-object-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:12px}
+.procedure-object-heading h3{font-size:17px;margin:0 0 3px}
+.procedure-object-heading p{font-size:12px;color:var(--ink-soft);margin:0}
+.procedure-object-heading>span{font:10px var(--mono);color:var(--ink-faint);white-space:nowrap}
+.procedure-object-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.procedure-object-list button{text-align:left;min-width:0;padding:10px 11px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.procedure-object-list button:hover,.procedure-object-list button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.procedure-object-list strong{display:block;font-size:12px;line-height:1.35}
+.procedure-object-list small{display:block;margin-top:4px;font:9px var(--mono);color:var(--ink-faint)}
+.procedure-boundary{margin:16px 0 0;padding:12px 14px;border-left:2px solid var(--accent);background:#f4f8fa;color:var(--ink-soft);font-size:12px}
+.procedure-boundary strong{color:var(--ink)}
+@media(max-width:900px){.procedure-workspace{grid-template-columns:1fr}.procedure-inspector{display:grid;grid-template-columns:1fr 1fr}.procedure-inspector-head{grid-column:1/-1}.procedure-inspector-source{align-self:end}.procedure-object-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.procedure-canvas-section{padding:13px;margin:24px -4px 42px}.procedure-canvas-heading{display:block}.procedure-model-status{display:inline-block;margin-top:12px}.procedure-canvas-context{gap:8px 14px}.procedure-canvas-context span{font-size:11px}.procedure-canvas-toolbar{align-items:flex-start}.procedure-canvas-actions{width:100%}.procedure-canvas-actions .btn{flex:1;justify-content:center}#procedure-scene{height:390px}.procedure-scene-label{height:auto;min-height:42px;align-items:flex-start;flex-direction:column;justify-content:center;padding:8px 12px;gap:2px}.procedure-controls{display:grid}.procedure-inspector{display:block}.procedure-object-heading{display:block}.procedure-object-heading>span{display:block;margin-top:7px}.procedure-object-list{grid-template-columns:repeat(2,minmax(0,1fr))}.procedure-object-list button{padding:9px}.aop-home-hero .home-actions .btn{width:100%;justify-content:center}}
+
+.procedure-mobile-flow{display:none}
+@media(max-width:620px){
+  .procedure-mobile-flow{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .procedure-scene-shell{display:none}
+  .procedure-canvas-actions{display:none}.procedure-controls{display:none}
+  .procedure-mobile-path{border:1px solid var(--line);background:#fff;padding:12px}
+  .procedure-mobile-path h3{font-size:14px;margin:0 0 10px}
+  .procedure-mobile-path ol{list-style:none;counter-reset:procedure-step;margin:0;padding:0 0 0 10px;border-left:1px solid var(--line-strong)}
+  .procedure-mobile-path li{position:relative;padding:0 0 12px 12px}
+  .procedure-mobile-path li:last-child{padding-bottom:0}
+  .procedure-mobile-path li::before{content:"";position:absolute;left:-14px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 1px var(--line-strong)}
+  .procedure-mobile-path button{width:100%;text-align:left;padding:10px 11px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  .procedure-mobile-path button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+  .procedure-mobile-path button strong{display:block;font-size:12px}
+  .procedure-mobile-path button small{display:block;margin-top:3px;font:9px var(--mono);color:var(--ink-faint)}
+}

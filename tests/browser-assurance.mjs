@@ -108,29 +108,43 @@ try {
     await page.close();
   }
 
-  // The homepage map must expose the six AOP domains and every organisation repository.
+  // The homepage Procedure Canvas is driven by the semantic model and remains usable without WebGL.
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    page.on('pageerror', error => evidence.errors.push({ page: '/', message: error.message }));
     await page.goto(BASE_URL + '/', { waitUntil: 'networkidle' });
-    const expectedDomains = ['Understand', 'Specify and design', 'Engineer',
-      'Assure and publish', 'Adopt and learn', 'Govern'];
-    const filters = await page.locator('.circuit-filters button').allTextContents();
-    check(expectedDomains.every(label => filters.includes(label)),
-      'Homepage system map: one or more organisation domains are missing');
-    const expectedRepos = ['.github', 'aop-governance', 'aop-foundations', 'aop-landscape',
-      'aop-spec', 'aop-architecture', 'aop-context-graph', 'aop-toolkit',
-      'aop-reference-harness', 'aop-registry', 'aop-conformance', 'aop-evaluation',
-      'aop-adoption', 'aop-examples'];
-    const discovered = new Set();
-    for (const id of ['cpu','model','principles','spec','execute','assure','sources']) {
-      await page.locator(`.circuit-pkg[data-id="${id}"]`).click();
-      const links = await page.locator('.circuit-detail a[href^="https://github.com/agentic-operating-procedure/"]').evaluateAll(nodes => nodes.map(node => new URL(node.href).pathname.split('/').filter(Boolean).at(-1)));
-      links.forEach(slug => discovered.add(slug));
-    }
-    const missing = expectedRepos.filter(slug => !discovered.has(slug));
-    check(missing.length === 0,
-      `Homepage system map: organisation repositories missing from map links: ${missing.join(', ')}`);
-    evidence.interactions.push({ test: 'homepage six-domain and repository-map coverage', passed: missing.length === 0, repositoryCount: discovered.size });
+    await page.locator('#procedure-object-list button').nth(7).waitFor({ state: 'visible', timeout: 15000 });
+    check(await page.locator('#procedure-object-list button').count() === 8,
+      'Homepage Procedure Canvas: semantic object directory must contain all eight model objects');
+    await page.waitForFunction(() =>
+      document.querySelector('#procedure-scene canvas')
+      || document.querySelector('#procedure-scene-status')?.classList.contains('is-fallback'),
+      null, { timeout: 20000 });
+    const rendererState = await page.evaluate(() => ({
+      canvas: Boolean(document.querySelector('#procedure-scene canvas')),
+      fallback: document.querySelector('#procedure-scene-status')?.classList.contains('is-fallback') || false,
+    }));
+    check(rendererState.canvas || rendererState.fallback,
+      'Homepage Procedure Canvas: neither WebGL canvas nor explicit fallback was rendered');
+    await page.locator('[data-procedure-object="decision"]').click();
+    check(await page.locator('#procedure-inspector-title').innerText() === 'Within delegated scope?',
+      'Homepage Procedure Canvas: selecting a semantic object did not synchronise the inspector');
+    await page.getByRole('button', { name: 'Permitted', exact: true }).click();
+    check(await page.locator('#procedure-inspector-title').innerText() === 'Prepare permitted action',
+      'Homepage Procedure Canvas: permitted path did not select the agent activity');
+    await page.getByRole('button', { name: 'Review / escalate', exact: true }).click();
+    check(await page.locator('#procedure-inspector-title').innerText() === 'Review / escalate',
+      'Homepage Procedure Canvas: review path did not select the human activity');
+    const actors = page.locator('[data-procedure-layer="actors"]');
+    await actors.click();
+    check(await actors.getAttribute('aria-pressed') === 'false',
+      'Homepage Procedure Canvas: actor layer state did not toggle');
+    await page.setViewportSize({ width: 390, height: 844 });
+    check(await page.locator('.procedure-mobile-flow').isVisible(),
+      'Homepage Procedure Canvas: mobile vertical path representation is not visible');
+    check(await page.locator('[data-procedure-mobile-object]').count() >= 8,
+      'Homepage Procedure Canvas: mobile vertical paths do not expose the procedure objects');
+    evidence.interactions.push({ test: 'homepage semantic canvas, inspector, paths, layers and mobile vertical representation', passed: true, renderer: rendererState });
     await page.close();
   }
 
@@ -167,10 +181,15 @@ try {
       passed: tooltipFocused, ...focusState, ...tooltip
     });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    const animation = await page.locator('.home-model-pulse').evaluate(node => getComputedStyle(node).animationDuration);
-    check(animation === '1e-05s' || animation === '0.00001s' || animation === '0s',
-      `Reduced motion: homepage pulse animation remained active (${animation})`);
-    evidence.interactions.push({ test: 'reduced motion', animationDuration: animation });
+    const reducedMotionState = await page.evaluate(() => ({
+      preference: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+      sceneAnimation: getComputedStyle(document.querySelector('#procedure-scene')).animationName,
+    }));
+    check(reducedMotionState.preference && reducedMotionState.scrollBehavior === 'auto'
+      && reducedMotionState.sceneAnimation === 'none',
+      `Reduced motion: homepage scene or scroll behaviour did not respect the preference (${JSON.stringify(reducedMotionState)})`);
+    evidence.interactions.push({ test: 'reduced motion', ...reducedMotionState });
     await page.close();
   }
 

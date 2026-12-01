@@ -56,6 +56,16 @@ if all(x is not None for x in (m,inv,eco,ver)):
         if a.missing_alt: errors.append(f"{page}: {a.missing_alt} image(s) missing alt")
         for target in a.links:
             if target and not (ROOT/target.lstrip("/")).exists(): errors.append(f"{page}: local target missing: {target}")
+home=(ROOT/"index.html").read_text(encoding="utf-8")
+for token in ('data-procedure-canvas','data-procedure-scene','procedure-object-list','js/procedure-canvas-home.js'):
+    if token not in home: errors.append(f"homepage Procedure Canvas integration missing: {token}")
+if 'data-circuit-home' in home: errors.append("homepage still publishes the superseded circuit map")
+if not (ROOT/"vendor/three/three.module.min.js").is_file(): errors.append("vendored Three.js module missing")
+if not (ROOT/"vendor/three/LICENSE").is_file(): errors.append("vendored Three.js licence missing")
+canvas_js=(ROOT/"js/procedure-canvas-home.js").read_text(encoding="utf-8")
+if "../vendor/three/three.module.min.js" not in canvas_js: errors.append("homepage renderer does not use the locally vendored Three.js module")
+if "cdn.jsdelivr.net" in canvas_js: errors.append("homepage renderer must not load Three.js from a public CDN")
+if not (ROOT/"docs/THREEJS-PRODUCTION-DEPENDENCY.md").is_file(): errors.append("Three.js production dependency decision missing")
 llms=ROOT/"llms.txt"
 if not llms.is_file(): errors.append("llms.txt missing")
 else:

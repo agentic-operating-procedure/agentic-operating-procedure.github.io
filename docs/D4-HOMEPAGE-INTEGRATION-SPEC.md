@@ -1,16 +1,16 @@
 # CR-AO-WEB-002 — D4 Homepage Integration Specification
 
-**Status:** Proposed for review  
+**Status:** Approved integration contract; D4 implementation in progress  
 **Deliverable:** D4 implementation specification  
 **Depends on:** Merged D1, D2, D3 and D3 browser-assurance work  
 **Target:** `https://agentic-operating-procedure.github.io/`  
-**Scope:** Homepage integration only; no implementation in this change
+**Scope:** Homepage integration only; implementation is tracked in the D4 implementation PR
 
 ## 1. Purpose and decision boundary
 
 Define how the Procedure Canvas becomes the primary visual and explanatory interface of the AOP website while preserving the website's role as the discovery, learning and navigation layer for the AOP organisation.
 
-D4 is not permission to implement an unreviewed redesign. This specification is the review gate before homepage implementation.
+This specification was the review gate before homepage implementation. The project owner confirmed completion of the hands-on D3 interaction review on 1 December 2026. The production dependency decision is recorded in `docs/THREEJS-PRODUCTION-DEPENDENCY.md`.
 
 The homepage must communicate the structure of a governed operating procedure first. It must not revert to an organisation map as its primary visual, imitate the Agentic-Operation website, or become a runtime console.
 
@@ -23,8 +23,8 @@ The following source and publication conditions must be reconciled as part of D4
 3. `data/procedure-canvas-example.json` and `prototypes/procedure-canvas-3d.html` are the D3 semantic model and isolated Three.js proof.
 4. `tests/browser-assurance.mjs` exercises the D3 route in Chromium, Firefox and WebKit. The latest verified run after PR #40 passed all three browser jobs.
 5. The canonical homepage source in `tools/build_pages.py` still describes the earlier organisation-map front door, while the checked-in `index.html` contains a different homepage. This source/publication divergence must be resolved before the homepage is changed. The implementation must not merely patch the generated HTML.
-6. The D3 proof currently loads Three.js 0.180.0 from a version-pinned public CDN. Production dependency hosting, integrity and failure policy are not yet decided.
-7. Automated browser checks do not exercise real pointer orbit, drag-versus-click discrimination, wheel zoom quality, touch gestures or visual fidelity. These remain a manual review gate.
+6. At specification time, the D3 proof loaded Three.js 0.180.0 from a version-pinned public CDN. The D4 implementation replaces this with a locally vendored, version-pinned module; the production decision and provenance are recorded in `docs/THREEJS-PRODUCTION-DEPENDENCY.md`.
+7. Automated browser checks do not establish visual quality on physical devices. The project owner confirmed the hands-on D3 interaction review, including orbit, drag-versus-click, wheel zoom, touch and fallback behaviour, before D4 implementation proceeded.
 
 These are implementation constraints, not reasons to weaken the accepted design.
 
@@ -113,8 +113,8 @@ The existing CDN choice is proof-only and must not silently become the productio
 - Controls must wrap without obscuring the scene or its accessible representation.
 
 ### Mobile
-- A readable vertical procedure representation is the baseline.
-- Do not shrink the desktop scene until labels and relationships become illegible.
+- A readable vertical procedure representation is the baseline; the homepage presents the permitted and review/escalation paths as ordered semantic sequences.
+- Do not shrink the desktop scene until labels and relationships become illegible; the 3D scene is replaced by the vertical representation at the mobile breakpoint.
 - The semantic object list and inspector must remain usable without WebGL.
 - Avoid requiring precision dragging for essential navigation.
 
@@ -132,7 +132,7 @@ D4 implementation must reconcile the homepage source/publication divergence befo
 1. Establish `tools/build_pages.py` as the canonical source for generated homepage content, or explicitly revise the build architecture through a separately documented decision.
 2. Move the approved homepage structure into the canonical source.
 3. Ensure the build generates the checked-in `index.html` deterministically.
-4. Add a test or build check that detects stale generated output.
+4. Add a pre-build check that compares the checked-in homepage body with the canonical `PAGES['index.html']` source and detects stale generated output.
 5. Ensure the published page does not contain the superseded organisation-map hero or orphaned initialisation hooks.
 6. Preserve existing routes and shared navigation unless a separate change is reviewed.
 7. Preserve the organisation inventory, repository authority links, source badges and machine-readable discovery resources.
@@ -158,9 +158,9 @@ D4 excludes:
 
 ## 8. Implementation sequence
 
-1. Complete and record hands-on D3 interaction review: orbit, drag/click, wheel zoom, touch, scene readability, responsive behaviour and WebGL/CDN fallback.
-2. Decide and record production Three.js dependency policy.
-3. Reconcile canonical homepage generation and checked-in publication output.
+1. Complete and record hands-on D3 interaction review: completed by project-owner confirmation on 1 December 2026.
+2. Decide and record production Three.js dependency policy: recorded in `docs/THREEJS-PRODUCTION-DEPENDENCY.md`; local self-hosted module selected.
+3. Reconcile canonical homepage generation and checked-in publication output, with a pre-build drift check.
 4. Implement the homepage shell and information architecture with the static semantic representation first.
 5. Integrate the progressive Three.js renderer and keep the semantic representation first-class.
 6. Add homepage browser assurance and source-generation drift checks.
