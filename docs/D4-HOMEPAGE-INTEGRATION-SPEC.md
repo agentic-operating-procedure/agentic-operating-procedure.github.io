@@ -113,8 +113,8 @@ The existing CDN choice is proof-only and must not silently become the productio
 - Controls must wrap without obscuring the scene or its accessible representation.
 
 ### Mobile
-- A readable vertical procedure representation is the baseline.
-- Do not shrink the desktop scene until labels and relationships become illegible.
+- A readable vertical procedure representation is the baseline; the homepage presents the permitted and review/escalation paths as ordered semantic sequences.
+- Do not shrink the desktop scene until labels and relationships become illegible; the 3D scene is replaced by the vertical representation at the mobile breakpoint.
 - The semantic object list and inspector must remain usable without WebGL.
 - Avoid requiring precision dragging for essential navigation.
 
