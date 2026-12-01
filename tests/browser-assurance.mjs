@@ -119,7 +119,7 @@ try {
     await page.waitForFunction(() =>
       document.querySelector('#procedure-scene canvas')
       || document.querySelector('#procedure-scene-status')?.classList.contains('is-fallback'),
-      { timeout: 20000 });
+      null, { timeout: 20000 });
     const rendererState = await page.evaluate(() => ({
       canvas: Boolean(document.querySelector('#procedure-scene canvas')),
       fallback: document.querySelector('#procedure-scene-status')?.classList.contains('is-fallback') || false,
