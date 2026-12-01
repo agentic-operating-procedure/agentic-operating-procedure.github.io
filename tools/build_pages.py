@@ -12,9 +12,33 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent
 DATA = SITE / 'data'
 PAGES = {
-"index.html": ("""
-<section class="circuit-intro"><span class="home-model-pulse" aria-hidden="true"></span><span class="home-kicker">Agentic Operating Procedure · organisation front door</span><h1>Specify and govern delegated work.</h1><p class="lead">The Agentic Operating Procedure organisation develops the concepts, normative specification, engineering components, assurance methods, adoption resources and governance needed to make agent-delegated work explicit, bounded and inspectable. This site connects those domains; the repositories remain authoritative.</p><p class="home-map-count">14 organisation repositories · 6 connected domains · 1 discovery and learning interface</p></section>
-<section class="circuit-home" data-circuit-home aria-label="Interactive map of the Agentic Operating Procedure organisation"></section>
+"index.html": ("""<section class="home-hero aop-home-hero"><div class="home-hero-copy"><span class="home-kicker">Agentic Operating Procedure · procedural engineering</span><h1>Make delegated work explicit, bounded and inspectable.</h1><p class="lead">An Agentic Operating Procedure specifies how work is performed, which decisions may be delegated, where human authority remains, and what evidence must be produced. Explore the procedure as a structured model, then follow the repositories that define and engineer it.</p><div class="home-actions"><a class="btn primary" href="https://github.com/agentic-operating-procedure/aop-spec" target="_blank" rel="noopener noreferrer">Read the normative specification</a><a class="btn" href="estate.html">Explore the repository estate</a></div></div></section>
+<section class="procedure-canvas-section" aria-labelledby="procedure-canvas-heading" data-procedure-canvas>
+  <div class="procedure-canvas-heading"><div><span class="home-kicker">Interactive procedure model · illustrative</span><h2 id="procedure-canvas-heading">A procedure, navigated as a connected system.</h2><p>Select a stage, decision, actor, authority control or evidence object. Inspect its purpose and relationships, or trace one of the two decision paths.</p></div><span class="procedure-model-status">MODEL · ILLUSTRATIVE · NON-RUNTIME</span></div>
+  <div class="procedure-canvas-toolbar"><div class="procedure-canvas-context"><span><b>Procedure</b>Operational request assessment</span><span><b>Model</b>8 objects · 9 relationships</span><span><b>Authority</b>No execution or delegation</span></div><div class="procedure-canvas-actions"><button class="btn" id="procedure-fit" type="button">Fit view</button><button class="btn" id="procedure-reset" type="button">Reset</button></div></div>
+  <div class="procedure-workspace">
+    <div class="procedure-scene-column">
+      <div class="procedure-scene-shell"><div class="procedure-scene-label"><strong>Procedure space</strong><span>Drag to orbit · scroll to zoom · select to inspect</span></div><div id="procedure-scene" data-procedure-scene aria-label="Three-dimensional view of the illustrative procedure model"><div class="procedure-scene-hint" aria-hidden="true">ORBIT · ZOOM · INSPECT</div></div><div id="procedure-scene-status" class="procedure-scene-status" role="status" aria-live="polite">Preparing the semantic procedure model…</div></div>
+      <div class="procedure-controls">
+        <div class="procedure-layer-controls" aria-label="Semantic layers"><span>LAYERS</span><button type="button" data-procedure-layer="actors" aria-pressed="true">Actors</button><button type="button" data-procedure-layer="authority" aria-pressed="true">Authority</button><button type="button" data-procedure-layer="evidence" aria-pressed="true">Evidence</button></div>
+        <div class="procedure-path-controls" aria-label="Decision path traversal"><span>TRACE PATH</span><button type="button" data-procedure-path="permitted">Permitted</button><button type="button" data-procedure-path="review">Review / escalate</button><button type="button" id="procedure-clear-path">Clear</button></div>
+      </div>
+    </div>
+    <aside class="procedure-inspector" aria-live="polite" aria-labelledby="procedure-inspector-title">
+      <div class="procedure-inspector-head"><span id="procedure-inspector-type">PROCEDURE STEP</span><h3 id="procedure-inspector-title">Assess request</h3><p id="procedure-inspector-summary">Classify the incoming request and establish sufficient operating context.</p></div>
+      <dl class="procedure-inspector-fields">
+        <div><dt>Responsible actor</dt><dd id="procedure-inspector-actor">Assigned agent, subject to the procedure's authority constraints.</dd></div>
+        <div><dt>Inputs</dt><dd id="procedure-inspector-inputs">Request details, source, context and applicable policy.</dd></div>
+        <div><dt>Control / condition</dt><dd id="procedure-inspector-control">Confirm the permitted scope before action.</dd></div>
+        <div><dt>Output / evidence</dt><dd id="procedure-inspector-output">Structured assessment and evidence references.</dd></div>
+        <div><dt>Relationships</dt><dd id="procedure-inspector-relationships">Follows Request received; precedes the delegated-scope decision.</dd></div>
+      </dl>
+      <div class="procedure-inspector-source"><b>Source status</b><span id="procedure-inspector-source">Illustrative prototype data. No normative clause is asserted.</span></div>
+    </aside>
+  </div>
+  <section class="procedure-object-directory" aria-labelledby="procedure-object-heading"><div class="procedure-object-heading"><div><h3 id="procedure-object-heading">Procedure objects</h3><p>The accessible semantic representation uses the same model as the spatial view. Select an object to synchronise the inspector and canvas.</p></div><span id="procedure-object-count">Loading objects…</span></div><div id="procedure-object-list" class="procedure-object-list"></div></section>
+  <p class="procedure-boundary"><strong>Interpretation boundary.</strong> This is an illustrative, prototype-derived model, not a normative AOP document. Three.js renders the model; it does not define it. The canvas does not execute procedures, invoke agents or skills, establish delegated authority, or expose live operational state. Consult the source repositories for authoritative requirements.</p>
+</section>
 <section class="home-section"><div class="home-section-heading"><span class="home-kicker">Start with your objective</span><h2>Choose the work you need to do.</h2><p>Each path connects a practical objective to the relevant source domains and learning resources.</p></div><div class="grid cols-3 home-personas">
 <a class="card home-card" href="adoption.html" data-tooltip="Understand the adoption pathway and organisational change requirements"><span class="home-card-label">Executive / Transformation</span><h3>Plan adoption</h3><p>Understand the procedural engineering pathway, operating modes, maturity and organisational change.</p><span class="home-card-cta">Adoption playbook →</span></a>
 <a class="card home-card" href="exemplar.html" data-tooltip="Follow a worked example from operational context to governed execution"><span class="home-card-label">Operations / Process Owner</span><h3>Engineer a procedure</h3><p>See how operational work, variation, decision rules, authority and evidence become a governed procedure.</p><span class="home-card-cta">5G worked example →</span></a>
@@ -217,7 +241,7 @@ import datetime
 _STAMP = datetime.datetime.now(datetime.UTC).strftime('%Y%m%d%H%M')
 
 SCRIPTS = {
-  'index.html': ['js/shell.js', 'js/render-pages.js', 'js/circuit-home.js'],
+  'index.html': ['js/shell.js', 'js/render-pages.js', 'js/procedure-canvas-home.js'],
   'tools.html': ['js/shell.js'],
   'concepts.html': ['js/shell.js', 'js/render-concepts.js', 'js/render-pages.js'],
   'specification.html': ['js/shell.js', 'js/render-pages.js'],
@@ -235,7 +259,7 @@ SCRIPTS = {
 
 # Generated publication inventory: derive the page list from the canonical page source.
 SITE_PAGE_META = {
-  'index.html': ('Home', 'Organisation front door', 'AOP organisation map, repository domains and persona journeys.'),
+  'index.html': ('Home', 'Procedure Canvas', 'Interactive discovery interface for the AOP procedure model, source repositories and engineering domains.'),
   'tools.html': ('Tools Workbench', 'Tools', 'Guided catalogue of the five interactive tools.'),
   'concepts.html': ('Concepts', 'Learn', 'Core concepts and trust architecture.'),
   'specification.html': ('Specification', 'Normative', 'Normative clause families and schemas.'),
