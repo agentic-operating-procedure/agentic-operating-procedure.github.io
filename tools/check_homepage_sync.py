@@ -35,6 +35,15 @@ if published_body != source_body:
 if "js/procedure-canvas-home.js" not in generator or "js/procedure-canvas-home.js" not in published:
     print("HOMEPAGE SYNC FAILED: canonical or published homepage renderer reference is missing")
     sys.exit(1)
+if "<title>Home — Agentic Operating Procedure</title>" not in published:
+    print("HOMEPAGE SYNC FAILED: published page title is stale")
+    sys.exit(1)
+if "interactive procedure model, normative specification, engineering repositories" not in published:
+    print("HOMEPAGE SYNC FAILED: published homepage description is stale")
+    sys.exit(1)
+if "js/circuit-home.js" in published:
+    print("HOMEPAGE SYNC FAILED: superseded homepage renderer is still referenced")
+    sys.exit(1)
 if "data-circuit-home" in published:
     print("HOMEPAGE SYNC FAILED: superseded organisation map remains in the published homepage")
     sys.exit(1)
