@@ -4,10 +4,6 @@ All notable changes to this site are documented here. The site is a rendering su
 
 ## [Unreleased]
 
-### Changed
-
-- The homepage is a full-screen Three.js circuit. Agentic Operation is the CPU. The other circuits connect to it and to each other, with pulses on the traces. Sub-pages open as modal cards. The canvas fits the viewport in either orientation, without page scroll.
-
 ### Added
 
 - Schematic front door: the homepage is an interactive system map onto the procedure site, the operating-model site, the browser tools and both GitHub organisations. Existing pages and tools are unchanged in purpose.
