@@ -107,7 +107,7 @@ if (!root) { console.info('no tool container on this page; skipping'); }
 else {
 const ui = createToolUI(root, 'Guardrail Playground');
 ui.mount(
-  el('div', { class: 'tool' }, [
+  el('div', { class: 'tool tool-playground' }, [
     el('div', { class: 'pane' }, [
       el('h4', {}, ['1. The bound AOP']),
       aopSel,
@@ -140,7 +140,7 @@ ui.mount(
         historyBox,
       ]),
     ]),
-  ], { class: 'tool tool-playground' }),
+  ]),
 );
 
 (async () => {
