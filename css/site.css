@@ -504,7 +504,7 @@ nav.top .nav-group > summary:focus-visible { outline:3px solid var(--accent); ou
 @media(max-width:620px){
   .procedure-mobile-flow{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
   .procedure-scene-shell{display:none}
-  .procedure-canvas-actions{display:none}
+  .procedure-canvas-actions{display:none}.procedure-controls{display:none}
   .procedure-mobile-path{border:1px solid var(--line);background:#fff;padding:12px}
   .procedure-mobile-path h3{font-size:14px;margin:0 0 10px}
   .procedure-mobile-path ol{list-style:none;counter-reset:procedure-step;margin:0;padding:0 0 0 10px;border-left:1px solid var(--line-strong)}
