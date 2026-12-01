@@ -15,26 +15,30 @@
 </head>
 <body>
 <script type="module" src="js/shell.js?v=202611301510"></script><script type="module" src="js/render-pages.js?v=202611301510"></script>
-<main id="main-content" class="site-main">
+<main id="main-content" class="site-main page-archetype page-reference">
 
-<div class="hero"><h1>The normative specification</h1>
+<header class="hero page-intro page-intro-reference"><p class="page-eyebrow">Specify / Normative reference</p><h1>The normative specification</h1>
 <p class="lead">Clause families with stable identifiers, machine-readable schemas, and a reference validator. Normative text uses RFC 2119 key words; conformance is clause-by-clause.</p>
-<div id="versions" style="margin-top:20px; display:flex; gap:8px; flex-wrap:wrap"></div></div>
+<div id="versions" class="page-version-list"></div><div class="source-authority"><span class="source-authority-label">Normative source</span><p>The specification repository is authoritative for clause text, schemas, versioning and conformance requirements. This page is a navigable summary.</p><a href="https://github.com/agentic-operating-procedure/aop-spec" target="_blank" rel="noopener noreferrer">Open aop-spec on GitHub</a></div></header>
 
-<h2>Clause families</h2>
+<section class="page-section reference-section" aria-labelledby="clauses-heading"><div class="section-heading"><span class="section-index">01 / CLAUSE INDEX</span><h2 id="clauses-heading">Clause families</h2><p>Browse the specification by stable clause-family identifier.</p></div>
 <div id="clauseFamilies" class="grid cols-2"></div>
 
-<h2>The schemas</h2>
+</section>
+<section class="page-section reference-section" aria-labelledby="schemas-heading"><div class="section-heading"><span class="section-index">02 / MACHINE-READABLE CONTRACTS</span><h2 id="schemas-heading">The schemas</h2>
 <p>Three machine-readable schemas, validated by the reference implementation in Python and by this site's JavaScript port (parity-verified against the fixture set).</p>
 <div id="schemas"></div>
 
-<h2>Conformance tiers</h2>
+</section>
+<section class="page-section reference-section" aria-labelledby="tiers-heading"><div class="section-heading"><span class="section-index">03 / CONFORMANCE</span><h2 id="tiers-heading">Conformance tiers</h2>
 <p>Every suite is binary: no partial conformance, no waiveable checks. Tiers are named claims over cumulative suite supersets.</p>
 <div id="tiers"></div>
 
-<h2>Interact with the specification</h2>
+</section>
+<section class="page-section reference-section reference-actions" aria-labelledby="actions-heading"><div class="section-heading"><span class="section-index">04 / APPLY</span><h2 id="actions-heading">Interact with the specification</h2></div>
 <p><a class="btn primary" href="validator.html">Validate an AOP document</a> &nbsp; <a class="btn" href="ladder.html">Explore the decision-rights ladder</a></p>
 
+</section>
 </main>
 </body>
 </html>
