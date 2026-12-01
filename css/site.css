@@ -426,3 +426,20 @@ nav.top .nav-group > summary:focus-visible { outline:3px solid var(--accent); ou
   nav.top .nav-menu { left:0; right:auto; min-width:min(280px,calc(100vw - 32px)); }
   nav.top .nav-group:nth-last-child(-n+2) .nav-menu { left:auto; right:0; }
 }
+
+/* CR-AO-WEB-001 I2: homepage source-domain orientation */
+.circuit-intro .home-map-count {
+  margin:14px 0 0; color:var(--ink-faint); font:500 11px var(--mono);
+  letter-spacing:.035em; text-transform:uppercase;
+}
+.home-evidence-note {
+  margin:18px 0 0; padding:14px 16px; border-left:3px solid var(--line-strong);
+  background:var(--neutral-soft); color:var(--ink-soft); font-size:14px;
+}
+.circuit-detail a[target="_blank"]::after,
+.circuit-card a[target="_blank"]::after {
+  content:" ↗"; color:var(--ink-faint); font-size:11px;
+}
+@media(max-width:640px) {
+  .circuit-intro .home-map-count { line-height:1.7; }
+}
