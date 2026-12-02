@@ -58,8 +58,9 @@ try {
         && ['playground.html', 'validator.html', 'visualizer.html', 'ladder.html', 'replay.html'].every(path => destinations.includes(path)),
         'Tool directory: all five task cards must link to their stable instrument routes');
       const taskDescriptions = await cards.evaluateAll(nodes => nodes.every(node => {
-        const text = node.innerText;
-        return /Input/.test(text) && /Operation/.test(text) && /Inspect/.test(text);
+        const labels = [...node.querySelectorAll('.tools-meta > b')]
+          .map(label => label.textContent.trim());
+        return ['Input', 'Operation', 'Inspect'].every(label => labels.includes(label));
       }));
       check(taskDescriptions, 'Tool directory: every task card must explain its input, operation and inspectable output');
     }
@@ -299,12 +300,14 @@ try {
     await page.keyboard.press('Home');
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('Enter');
-    const compiledHeading = page.getByRole('heading', { name: 'The compiled decision rules' });
-    await compiledHeading.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
-    const compileRendered = await compiledHeading.count() === 1;
-    check(compileRendered, 'Pipeline Visualizer: compile stage did not render its decision-rules heading');
-    evidence.interactions.push({ test: 'pipeline stage selection', passed: compileRendered });
+    await page.waitForFunction(() => document.querySelector('#pipeline-stage')?.value === 'compile', null, { timeout: 5000 });
+    const selectedStage = await stagePicker.inputValue();
+    const compiledHeading = page.getByRole('heading', { name: 'The compiled decision rules', exact: true });
+    await compiledHeading.waitFor({ state: 'visible', timeout: 5000 });
+    const compileRendered = selectedStage === 'compile' && await compiledHeading.count() === 1;
+    check(selectedStage === 'compile', `Pipeline Visualizer: keyboard selection left stage at "${selectedStage}"`);
+    check(compileRendered, 'Pipeline Visualizer: selected compile stage did not render its decision-rules heading');
+    evidence.interactions.push({ test: 'pipeline stage keyboard selection and compile rendering', passed: compileRendered, selectedStage });
     await page.close();
   }
   {
@@ -372,10 +375,12 @@ try {
     await page.goto(BASE_URL + '/tools.html', { waitUntil: 'networkidle' });
     const firstTool = page.locator('.tools-card').first();
     await firstTool.focus();
+    const navigation = page.waitForURL('**/playground.html', { timeout: 10000 });
     await page.keyboard.press('Enter');
-    check(page.url().endsWith('/playground.html'),
-      'Tool directory: keyboard activation did not open the selected instrument');
-    evidence.interactions.push({ test: 'tool directory task-card keyboard navigation', passed: page.url().endsWith('/playground.html') });
+    await navigation;
+    const navigated = page.url().endsWith('/playground.html');
+    check(navigated, 'Tool directory: keyboard activation did not open the selected instrument');
+    evidence.interactions.push({ test: 'tool directory task-card keyboard navigation', passed: navigated });
     await page.close();
   }
 
