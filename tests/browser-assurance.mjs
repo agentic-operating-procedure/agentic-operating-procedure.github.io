@@ -9,6 +9,7 @@ const browserType = BROWSERS[BROWSER_NAME];
 if (!browserType) throw new Error(`Unsupported AOP_BROWSER: ${BROWSER_NAME}`);
 const PAGES = [
   { path: '/', name: 'Home', tool: false },
+  { path: '/tools.html', name: 'Tool directory', tool: false },
   { path: '/playground.html', name: 'Guardrail Playground', tool: true },
   { path: '/validator.html', name: 'AOP Validator', tool: true },
   { path: '/visualizer.html', name: 'Pipeline Visualizer', tool: true },
@@ -16,9 +17,13 @@ const PAGES = [
   { path: '/replay.html', name: 'Exemplar Replay', tool: true },
 ];
 const VIEWPORTS = [
-  { name: 'mobile', width: 390, height: 844 },
+  { name: 'small-mobile', width: 320, height: 800 },
+  { name: 'mobile', width: 375, height: 812 },
+  { name: 'small-tablet', width: 640, height: 900 },
   { name: 'tablet', width: 768, height: 1024 },
-  { name: 'desktop', width: 1440, height: 1000 },
+  { name: 'large-tablet', width: 900, height: 1000 },
+  { name: 'desktop', width: 1280, height: 900 },
+  { name: 'wide-desktop', width: 1440, height: 1000 },
 ];
 const evidence = { browser: BROWSER_NAME, baseUrl: BASE_URL, pages: [], interactions: [], accessibility: [], errors: [] };
 const failures = [];
@@ -45,6 +50,19 @@ try {
     check(['Understand','Specify','Engineer','Assure & publish','Adopt & learn','Govern']
       .every(label => navigationGroups.includes(label)),
       `${pageSpec.path}: organisation navigation groups are incomplete`);
+
+    if (pageSpec.path === '/tools.html') {
+      const cards = page.locator('.tools-card');
+      const destinations = await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
+      check(destinations.length === 5
+        && ['playground.html', 'validator.html', 'visualizer.html', 'ladder.html', 'replay.html'].every(path => destinations.includes(path)),
+        'Tool directory: all five task cards must link to their stable instrument routes');
+      const taskDescriptions = await cards.evaluateAll(nodes => nodes.every(node => {
+        const text = node.innerText;
+        return /Input/.test(text) && /Operation/.test(text) && /Inspect/.test(text);
+      }));
+      check(taskDescriptions, 'Tool directory: every task card must explain its input, operation and inspectable output');
+    }
 
     if (pageSpec.tool) {
       await page.locator('.tool-status.is-ready, .tool-status.is-empty, .tool-status.is-error')
@@ -249,9 +267,13 @@ try {
   {
     const page = await browser.newPage();
     await page.goto(BASE_URL + '/playground.html', { waitUntil: 'networkidle' });
-    await page.getByRole('button', { name: 'Propose to the guardrail' }).click();
-    check(await page.locator('.verdict').count() > 0, 'Guardrail Playground: proposal did not produce a verdict');
-    await page.getByRole('button', { name: /Inject hostile fact/ }).click();
+    const propose = page.getByRole('button', { name: 'Propose to the guardrail' });
+    await propose.focus();
+    await page.keyboard.press('Enter');
+    check(await page.locator('.verdict').count() > 0, 'Guardrail Playground: keyboard proposal did not produce a verdict');
+    const hostileFact = page.getByRole('button', { name: /Inject hostile fact/ });
+    await hostileFact.focus();
+    await page.keyboard.press('Enter');
     evidence.interactions.push({ test: 'guardrail proposal and hostile-fact control', passed: await page.locator('.verdict').count() > 0 });
     await page.close();
   }
@@ -260,7 +282,9 @@ try {
     await page.goto(BASE_URL + '/validator.html', { waitUntil: 'networkidle' });
     const picker = page.locator('#tool-root select').first();
     check(await picker.locator('option').count() > 1, 'AOP Validator: fixture options did not load');
-    await picker.selectOption({ index: 1 });
+    await picker.focus();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
     const verdict = await page.locator('#tool-root .verdict').innerText();
     check(verdict.length > 0, 'AOP Validator: fixture selection did not produce a verdict');
     evidence.interactions.push({ test: 'validator fixture selection', verdict });
@@ -271,7 +295,11 @@ try {
     await page.goto(BASE_URL + '/visualizer.html', { waitUntil: 'networkidle' });
     const stagePicker = page.locator('#pipeline-stage');
     await stagePicker.waitFor({ state: 'visible', timeout: 10000 });
-    await stagePicker.selectOption('compile');
+    await stagePicker.focus();
+    await page.keyboard.press('Home');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
     const compiledHeading = page.getByRole('heading', { name: 'The compiled decision rules' });
     await compiledHeading.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
     const compileRendered = await compiledHeading.count() === 1;
@@ -293,7 +321,11 @@ try {
     check(ladderContract.axes && ladderContract.inputs && ladderContract.result
       && ladderContract.assessment && /does not approve|not an authorisation decision/i.test(ladderContract.boundary),
       'Decision-Rights Ladder: five-axis input, derived result and interpretation boundary composition is incomplete');
-    await page.locator('#tool-root select').nth(1).selectOption('irreversible');
+    const reversibility = page.locator('#tool-root select').nth(1);
+    await reversibility.focus();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
     const result = await page.locator('#tool-root').innerText();
     check(result.includes('APPROVAL-REQUIRED'), 'Decision-Rights Ladder: irreversible risk did not raise authority floor');
     evidence.interactions.push({ test: 'decision-rights escalation', passed: result.includes('APPROVAL-REQUIRED') });
@@ -315,18 +347,74 @@ try {
       && /synthetic case corpus|not a live operational record/i.test(replayContract.boundary),
       'Exemplar Replay: case context, ordered sequence, selected-step detail or interpretation boundary is incomplete');
     const next = page.getByRole('button', { name: /^Next/ });
-    await next.click();
+    await next.focus();
+    await page.keyboard.press('Enter');
     check((await page.locator('.tool-status').innerText()).includes('Replay step 2'),
       'Exemplar Replay: Next did not announce the next step');
-    await page.getByRole('button', { name: 'Back' }).click();
+    const back = page.getByRole('button', { name: 'Back' });
+    await back.focus();
+    await page.keyboard.press('Enter');
     check((await page.locator('.tool-status').innerText()).includes('Replay step 1'),
       'Exemplar Replay: Back did not announce the prior step');
-    await page.locator('.replay-step-button').nth(1).click();
+    const secondStep = page.locator('.replay-step-button').nth(1);
+    await secondStep.focus();
+    await page.keyboard.press('Enter');
     check((await page.locator('.tool-status').innerText()).includes('Replay step 2')
       && await page.locator('.replay-step-button').nth(1).getAttribute('aria-current') === 'step',
       'Exemplar Replay: direct sequence selection did not synchronise the selected step');
     evidence.interactions.push({ test: 'replay case context, ordered navigation and step selection', passed: true });
     await page.close();
+  }
+
+  // The task directory is itself a keyboard-operable route selector.
+  {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(BASE_URL + '/tools.html', { waitUntil: 'networkidle' });
+    const firstTool = page.locator('.tools-card').first();
+    await firstTool.focus();
+    await page.keyboard.press('Enter');
+    check(page.url().endsWith('/playground.html'),
+      'Tool directory: keyboard activation did not open the selected instrument');
+    evidence.interactions.push({ test: 'tool directory task-card keyboard navigation', passed: page.url().endsWith('/playground.html') });
+    await page.close();
+  }
+
+  // Verify explicit terminal error and empty states using deterministic local-data failures.
+  {
+    const cases = [
+      { path: '/playground.html', pattern: '**/data/compiled.json', state: 'error', message: /could not load the bound AOP data/i },
+      { path: '/validator.html', pattern: '**/data/aop-document.schema.json', state: 'error', message: /validator data could not be loaded/i },
+      { path: '/visualizer.html', pattern: '**/data/corpus.json', state: 'error', message: /pipeline data could not be loaded/i },
+      { path: '/replay.html', pattern: '**/data/corpus.json', state: 'error', message: /replay data could not be loaded/i },
+      { path: '/visualizer.html', pattern: '**/data/corpus.json', state: 'empty', message: /contains no cases to visualize/i, empty: true },
+      { path: '/replay.html', pattern: '**/data/corpus.json', state: 'empty', message: /contains no cases to replay/i, empty: true },
+    ];
+    for (const testCase of cases) {
+      const page = await browser.newPage();
+      if (testCase.empty) {
+        await page.route(testCase.pattern, route => route.fulfill({
+          status: 200, contentType: 'application/json', body: JSON.stringify({ 'ran-anomaly-cases': [] })
+        }));
+      } else {
+        await page.route(testCase.pattern, route => route.abort());
+      }
+      await page.goto(BASE_URL + testCase.path, { waitUntil: 'networkidle' });
+      const status = page.locator('.tool-status');
+      await status.waitFor({ state: 'visible', timeout: 10000 });
+      const terminal = await status.evaluate(node => ({
+        className: node.className,
+        role: node.getAttribute('role'),
+        live: node.getAttribute('aria-live'),
+        text: node.innerText,
+      }));
+      check(terminal.className.includes('is-' + testCase.state) && testCase.message.test(terminal.text),
+        `${testCase.path}: expected explicit ${testCase.state} state (received "${terminal.text}")`);
+      check(terminal.role === (testCase.state === 'error' ? 'alert' : 'status')
+        && terminal.live === (testCase.state === 'error' ? 'assertive' : 'polite'),
+        `${testCase.path}: ${testCase.state} state has incorrect accessible announcement semantics`);
+      evidence.interactions.push({ test: `${testCase.path} ${testCase.state} terminal state`, passed: terminal.className.includes('is-' + testCase.state), role: terminal.role, live: terminal.live });
+      await page.close();
+    }
   }
 
   // The isolated D3 Procedure Canvas has its own contract: it intentionally does not use the shared site shell.
