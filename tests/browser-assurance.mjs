@@ -1,21 +1,24 @@
 import { chromium, firefox, webkit } from 'playwright';
 import axe from 'axe-core';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const BASE_URL = process.env.AOP_BASE_URL || 'http://127.0.0.1:8765';
 const BROWSER_NAME = process.env.AOP_BROWSER || 'chromium';
 const BROWSERS = { chromium, firefox, webkit };
 const browserType = BROWSERS[BROWSER_NAME];
 if (!browserType) throw new Error(`Unsupported AOP_BROWSER: ${BROWSER_NAME}`);
-const PAGES = [
-  { path: '/', name: 'Home', tool: false },
-  { path: '/tools.html', name: 'Tool directory', tool: false },
-  { path: '/playground.html', name: 'Guardrail Playground', tool: true },
-  { path: '/validator.html', name: 'AOP Validator', tool: true },
-  { path: '/visualizer.html', name: 'Pipeline Visualizer', tool: true },
-  { path: '/ladder.html', name: 'Decision-Rights Ladder', tool: true },
-  { path: '/replay.html', name: 'Exemplar Replay', tool: true },
-];
+const inventory = JSON.parse(await readFile(new URL('../data/site-inventory.json', import.meta.url), 'utf8'));
+const inventoryPages = inventory.pages || [];
+const inventoryTools = new Set((inventory.tools || []).map(tool => tool.path));
+const PAGES = inventoryPages.map(entry => ({
+  path: entry.path === 'index.html' ? '/' : `/${entry.path}`,
+  name: entry.title,
+  tool: inventoryTools.has(entry.path),
+}));
+if (!PAGES.length || PAGES.length !== inventoryPages.length) {
+  throw new Error('Canonical site inventory contains no usable page routes');
+}
+const CANONICAL_PATHS = new Set(PAGES.map(page => page.path));
 const VIEWPORTS = [
   { name: 'small-mobile', width: 320, height: 800 },
   { name: 'mobile', width: 375, height: 812 },
@@ -41,9 +44,22 @@ try {
   for (const pageSpec of PAGES) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     page.on('pageerror', error => evidence.errors.push({ page: pageSpec.path, message: error.message }));
+    const localResourceFailures = [];
+    page.on('requestfailed', request => {
+      if (request.url().startsWith(BASE_URL)) localResourceFailures.push({
+        url: request.url(), failure: request.failure()?.errorText || 'request failed'
+      });
+    });
+    page.on('response', response => {
+      if (response.url().startsWith(BASE_URL) && response.status() >= 400
+        && response.request().resourceType() !== 'document') {
+        localResourceFailures.push({ url: response.url(), status: response.status() });
+      }
+    });
     const response = await page.goto(BASE_URL + pageSpec.path, { waitUntil: 'networkidle' });
     check(response?.ok(), `${pageSpec.path}: HTTP response was not successful`);
     check(await page.locator('h1').count() > 0, `${pageSpec.path}: missing primary heading`);
+    check(await page.locator('main').count() === 1, `${pageSpec.path}: expected exactly one main landmark`);
     check(await page.locator('nav[aria-label="Primary navigation"]').count() === 1,
       `${pageSpec.path}: primary navigation missing`);
     const navigationGroups = await page.locator('nav[aria-label="Primary navigation"] summary').allTextContents();
@@ -146,21 +162,60 @@ try {
     check(critical.length === 0,
       `${pageSpec.path}: ${critical.length} critical accessibility violation(s): ${critical.map(v => v.id).join(', ')}`);
 
+    const pageStructure = await page.evaluate(() => ({
+      ids: [...document.querySelectorAll('[id]')].map(node => node.id),
+      links: [...document.querySelectorAll('a[href]')].map(node => node.href)
+        .filter(href => new URL(href).origin === location.origin),
+    }));
+    const uniqueIds = new Set(pageStructure.ids);
+    check(uniqueIds.size === pageStructure.ids.length, `${pageSpec.path}: duplicate rendered element IDs`);
     const dimensions = [];
     for (const viewport of VIEWPORTS) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.waitForTimeout(100);
-      const metrics = await page.evaluate(() => ({
-        width: window.innerWidth,
-        documentWidth: document.documentElement.scrollWidth,
-        bodyWidth: document.body.scrollWidth,
-      }));
+      const metrics = await page.evaluate(() => {
+        const main = document.querySelector('main');
+        const rect = main?.getBoundingClientRect();
+        return {
+          width: window.innerWidth,
+          documentWidth: document.documentElement.scrollWidth,
+          bodyWidth: document.body.scrollWidth,
+          mainWidth: main?.clientWidth || 0,
+          mainScrollWidth: main?.scrollWidth || 0,
+          mainLeft: rect?.left || 0,
+          mainRight: rect?.right || 0,
+        };
+      });
       const overflow = Math.max(metrics.documentWidth, metrics.bodyWidth) > metrics.width + 1;
+      const clipped = metrics.mainScrollWidth > metrics.mainWidth + 1
+        || metrics.mainLeft < -1 || metrics.mainRight > metrics.width + 1;
       check(!overflow, `${pageSpec.path}: horizontal overflow at ${viewport.name} (${JSON.stringify(metrics)})`);
-      dimensions.push({ ...viewport, ...metrics, horizontalOverflow: overflow });
+      check(!clipped, `${pageSpec.path}: main content clipping at ${viewport.name} (${JSON.stringify(metrics)})`);
+      dimensions.push({ ...viewport, ...metrics, horizontalOverflow: overflow, mainContentClipped: clipped });
     }
-    evidence.pages.push({ path: pageSpec.path, name: pageSpec.name, dimensions });
+    check(localResourceFailures.length === 0,
+      `${pageSpec.path}: local asset/resource failures: ${JSON.stringify(localResourceFailures)}`);
+    evidence.pages.push({ path: pageSpec.path, name: pageSpec.name, dimensions, ids: pageStructure.ids, links: pageStructure.links, localResourceFailures });
     await page.close();
+  }
+
+  // Reconcile local navigation links against the canonical inventory and rendered page anchors.
+  const renderedAnchors = new Map(evidence.pages.map(page => [page.path, new Set(page.ids || [])]));
+  for (const page of evidence.pages) {
+    for (const href of page.links || []) {
+      const target = new URL(href);
+      const targetPath = target.pathname === '/' ? '/' : target.pathname;
+      if (CANONICAL_PATHS.has(targetPath)) {
+        if (target.hash) {
+          const anchor = decodeURIComponent(target.hash.slice(1));
+          check(renderedAnchors.get(targetPath)?.has(anchor),
+            `${page.path}: local link targets missing anchor ${targetPath}${target.hash}`);
+        }
+      } else if (!target.pathname.endsWith('/')) {
+        const asset = await fetch(href, { method: 'HEAD' }).catch(() => null);
+        check(Boolean(asset?.ok), `${page.path}: local linked resource is unavailable: ${target.pathname} (${asset?.status || 'request failed'})`);
+      }
+    }
   }
 
   // Keyboard access: navigation groups must open from the keyboard.
