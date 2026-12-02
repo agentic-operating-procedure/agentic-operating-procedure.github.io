@@ -12,10 +12,11 @@ def load(path):
         errors.append(f"{path}: invalid/unreadable JSON ({exc})"); return None
 class Audit(HTMLParser):
     def __init__(self,path):
-        super().__init__(convert_charrefs=True); self.path=path; self.ids=set(); self.lang=False; self.title=False; self.viewport=False; self.missing_alt=0; self.links=[]
+        super().__init__(convert_charrefs=True); self.path=path; self.ids=set(); self.lang=False; self.title=False; self.viewport=False; self.site_main=False; self.missing_alt=0; self.links=[]
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=="html" and a.get("lang"): self.lang=True
+        if tag=="main" and "site-main" in a.get("class", "").split(): self.site_main=True
         if tag=="title": self.title=True
         if tag=="meta" and a.get("name","").lower()=="viewport": self.viewport=True
         if "id" in a:
@@ -50,7 +51,7 @@ if all(x is not None for x in (m,inv,eco,ver)):
         except Exception as exc: errors.append(f"{page}: HTML parse failed ({exc})"); continue
         if not a.lang: errors.append(f"{page}: html lang missing")
         html=path.read_text(encoding="utf-8")
-        if 'class="site-main"' not in html: errors.append(f"{page}: shared site-main wrapper missing")
+        if not a.site_main: errors.append(f"{page}: shared site-main wrapper missing")
         if not a.title: errors.append(f"{page}: title missing")
         if not a.viewport: errors.append(f"{page}: viewport metadata missing")
         if a.missing_alt: errors.append(f"{page}: {a.missing_alt} image(s) missing alt")
