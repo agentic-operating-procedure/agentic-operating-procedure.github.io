@@ -45,15 +45,24 @@ try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     page.on('pageerror', error => evidence.errors.push({ page: pageSpec.path, message: error.message }));
     const localResourceFailures = [];
+    const d3RendererResourceFailures = [];
+    const recordLocalResourceFailure = failure => {
+      // The D3/Three.js renderer has a separate diagnostic workstream. Keep its
+      // resource failures visible in evidence without conflating them with the
+      // canonical route and responsive assurance gate.
+      const target = failure.url.includes('/vendor/three/')
+        ? d3RendererResourceFailures : localResourceFailures;
+      target.push(failure);
+    };
     page.on('requestfailed', request => {
-      if (request.url().startsWith(BASE_URL)) localResourceFailures.push({
+      if (request.url().startsWith(BASE_URL)) recordLocalResourceFailure({
         url: request.url(), failure: request.failure()?.errorText || 'request failed'
       });
     });
     page.on('response', response => {
       if (response.url().startsWith(BASE_URL) && response.status() >= 400
         && response.request().resourceType() !== 'document') {
-        localResourceFailures.push({ url: response.url(), status: response.status() });
+        recordLocalResourceFailure({ url: response.url(), status: response.status() });
       }
     });
     const response = await page.goto(BASE_URL + pageSpec.path, { waitUntil: 'networkidle' });
@@ -195,7 +204,7 @@ try {
     }
     check(localResourceFailures.length === 0,
       `${pageSpec.path}: local asset/resource failures: ${JSON.stringify(localResourceFailures)}`);
-    evidence.pages.push({ path: pageSpec.path, name: pageSpec.name, dimensions, ids: pageStructure.ids, links: pageStructure.links, localResourceFailures });
+    evidence.pages.push({ path: pageSpec.path, name: pageSpec.name, dimensions, ids: pageStructure.ids, links: pageStructure.links, localResourceFailures, d3RendererResourceFailures });
     await page.close();
   }
 

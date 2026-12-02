@@ -311,6 +311,11 @@ _site_inventory = {
                'description': SITE_PAGE_META[name][2]} for name in PAGES],
     'tools': [{'path': name, 'title': SITE_PAGE_META[name][0], 'description': SITE_PAGE_META[name][2]}
               for name in ('playground.html','validator.html','visualizer.html','ladder.html','replay.html')],
+    'reconciliation': {
+        'generated_page_count': len(PAGES),
+        'tool_count': 5,
+        'tool_destinations_are_pages': all(name in PAGES for name in ('playground.html','validator.html','visualizer.html','ladder.html','replay.html')),
+    },
 }
 _tool_descriptions = {
     'playground.html': {'id': 'guardrail-playground', 'purpose': 'Explore proposed actions, context facts and guardrail dispositions.', 'limitations': 'Educational browser simulation; not a production execution service.'},
