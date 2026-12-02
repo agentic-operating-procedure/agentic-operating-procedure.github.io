@@ -7,6 +7,7 @@ All notable changes to this site are documented here. The site is a rendering su
 ### Changed
 
 - Extend tool-suite browser assurance across the task directory, five instrument interactions, keyboard activation, terminal states and seven responsive widths.
+- Correct publication assurance to recognise the shared main wrapper when archetype modifier classes are present.
 
 - Align Exemplar Replay around case selection, visible case context, ordered step navigation, selected-step evidence and an explicit synthetic-data boundary.
 
