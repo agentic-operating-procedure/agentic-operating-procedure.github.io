@@ -4,44 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governance — Agentic Operating Procedure</title>
-<link rel="stylesheet" href="css/site.css?v=20261201-d54">
+<link rel="stylesheet" href="css/site.css?v=202612020242">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<meta name="description" content="Governance of the Agentic Operating Procedure programme: decision records, change requests, findings, decision rights and evidence-backed claims.">
+<meta name="description" content="The governance layer for delegated operational execution by agents: specifications, learning tools and worked examples.">
+
 <script>window.__errs = []; window.addEventListener('error', (e) => window.__errs.push('error: ' + e.message + ' @ ' + (e.filename || '') + ':' + e.lineno)); window.addEventListener('unhandledrejection', (e) => window.__errs.push('rejection: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason))));</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='800' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<script type="module" src="js/shell.js?v=20261201-d54"></script><script type="module" src="js/render-pages.js?v=20261201-d54"></script>
-<main id="main-content" class="site-main page-archetype page-governance">
-<header class="page-intro">
-<span class="page-eyebrow">Govern / Programme governance</span>
-<h1>Governance</h1>
-<p class="lead">Decision authority, controlled change and evidence-backed findings govern the evolution of the AOP estate. This page explains the record model and points to the canonical governance register.</p>
-<p class="page-intro-note">The website is a navigable summary. The <a href="https://github.com/agentic-operating-procedure/aop-governance">aop-governance repository</a> owns the programme's governance artefacts and their lifecycle.</p>
-</header>
-<section class="page-section" aria-labelledby="records-heading">
-<div class="section-heading"><span class="section-index">01 / Governance record model</span><h2 id="records-heading">Three artefact classes</h2><p>Each record type has a distinct purpose. They are related, but not interchangeable.</p></div>
-<div class="governance-record-grid">
-<article class="governance-record"><span class="record-code">ADR</span><h3>Architecture decision record</h3><p>What was decided, and why. Immutable once accepted; a superseding decision creates a new ADR and preserves the decision history.</p></article>
-<article class="governance-record"><span class="record-code">CR</span><h3>Change request</h3><p>A proposed change to the estate, the model or a published artefact. Repository creation is a change request, not an unreviewed edit.</p></article>
-<article class="governance-record"><span class="record-code">FND</span><h3>Finding</h3><p>What an investigation established, with supporting evidence and limitations. Findings distinguish verified observations from assertions.</p></article>
+<script type="module" src="js/shell.js?v=202612020242"></script><script type="module" src="js/render-pages.js?v=202612020242"></script>
+<main id="main-content" class="site-main">
+
+<div class="hero"><h1>Governance</h1>
+<p class="lead">Decision, change request, finding: three artefact classes, one decision authority, and a reviewer-independence layer that disciplines claims.</p></div>
+<h2>The three artefact classes</h2>
+<div class="grid cols-3">
+  <div class="card"><h3>ADR</h3><p>What was decided, and why. Immutable once accepted; superseding creates a new ADR.</p></div>
+  <div class="card"><h3>Change request</h3><p>A proposed change to the estate, the model, or a published artefact. Repository creation is a CR, not an edit.</p></div>
+  <div class="card"><h3>Finding</h3><p>What an investigation found, with the evidence. How the programme distinguishes verified from asserted.</p></div>
 </div>
-</section>
-<section class="page-section" aria-labelledby="independence-heading">
-<div class="section-heading"><span class="section-index">02 / Review integrity</span><h2 id="independence-heading">Reviewer independence and claims discipline</h2><p>Normative changes and public claims require controls that make the basis of a decision inspectable.</p></div>
-<div class="governance-principle"><p>Normative changes carry review from outside the authoring path. Two-approval quorum with <strong>recorded dissent that travels with dependent claims</strong>. Appeals proceed through findings. Public claims cite version, profile, cohort, protocol, result and limitations. Invalidated claims are withdrawn wherever they were published.</p></div>
-</section>
-<section class="page-section" aria-labelledby="rights-heading">
-<div class="section-heading"><span class="section-index">03 / Accountability</span><h2 id="rights-heading">Decision rights</h2><p>Decision authority remains with the accountable programme owner, not with an agent presenting options.</p></div>
-<div class="governance-principle"><p>Decision authority for structural change rests with the programme owner. Agents surface options with consequences; they do not decide. Every structural change is audited against the cascade checklist and lands through a change request with the cross-check recorded.</p></div>
-</section>
-<section class="page-section" aria-labelledby="register-heading">
-<div class="section-heading"><span class="section-index">04 / Published governance record</span><h2 id="register-heading">Change-request register</h2><p>The register is a synchronised publication of the canonical governance record. Consult the repository for current state, context and associated artefacts.</p></div>
-<p><a class="btn primary" href="https://github.com/agentic-operating-procedure/aop-governance/blob/main/docs/cr-register.md">Open the canonical CR register</a></p>
-<pre id="crRegister" class="governance-register" aria-label="Published change-request register"></pre>
-</section>
+<h2>Reviewer independence and claims discipline</h2>
+<div class="card"><p>Normative changes carry review from outside the authoring path. Two-approval quorum with <b>recorded dissent that travels with dependent claims</b>. Appeals through findings. Public claims cite version, profile, cohort, protocol, result and limitations. Invalidated claims are withdrawn in the place they were published.</p></div>
+<h2>Decision rights</h2>
+<p>Decision authority for structural change rests with the programme owner. Agents surface options with consequences; they do not decide. Every structural change is audited against the cascade checklist and lands through a change request with the cross-check recorded.</p>
+<h2>The full record</h2>
+<p>The complete CR register (CR-001 to CR-037) with landing states and named remainders is published in <a href="https://github.com/agentic-operating-procedure/aop-governance/blob/main/docs/cr-register.md" target="_blank" rel="noopener">aop-governance</a>, and the raw register file is synced into this site's data.</p>
+<pre id="crRegister" style="max-height:420px; overflow:auto"></pre>
+
 </main>
 </body>
 </html>

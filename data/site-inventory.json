@@ -3,8 +3,8 @@
     {
       "path": "index.html",
       "title": "Home",
-      "category": "Entry point",
-      "description": "Homepage and persona journeys."
+      "category": "Procedure Canvas",
+      "description": "Interactive discovery interface for the AOP procedure model, source repositories and engineering domains."
     },
     {
       "path": "tools.html",
