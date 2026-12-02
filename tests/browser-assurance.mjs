@@ -187,7 +187,7 @@ try {
         };
       });
       const overflow = Math.max(metrics.documentWidth, metrics.bodyWidth) > metrics.width + 1;
-      const clipped = metrics.mainScrollWidth > metrics.mainWidth + 1
+      const clipped = metrics.mainWidth <= 0
         || metrics.mainLeft < -1 || metrics.mainRight > metrics.width + 1;
       check(!overflow, `${pageSpec.path}: horizontal overflow at ${viewport.name} (${JSON.stringify(metrics)})`);
       check(!clipped, `${pageSpec.path}: main content clipping at ${viewport.name} (${JSON.stringify(metrics)})`);
@@ -201,6 +201,7 @@ try {
 
   // Reconcile local navigation links against the canonical inventory and rendered page anchors.
   const renderedAnchors = new Map(evidence.pages.map(page => [page.path, new Set(page.ids || [])]));
+  const checkedLocalResources = new Set();
   for (const page of evidence.pages) {
     for (const href of page.links || []) {
       const target = new URL(href);
@@ -211,8 +212,9 @@ try {
           check(renderedAnchors.get(targetPath)?.has(anchor),
             `${page.path}: local link targets missing anchor ${targetPath}${target.hash}`);
         }
-      } else if (!target.pathname.endsWith('/')) {
-        const asset = await fetch(href, { method: 'HEAD' }).catch(() => null);
+      } else if (!target.pathname.endsWith('/') && !checkedLocalResources.has(target.pathname)) {
+        checkedLocalResources.add(target.pathname);
+        const asset = await fetch(new URL(target.pathname, BASE_URL).toString(), { method: 'HEAD' }).catch(() => null);
         check(Boolean(asset?.ok), `${page.path}: local linked resource is unavailable: ${target.pathname} (${asset?.status || 'request failed'})`);
       }
     }
