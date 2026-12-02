@@ -1,8 +1,9 @@
 # Changelog
 
+All notable changes to this site are documented here. The site is a rendering surface: it invents no normative content; everything displayed is synced from the estate.
+
 ## 2026-12-02
 - Correct D5.6.1 assurance at the canonical generator: mount the shared shell on the tool directory, restore the task-oriented Input/Operation/Inspect catalogue, and separate the Visualizer keyboard check from deterministic compile-stage rendering.
-All notable changes to this site are documented here. The site is a rendering surface: it invents no normative content; everything displayed is synced from the estate.
 
 ## [Unreleased]
 
