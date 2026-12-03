@@ -4,70 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools — Agentic Operating Procedure</title>
-<link rel="stylesheet" href="css/site.css?v=20261201-d551">
+<link rel="stylesheet" href="css/site.css?v=202612030731">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<meta name="description" content="Select an Agentic Operating Procedure browser tool by task: test a decision, validate a procedure, trace a lifecycle, inspect authority constraints or review case evidence.">
+<meta name="description" content="The governance layer for delegated operational execution by agents: specifications, learning tools and worked examples.">
+
 <script>window.__errs = []; window.addEventListener('error', (e) => window.__errs.push('error: ' + e.message + ' @ ' + (e.filename || '') + ':' + e.lineno)); window.addEventListener('unhandledrejection', (e) => window.__errs.push('rejection: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason))));</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='800' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<script type="module" src="js/shell.js?v=202612020242"></script><script type="module" src="js/render-tools.js?v=202612020242"></script>
+<script type="module" src="js/shell.js?v=202612030731"></script><script type="module" src="js/render-tools.js?v=202612030731"></script>
 <main id="main-content" class="site-main">
-<div class="page-intro tools-hero">
-  <span class="page-eyebrow">Procedural engineering instruments · browser-based</span>
-  <h1>Choose a tool by the work in front of you.</h1>
-  <p class="lead">The AOP workbench provides five focused instruments for examining decisions, procedure structure, lifecycle representations, authority constraints and evidence. Each tool operates on its published local data and implemented checks.</p>
-  <p>These instruments support exploration and engineering review. They are not a production execution environment, and their outputs do not replace the normative specification or independent assurance.</p>
-</div>
 
+<div class="hero tools-hero"><span class="pill">Interactive workbench</span><h1>Choose a tool by the work in front of you.</h1><p class="lead">The AOP workbench provides five focused instruments for examining decisions, procedure structure, lifecycle representations, authority constraints and evidence. Each tool operates on its published local data and implemented checks.</p><p>These instruments support exploration and engineering review. They are not a production execution environment, and their outputs do not replace the normative specification or independent assurance.</p></div>
 <section class="page-section tools-section" aria-labelledby="tool-tasks-heading">
   <div class="section-heading"><span class="page-eyebrow">Select by task</span><h2 id="tool-tasks-heading">What do you need to investigate?</h2><p>Start with the question. The tool description identifies what you provide, what it does and what you can inspect afterwards.</p></div>
   <div class="grid cols-2 tools-catalog">
-    <a class="card tools-card" href="playground.html">
-      <span class="tools-number">01 · TEST A DECISION</span><h3>Guardrail Playground</h3>
-      <p>Would a proposed action be permitted under the selected procedure context and guardrails?</p>
-      <span class="tools-meta"><b>Input</b> A bound AOP variant, case facts and proposed action.</span>
-      <span class="tools-meta"><b>Operation</b> Evaluate the proposal against local authority and guardrail rules.</span>
-      <span class="tools-meta"><b>Inspect</b> Verdict, rule basis, diagnostics and decision history.</span>
-      <span class="tools-link">Test a decision →</span>
-    </a>
-    <a class="card tools-card" href="validator.html">
-      <span class="tools-number">02 · CHECK A PROCEDURE</span><h3>AOP Validator</h3>
-      <p>Does an AOP document satisfy the structural and semantic checks implemented by this validator?</p>
-      <span class="tools-meta"><b>Input</b> A pasted AOP JSON document or a published fixture.</span>
-      <span class="tools-meta"><b>Operation</b> Run the available schema-subset and semantic validation.</span>
-      <span class="tools-meta"><b>Inspect</b> Validation verdict and specific diagnostics.</span>
-      <span class="tools-link">Validate a procedure →</span>
-    </a>
-    <a class="card tools-card" href="visualizer.html">
-      <span class="tools-number">03 · UNDERSTAND THE LIFECYCLE</span><h3>Pipeline Visualizer</h3>
-      <p>How are observations and procedure representations related across the engineering lifecycle?</p>
-      <span class="tools-meta"><b>Input</b> A selected case from the synthetic 5G corpus.</span>
-      <span class="tools-meta"><b>Operation</b> Navigate observe, model, compile and execute representations.</span>
-      <span class="tools-meta"><b>Inspect</b> Stage-specific views, artefacts and supporting evidence.</span>
-      <span class="tools-link">Explore the lifecycle →</span>
-    </a>
-    <a class="card tools-card" href="ladder.html">
-      <span class="tools-number">04 · INSPECT AUTHORITY CONSTRAINTS</span><h3>Decision-Rights Ladder</h3>
-      <p>What minimum authority class follows from the risk characteristics of a proposed decision?</p>
-      <span class="tools-meta"><b>Input</b> Values across the five declared risk dimensions.</span>
-      <span class="tools-meta"><b>Operation</b> Derive the minimum authority constraint from those values.</span>
-      <span class="tools-meta"><b>Inspect</b> The resulting authority floor and its contributing dimensions.</span>
-      <span class="tools-link">Explore decision rights →</span>
-    </a>
-    <a class="card tools-card" href="replay.html">
-      <span class="tools-number">05 · TRACE A CASE AND ITS EVIDENCE</span><h3>Exemplar Replay</h3>
-      <p>What happened in the worked case, how was the decision reached and what evidence was recorded?</p>
-      <span class="tools-meta"><b>Input</b> A selected synthetic exemplar case.</span>
-      <span class="tools-meta"><b>Operation</b> Step through snapshot, variant match, action authorisation and evidence.</span>
-      <span class="tools-meta"><b>Inspect</b> Ordered decision steps, provenance, authority checks and evidence bundle.</span>
-      <span class="tools-link">Trace a case →</span>
-    </a>
+    <a class="card tools-card" href="playground.html"><span class="tools-number">01 · TEST A DECISION</span><h3>Guardrail Playground</h3><p>Would a proposed action be permitted under the selected procedure context and guardrails?</p><span class="tools-meta"><b>Input</b> A bound AOP variant, case facts and proposed action.</span><span class="tools-meta"><b>Operation</b> Evaluate the proposal against local authority and guardrail rules.</span><span class="tools-meta"><b>Inspect</b> Verdict, rule basis, diagnostics and decision history.</span><span class="tools-link">Test a decision →</span></a>
+    <a class="card tools-card" href="validator.html"><span class="tools-number">02 · CHECK A PROCEDURE</span><h3>AOP Validator</h3><p>Does an AOP document satisfy the structural and semantic checks implemented by this validator?</p><span class="tools-meta"><b>Input</b> A pasted AOP JSON document or a published fixture.</span><span class="tools-meta"><b>Operation</b> Run the available schema-subset and semantic validation.</span><span class="tools-meta"><b>Inspect</b> Validation verdict and specific diagnostics.</span><span class="tools-link">Validate a procedure →</span></a>
+    <a class="card tools-card" href="visualizer.html"><span class="tools-number">03 · UNDERSTAND THE LIFECYCLE</span><h3>Pipeline Visualizer</h3><p>How are observations and procedure representations related across the engineering lifecycle?</p><span class="tools-meta"><b>Input</b> A selected case from the synthetic 5G corpus.</span><span class="tools-meta"><b>Operation</b> Navigate observe, model, compile and execute representations.</span><span class="tools-meta"><b>Inspect</b> Stage-specific views, artefacts and supporting evidence.</span><span class="tools-link">Explore the lifecycle →</span></a>
+    <a class="card tools-card" href="ladder.html"><span class="tools-number">04 · INSPECT AUTHORITY CONSTRAINTS</span><h3>Decision-Rights Ladder</h3><p>What minimum authority class follows from the risk characteristics of a proposed decision?</p><span class="tools-meta"><b>Input</b> Values across the five declared risk dimensions.</span><span class="tools-meta"><b>Operation</b> Derive the minimum authority constraint from those values.</span><span class="tools-meta"><b>Inspect</b> The resulting authority floor and its contributing dimensions.</span><span class="tools-link">Explore decision rights →</span></a>
+    <a class="card tools-card" href="replay.html"><span class="tools-number">05 · TRACE A CASE AND ITS EVIDENCE</span><h3>Exemplar Replay</h3><p>What happened in the worked case, how was the decision reached and what evidence was recorded?</p><span class="tools-meta"><b>Input</b> A selected synthetic exemplar case.</span><span class="tools-meta"><b>Operation</b> Step through snapshot, variant match, action authorisation and evidence.</span><span class="tools-meta"><b>Inspect</b> Ordered decision steps, provenance, authority checks and evidence bundle.</span><span class="tools-link">Trace a case →</span></a>
   </div>
 </section>
-
 <section class="page-section tools-boundary" aria-labelledby="tool-selection-heading">
   <div class="section-heading"><h2 id="tool-selection-heading">Before using the instruments</h2><p>Each tool has a deliberately limited evidential role. Interpret its output according to the operation performed, not as a general assurance claim.</p></div>
   <div class="grid cols-2">
@@ -77,11 +37,8 @@
     <div class="card"><h3>Results are not operational evidence</h3><p>Browser-tool results do not establish production readiness, live effectiveness, independent evaluation or certification. No tool on this page executes enterprise or network actions.</p><a href="estate.html#coverage">Review published conformance and evaluation sources →</a></div>
   </div>
 </section>
-<section class="page-section reference-actions">
-  <h2>Continue to the source material</h2>
-  <p>Use the tools to explore the concepts, then consult the repositories that own the normative model, engineering methods, conformance profiles and evaluation protocols.</p>
-  <div class="reference-actions"><a href="concepts.html">AOP concepts</a> · <a href="specification.html">Normative specification</a> · <a href="estate.html">Repository estate</a> · <a href="governance.html">Governance</a></div>
-</section>
+<section class="page-section reference-actions"><h2>Continue to the source material</h2><p>Use the tools to explore the concepts, then consult the repositories that own the normative model, engineering methods, conformance profiles and evaluation protocols.</p><div class="reference-actions"><a href="concepts.html">AOP concepts</a> · <a href="specification.html">Normative specification</a> · <a href="estate.html">Repository estate</a> · <a href="governance.html">Governance</a></div></section>
+
 </main>
 </body>
 </html>

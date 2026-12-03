@@ -111,5 +111,10 @@
       "title": "Exemplar Replay",
       "description": "Case and evidence replay."
     }
-  ]
+  ],
+  "reconciliation": {
+    "generated_page_count": 14,
+    "tool_count": 5,
+    "tool_destinations_are_pages": true
+  }
 }
