@@ -249,6 +249,13 @@ try {
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     page.on('pageerror', error => evidence.errors.push({ page: '/', message: error.message }));
+    const threeResourceFailures = [];
+    page.on('requestfailed', request => {
+      if (request.url().includes('/vendor/three/')) threeResourceFailures.push({ url: request.url(), failure: request.failure()?.errorText || 'request failed' });
+    });
+    page.on('response', response => {
+      if (response.url().includes('/vendor/three/') && response.status() >= 400) threeResourceFailures.push({ url: response.url(), status: response.status() });
+    });
     await page.goto(BASE_URL + '/', { waitUntil: 'networkidle' });
     await page.locator('#procedure-object-list button').nth(7).waitFor({ state: 'visible', timeout: 15000 });
     check(await page.locator('#procedure-object-list button').count() === 8,
@@ -263,6 +270,8 @@ try {
     }));
     check(rendererState.canvas || rendererState.fallback,
       'Homepage Procedure Canvas: neither WebGL canvas nor explicit fallback was rendered');
+    check(threeResourceFailures.length === 0,
+      `Homepage Procedure Canvas: vendored Three.js dependency requests failed: ${JSON.stringify(threeResourceFailures)}`);
     await page.locator('[data-procedure-object="decision"]').click();
     check(await page.locator('#procedure-inspector-title').innerText() === 'Within delegated scope?',
       'Homepage Procedure Canvas: selecting a semantic object did not synchronise the inspector');
