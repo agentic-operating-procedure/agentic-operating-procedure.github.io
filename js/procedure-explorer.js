@@ -5,10 +5,21 @@ const labels = { trigger:"Start condition", step:"Procedure activity", decision:
 const getNode = id => state.model.nodes.find(n => n.id === id);
 const el = (tag, value, cls) => { const n=document.createElement(tag); n.textContent=value; if(cls)n.className=cls; return n; };
 function selectNode(id) {
-  const n=getNode(id); if(!n)return; state.selected=id;
+  const n=getNode(id); if(!n)return;
+  const matchingPath=state.model.paths[state.path].includes(id)?state.path:Object.keys(state.model.paths).find(name=>state.model.paths[name].includes(id));
+  if(matchingPath&&matchingPath!==state.path){state.path=matchingPath;state.index=state.model.paths[matchingPath].indexOf(id);renderJourney();return;}
+  state.selected=id;
   const fields={type:labels[n.type]||n.short,title:n.label,summary:n.summary,actor:n.actor,inputs:n.inputs,control:n.control,output:n.output,relationships:n.relationships,source:n.sourceNote};
   Object.entries(fields).forEach(([key,value])=>{const target=$( "procedure-inspector-"+key );if(target)target.textContent=value;});
   document.querySelectorAll("[data-procedure-journey-object],[data-procedure-map-object]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.procedureJourneyObject===id||b.dataset.procedureMapObject===id)));
+  document.querySelectorAll("[data-procedure-journey-object]").forEach(b=>{const current=b.dataset.procedureJourneyObject===id;b.classList.toggle("is-current",current);b.setAttribute("aria-current",current?"step":"false");});
+  const pathIds=state.model.paths[state.path];
+  $("procedure-journey-count").textContent="Step "+(state.index+1)+" of "+pathIds.length;
+  $("procedure-journey-progress").style.width=((state.index+1)/pathIds.length*100)+"%";
+  $("procedure-journey-previous").disabled=state.index===0;
+  $("procedure-journey-next").disabled=state.index===pathIds.length-1;
+  $("procedure-journey-next").textContent=state.index===pathIds.length-1?"Journey complete":"Next step";
+  document.querySelectorAll("[data-procedure-path]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.procedurePath===state.path)));
   $("procedure-explorer-status").textContent="Selected "+n.label+". Details shown in the procedure inspector.";
 }
 function nodeButton(n,attr,cls) {
