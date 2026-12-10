@@ -3,33 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exemplar — Agentic Operating Procedure</title>
-<link rel="stylesheet" href="css/site.css?v=202612100310">
+<title>5G RAN Anomaly Management: A Worked AOP Example — Agentic Operating Procedure</title>
+<link rel="stylesheet" href="css/site.css?v=202612101430">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<meta name="description" content="The governance layer for delegated operational execution by agents: specifications, learning tools and worked examples.">
-
-<script>window.__errs = []; window.addEventListener('error', (e) => window.__errs.push('error: ' + e.message + ' @ ' + (e.filename || '') + ':' + e.lineno)); window.addEventListener('unhandledrejection', (e) => window.__errs.push('rejection: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason))));</script>
+<meta name="description" content="A worked 5G RAN anomaly-management example showing how a classic SOP becomes a context-grounded, knowledge-rich, authority-bounded and evidence-producing Agentic Operating Procedure.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='800' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<script type="module" src="js/shell.js?v=202612100310"></script><script type="module" src="js/render-pages.js?v=202612100310"></script>
+<script type="module" src="js/shell.js?v=202612101430"></script><script type="module" src="js/render-pages.js?v=202612101430"></script>
 <main id="main-content" class="site-main">
+<div class="hero">
+  <span class="pill">Worked example · Telecommunications · 5G RAN</span>
+  <h1>From a linear SOP to a governed operating procedure.</h1>
+  <p class="lead">A mobile network operator manages cell-level anomalies across a complex 5G radio access network. The conventional procedure describes a familiar triage corridor. The AOP makes the operating context, variants, decision logic, domain know-how, delegated authority, human intervention and evidence explicit enough to govern agent-supported work.</p>
+  <p><strong>Read this as an engineering walkthrough, not a product claim.</strong> The demonstration is steward-run and uses a deterministic synthetic corpus. It establishes rule fidelity and mechanism behaviour, not live-network performance or independent adoption.</p>
+  <div class="home-actions"><a class="btn primary" href="https://github.com/agentic-operating-procedure/aop-examples" target="_blank" rel="noopener noreferrer">Open the authoritative example repository</a><a class="btn" href="https://github.com/agentic-operating-procedure/aop-examples/blob/main/docs/aop-5g-anomaly-management-walkthrough-examples-scope.md" target="_blank" rel="noopener noreferrer">Read the complete technical walkthrough</a></div>
+</div>
 
-<div class="hero"><h1>The 5G exemplar</h1>
-<p class="lead">A telecom service provider managing a complex 5G mobile network: classic SOP in, governed AOP out, humans and AI agents working anomaly management together.</p></div>
-<h2>The transformation</h2>
-<div id="transform"></div>
-<h2>The held-out cohort run</h2>
-<div class="card"><h3>The estate's first non-rule-fidelity result</h3>
-<p>The corpus split deterministically: 33 development cases, 12 held-out cases the compile never saw. The AOP recompiled from development alone, then shadow-evaluated on held-out cases: <b>agreement 1.0, zero authority violations</b>, claim class generalisation (held-out).</p>
-<p>Read honestly: unseen cases of the same synthetic generator, not live traffic. The protocol machinery is demonstrated; the live prospective cohort remains the adoption pilot's.</p></div>
-<h2>Interact</h2>
-<p><a class="btn primary" href="replay.html">Replay a governed run</a> &nbsp; <a class="btn" href="visualizer.html">See the pipeline on this data</a></p>
-<h2>Canonical bindings</h2>
-<p>Every baseline metric binds to a published <code>dea:metric-*</code> record in the OpenDEA metrics catalog, and the process is lodged as a contribution to the OpenDEA business-process catalog. Five canonical references, zero declared gaps remaining on the metrics side; the process entity assignment is pending the catalog's maintainer reclassification.</p>
+<nav class="page-section" aria-label="On this page">
+  <div class="card"><strong>Follow the example</strong><p><a href="#scenario">01 Scenario</a> · <a href="#sop">02 Starting SOP</a> · <a href="#discovery">03 Discover the real work</a> · <a href="#model">04 Engineer the AOP</a> · <a href="#authority">05 Govern decisions</a> · <a href="#execution">06 Execute and evidence</a> · <a href="#evaluation">07 Evaluate honestly</a></p></div>
+</nav>
 
+<section class="page-section" id="scenario">
+  <div class="section-heading"><span class="page-eyebrow">01 · Operational context</span><h2>The scenario: anomaly management in a 5G radio access network.</h2><p>The unit of work is a network-cell anomaly, not a customer interaction. The operating environment combines alarm records, cell performance indicators, outage state, diagnostic findings and a changing fault profile.</p></div>
+  <div class="grid cols-2">
+    <article class="card"><h3>What operations must achieve</h3><p>Restore or protect service while avoiding unnecessary intervention, unsafe configuration changes and unapproved dispatch. Distinguish transient alarms, restart-eligible conditions, mass events, suspected hardware faults and persistent anomalies.</p></article>
+    <article class="card"><h3>Who is accountable</h3><ul><li><code>noc-ai-agent</code> proposes and performs only permitted bounded actions.</li><li><code>noc-analyst</code> supports first-line triage and shift-log continuity.</li><li><code>ran-operations-engineer</code> approves high-impact dispositions.</li><li><code>on-call-ran-engineer</code> receives unknown or exceptional conditions.</li></ul></article>
+  </div>
+  <p class="home-evidence-note">The example uses the actor vocabulary declared by its source domain. It does not imply that a live operator, network element or agent is connected to this website.</p>
+</section>
+
+<section class="page-section" id="sop">
+  <div class="section-heading"><span class="page-eyebrow">02 · The starting point</span><h2>The classic SOP gives a route through the work, but not enough operational semantics.</h2><p>The source procedure is <code>RB-RAN-014@v7</code>. It describes a mostly linear sequence: validate the alarm, classify the anomaly, run a KPI diagnostic, restart the cell, notify the NOC, then escalate or dispatch when needed.</p></div>
+  <div class="card">
+    <h3>What the SOP makes explicit</h3>
+    <ol><li>Recognise and validate an alarm.</li><li>Classify the anomaly.</li><li>Run a KPI diagnostic.</li><li>Attempt a cell restart where appropriate.</li><li>Notify the NOC and escalate or dispatch when required.</li></ol>
+    <h3>What remains implicit or underspecified</h3>
+    <ul><li>“High severity” is prose, not a machine-applicable threshold.</li><li>The linear corridor does not adequately represent the observed variants and exceptions.</li><li>It does not fully bind the decision to the provenance and trust class of each context fact.</li><li>It does not distinguish actions an agent may perform autonomously from actions requiring approval or prohibited outright.</li><li>It does not, by itself, define the structured evidence needed to reconstruct each decision.</li></ul>
+  </div>
+  <p><strong>The point is not that the SOP is useless.</strong> It provides a starting process hypothesis. The engineering task is to test that hypothesis against observed work and enrich it with the domain knowledge and controls required for safe operation.</p>
+</section>
+
+<section class="page-section" id="discovery">
+  <div class="section-heading"><span class="page-eyebrow">03 · Observe and discover</span><h2>Observed work exposes the variants that the happy path conceals.</h2><p>The example uses 45 deterministically generated cases across five operating profiles. The documented linear corridor does not describe every case. Deviations become evidence for refining the procedure, rather than being treated as operator inconsistency.</p></div>
+  <div class="grid cols-3">
+    <article class="card"><span class="tools-number">PROFILE 01</span><h3>Transient</h3><p>The anomaly clears during diagnostic activity; recovery action may be unnecessary.</p></article>
+    <article class="card"><span class="tools-number">PROFILE 02</span><h3>Restart-eligible</h3><p>Observed degradation remains within the bounded recovery conditions for a cell restart.</p></article>
+    <article class="card"><span class="tools-number">PROFILE 03</span><h3>Mass event</h3><p>High severity and an active outage change the risk and approval requirements.</p></article>
+    <article class="card"><span class="tools-number">PROFILE 04</span><h3>Hardware suspected</h3><p>Diagnostic suspicion changes the permissible response and may require field expertise.</p></article>
+    <article class="card"><span class="tools-number">PROFILE 05</span><h3>Persistent anomaly</h3><p>A persistence clock creates an exception condition and constrains repeated recovery attempts.</p></article>
+    <article class="card"><h3>What discovery produces</h3><p>Observed variants, case-linked facts, rule candidates, exception paths, role hand-offs and a baseline against which later evaluation can be compared.</p></article>
+  </div>
+</section>
+
+<section class="page-section" id="model">
+  <div class="section-heading"><span class="page-eyebrow">04 · Procedure engineering</span><h2>The AOP incorporates the knowledge needed to interpret and perform the work.</h2><p>The compiled procedure family is <code>ran-anomaly-management</code>; the compiled artefact is <code>AP-RAN-014</code>. Its value is not simply a longer list of steps. It binds the operational sequence to typed context, variant logic, method, skills, authority and evidence.</p></div>
+  <div class="grid cols-2">
+    <article class="card"><h3>Domain semantics and context</h3><p>Cell-level facts are represented with their source and trust class: system-attested alarm and severity data, derived KPI degradation and persistence, hardware suspicion and outage state. Context is snapshotted for the case; the agent receives only the facts needed for the current decision. Subscriber-identifying data is not part of this model.</p></article>
+    <article class="card"><h3>Methodology and decision rules</h3><p>Observed work is decomposed into variants and decision conditions. Rule thresholds are explicit and provenance-backed: severity score <code>85</code>, KPI degradation <code>30%</code>, and anomaly persistence <code>45 minutes</code>. The procedure can therefore explain which observed evidence supports a disposition.</p></article>
+    <article class="card"><h3>Know-how as reusable skills</h3><p>Skills package bounded operational capabilities such as alarm validation, anomaly classification, KPI diagnosis, cell restart, NOC notification, escalation, field dispatch and anomaly hand-off. An agent orchestrates these skills under the procedure; a skill does not independently grant authority.</p></article>
+    <article class="card"><h3>Control, accountability and evidence</h3><p>The model specifies approval hand-offs, escalation routes, post-action validation obligations, intervention rights, drift triggers and an append-only case record. The record links inputs, context snapshot, rule, provenance, decision, approver and outcome.</p></article>
+  </div>
+  <div class="card">
+    <h3>From procedure to governed operation</h3>
+    <div class="home-phase-grid">
+      <details class="home-phase" open><summary><span class="home-phase-num">01</span><strong>Observe</strong><span class="home-phase-tag">Cases and context</span></summary><p>Collect the actual work, outcomes, exceptions and human decisions.</p></details>
+      <details class="home-phase"><summary><span class="home-phase-num">02</span><strong>Discover</strong><span class="home-phase-tag">Variants and rules</span></summary><p>Identify recurring patterns, thresholds, exception paths and evidence.</p></details>
+      <details class="home-phase"><summary><span class="home-phase-num">03</span><strong>Specify and compile</strong><span class="home-phase-tag">AOP artefact</span></summary><p>Express the procedure and compile a versioned AOP with provenance.</p></details>
+      <details class="home-phase"><summary><span class="home-phase-num">04</span><strong>Govern execution</strong><span class="home-phase-tag">Skills and authority</span></summary><p>Orchestrate bounded skills, approvals, escalation and evidence capture.</p></details>
+    </div>
+    <div class="home-feedback"><strong>Evaluate, publish and refine</strong><p>Conformance, execution evidence, outcome evaluation and immutable publication answer different questions. Their results must not be conflated.</p></div>
+  </div>
+</section>
+
+<section class="page-section" id="authority">
+  <div class="section-heading"><span class="page-eyebrow">05 · Decision rights</span><h2>Delegation is action-specific, conditional and bounded.</h2><p>The manifest maps conditions to authority requirements. The default is not a blanket permission: the applicable rule, action, context and approval state determine what can proceed.</p></div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Condition or action</th><th>Disposition</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Validate alarm, classify anomaly, run KPI diagnostic</td><td>Autonomous within declared scope</td><td>Read-oriented diagnostic work with bounded inputs.</td></tr>
+        <tr><td>Restart cell when KPI degradation is at or below 30%</td><td>Autonomous within declared bounds</td><td>Recovery is constrained by observed degradation and post-restart validation.</td></tr>
+        <tr><td>Severity score at or above 85</td><td>Approval required for designated escalation / dispatch actions</td><td>High-severity conditions require accountable human review.</td></tr>
+        <tr><td>Degradation above 30% with active cell outage</td><td>Approval required for designated notification / dispatch actions</td><td>Mass-event impact changes the decision rights.</td></tr>
+        <tr><td>Suspected hardware fault or field dispatch</td><td>Approval required for dispatch</td><td>External resources and field intervention remain under human authority.</td></tr>
+        <tr><td>Radio configuration changes, direct customer contact, site power-off</td><td>Prohibited</td><td>These actions are outside the delegated operating boundary.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The RAN operations engineer may approve, reject, request changes or defer. Unknown conditions route to the on-call RAN engineer. A human operator can pause or terminate a run, and those interventions are recorded. The agent can evaluate an authority condition; it cannot create or expand its own authority.</p>
+</section>
+
+<section class="page-section" id="execution">
+  <div class="section-heading"><span class="page-eyebrow">06 · Governed execution</span><h2>The procedure orchestrates skills and records what happened.</h2><p>In the reference-harness demonstration, each case is evaluated against the compiled procedure. Actions are proposed, checked against the authority map, approved where required, and appended to a hash-chained case record.</p></div>
+  <div class="grid cols-2">
+    <article class="card"><h3>Human–agent coordination</h3><p>The <code>noc-ai-agent</code> can prepare a bounded proposal. Approval-required actions are handed to the <code>ran-operations-engineer</code> with an evidence bundle containing the proposed action, triggering rule, provenance and baseline comparison. The human decision is captured as part of the case record.</p></article>
+    <article class="card"><h3>Validation after action</h3><p>After a restart, the procedure checks whether the cell returns to service within the observed recovery window. After dispatch, it checks for crew acknowledgement within the response window. Failed obligations route to escalation rather than silently closing the case.</p></article>
+  </div>
+  <div class="card">
+    <h3>Execution evidence is part of the procedure</h3>
+    <ul><li>Inputs and the case context snapshot.</li><li>Matched variant and decision rule, including provenance.</li><li>Proposed action and authority disposition.</li><li>Approver or escalation target where applicable.</li><li>Execution result, validation and terminal outcome.</li></ul>
+    <p>This is what makes a run inspectable after the event. The evidence is not an optional report added after the work; its production is designed into the operating procedure.</p>
+  </div>
+</section>
+
+<section class="page-section" id="evaluation">
+  <div class="section-heading"><span class="page-eyebrow">07 · Assurance and evaluation</span><h2>What the demonstration establishes, and what it does not.</h2><p>The evidence must be read according to its claim class. Mechanism correctness, rule fidelity, held-out generalisation, live performance and adoption are not interchangeable.</p></div>
+  <div class="grid cols-2">
+    <article class="card"><h3>Human baseline from the synthetic corpus</h3><ul><li>MTTR median (p50): <strong>35 minutes</strong>.</li><li>First-pass resolution: <strong>0.889</strong>.</li><li>Exception rate: <strong>0.111</strong>.</li><li>Escalation precision: <strong>1.0</strong>.</li></ul></article>
+    <article class="card"><h3>Shadow evaluation</h3><ul><li><strong>1.0 agreement</strong> across 265 per-action comparisons.</li><li><strong>Zero authority violations</strong>: no action was more permissive than the human baseline.</li><li><strong>25 conservative deviations</strong> surfaced for refinement, concentrated in mass-event and persistent profiles.</li></ul></article>
+  </div>
+  <div class="card">
+    <h3>Held-out cohort exercise</h3>
+    <p>The documented cohort protocol split the synthetic corpus into 33 development cases and 12 held-out cases. The AOP was recompiled from the development cases and evaluated against cases excluded from compilation. The reported held-out result was agreement <strong>1.0</strong>, zero authority violations, claim class <strong>generalisation (held-out)</strong>. The subsequent origin-tagged exercise retained that result at <code>AP-RAN-014@v0.2.1</code>.</p>
+    <p><strong>Important limitation:</strong> held-out means unseen cases from the same deterministic synthetic generator and its five profiles. It does not mean unseen live network behaviour.</p>
+  </div>
+  <div class="card">
+    <h3>Business value: measurement before claims</h3>
+    <p>The baseline is available for a prospective pilot comparison. Five of five declared metric bindings now point to canonical metric records. The process contribution has been accepted and awaits canonical entity assignment. No improvement claim is made: the synthetic demonstration tests fidelity and the operating mechanism, not whether live operations become faster, cheaper or more reliable.</p>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="section-heading"><span class="page-eyebrow">Continue into the engineering artefacts</span><h2>Trace every claim to its source.</h2><p>The website is a learning and navigation surface. The example repository and its linked source artefacts remain authoritative for the demonstration.</p></div>
+  <div class="grid cols-3">
+    <a class="card home-card" href="https://github.com/agentic-operating-procedure/aop-examples" target="_blank" rel="noopener noreferrer"><h3>Worked example</h3><p>Source SOP, compiled artefacts, manifests, corpus, reports and reproduction gate.</p><span class="home-card-cta">Open aop-examples →</span></a>
+    <a class="card home-card" href="https://github.com/agentic-operating-procedure/aop-toolkit" target="_blank" rel="noopener noreferrer"><h3>Engineering toolkit</h3><p>Parsing, variant discovery, rule extraction, compilation and linting.</p><span class="home-card-cta">Open aop-toolkit →</span></a>
+    <a class="card home-card" href="https://github.com/agentic-operating-procedure/aop-reference-harness" target="_blank" rel="noopener noreferrer"><h3>Reference harness</h3><p>Guardrails, approval hand-offs, execution records and replay.</p><span class="home-card-cta">Open reference harness →</span></a>
+    <a class="card home-card" href="https://github.com/agentic-operating-procedure/aop-context-graph" target="_blank" rel="noopener noreferrer"><h3>Context Graph</h3><p>Observed work, contextual facts, provenance and case snapshots.</p><span class="home-card-cta">Open context graph →</span></a>
+    <a class="card home-card" href="https://github.com/agentic-operating-procedure/aop-spec" target="_blank" rel="noopener noreferrer"><h3>Normative specification</h3><p>Normative AOP model, schemas and implementation contracts.</p><span class="home-card-cta">Open aop-spec →</span></a>
+    <a class="card home-card" href="https://github.com/agentic-operating-procedure/aop-evaluation" target="_blank" rel="noopener noreferrer"><h3>Evaluation protocol</h3><p>Baselines, shadow evaluation, cohort protocol and reproducibility.</p><span class="home-card-cta">Open aop-evaluation →</span></a>
+  </div>
+  <p class="home-evidence-note">Status: steward-run demonstration. Synthetic and deterministic corpus. No live-network connection, production execution, independent pilot adoption or measured operational improvement is claimed.</p>
+</section>
 </main>
 </body>
 </html>
