@@ -7,6 +7,11 @@ All notable changes to this site are documented here. The site is a rendering su
 
 ## [Unreleased]
 
+### Fixed
+
+- Restore the missing Three.js r180 core module required by the homepage Procedure Space renderer; assert the complete local dependency load in browser assurance.
+
+
 ### Changed
 
 - Extend tool-suite browser assurance across the task directory, five instrument interactions, keyboard activation, terminal states and seven responsive widths.
