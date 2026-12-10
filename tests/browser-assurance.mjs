@@ -249,7 +249,10 @@ try {
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     page.on('pageerror', error => evidence.errors.push({ page: '/', message: error.message }));
+    const homepageThreeRequests = [];
+    page.on('request', request => { if (request.url().includes('/vendor/three/')) homepageThreeRequests.push(request.url()); });
     await page.goto(BASE_URL + '/', { waitUntil: 'networkidle' });
+    check(homepageThreeRequests.length === 0, 'Procedure Explorer: homepage must not request vendored Three.js assets');
     await page.locator('[data-procedure-view="journey"]').waitFor({ state: 'visible', timeout: 15000 });
     check(await page.locator('[data-procedure-journey-object]').count() === 5, 'Procedure Explorer: expected five journey stages');
     check(await page.locator('#procedure-map [data-procedure-map-object]').count() === 8, 'Procedure Explorer: expected eight mapped objects');
@@ -259,6 +262,11 @@ try {
     check(await page.locator('#procedure-panel-map').isVisible(), 'Procedure Explorer: map tab did not activate');
     await page.locator('[data-procedure-map-object="decision"]').click();
     check(await page.locator('#procedure-inspector-title').innerText() === 'Within delegated scope?', 'Procedure Explorer: map selection did not synchronise inspector');
+    await page.locator('#procedure-tab-journey').click();
+    check(await page.locator('#procedure-journey-count').innerText() === 'Step 3 of 5', 'Procedure Explorer: selection did not synchronise journey progress');
+    await page.locator('#procedure-tab-map').click();
+    await page.locator('[data-procedure-map-object="human"]').click();
+    check(await page.locator('[data-procedure-path="review"]').getAttribute('aria-pressed') === 'true', 'Procedure Explorer: selecting the human branch did not synchronise the active path');
     await page.locator('#procedure-tab-knowledge').click();
     check(await page.locator('#procedure-panel-knowledge').isVisible(), 'Procedure Explorer: knowledge tab did not activate');
     await page.locator('#procedure-tab-journey').click();
