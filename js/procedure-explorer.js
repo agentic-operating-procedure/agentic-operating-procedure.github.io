@@ -6,7 +6,7 @@ const getNode = id => state.model.nodes.find(n=>n.id===id);
 const el = (tag,value,cls) => {const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;};
 function selectNode(id){
  const n=getNode(id);if(!n)return;
- const matchingPath=Object.keys(state.model.paths).find(name=>state.model.paths[name].includes(id));
+ const matchingPath=state.model.paths[state.path].includes(id)?state.path:Object.keys(state.model.paths).find(name=>state.model.paths[name].includes(id));
  if(matchingPath&&matchingPath!==state.path){state.path=matchingPath;state.index=state.model.paths[matchingPath].indexOf(id);renderJourney();return;}
  if(matchingPath)state.index=state.model.paths[matchingPath].indexOf(id);
  state.selected=id;
