@@ -1,6 +1,6 @@
 const MODEL_URL = "../data/procedure-canvas-example.json";
 const $ = id => document.getElementById(id);
-const state = { model: null, selected: "assess", view: "journey", path: "permitted", index: 1 };
+const state = { model: null, selected: "assess", view: "journey", path: "permitted", index: 0 };
 const labels = { trigger:"Start condition", step:"Procedure activity", decision:"Decision gate", authority:"Authority control", agent:"Agent activity", human:"Human activity", evidence:"Evidence record", outcome:"Completion state" };
 const getNode = id => state.model.nodes.find(n => n.id === id);
 const el = (tag, value, cls) => { const n=document.createElement(tag); n.textContent=value; if(cls)n.className=cls; return n; };
