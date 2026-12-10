@@ -8,6 +8,7 @@ function selectNode(id) {
   const n=getNode(id); if(!n)return;
   const matchingPath=state.model.paths[state.path].includes(id)?state.path:Object.keys(state.model.paths).find(name=>state.model.paths[name].includes(id));
   if(matchingPath&&matchingPath!==state.path){state.path=matchingPath;state.index=state.model.paths[matchingPath].indexOf(id);renderJourney();return;}
+  if(matchingPath)state.index=state.model.paths[matchingPath].indexOf(id);
   state.selected=id;
   const fields={type:labels[n.type]||n.short,title:n.label,summary:n.summary,actor:n.actor,inputs:n.inputs,control:n.control,output:n.output,relationships:n.relationships,source:n.sourceNote};
   Object.entries(fields).forEach(([key,value])=>{const target=$( "procedure-inspector-"+key );if(target)target.textContent=value;});
