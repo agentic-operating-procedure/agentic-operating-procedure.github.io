@@ -245,52 +245,33 @@ try {
     await page.close();
   }
 
-  // The homepage Procedure Canvas is driven by the semantic model and remains usable without WebGL.
+  // The homepage Procedure Explorer is a 2D, keyboard-operable projection of the semantic model.
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     page.on('pageerror', error => evidence.errors.push({ page: '/', message: error.message }));
-    const threeResourceFailures = [];
-    page.on('requestfailed', request => {
-      if (request.url().includes('/vendor/three/')) threeResourceFailures.push({ url: request.url(), failure: request.failure()?.errorText || 'request failed' });
-    });
-    page.on('response', response => {
-      if (response.url().includes('/vendor/three/') && response.status() >= 400) threeResourceFailures.push({ url: response.url(), status: response.status() });
-    });
     await page.goto(BASE_URL + '/', { waitUntil: 'networkidle' });
-    await page.locator('#procedure-object-list button').nth(7).waitFor({ state: 'visible', timeout: 15000 });
-    check(await page.locator('#procedure-object-list button').count() === 8,
-      'Homepage Procedure Canvas: semantic object directory must contain all eight model objects');
-    await page.waitForFunction(() =>
-      document.querySelector('#procedure-scene canvas')
-      || document.querySelector('#procedure-scene-status')?.classList.contains('is-fallback'),
-      null, { timeout: 20000 });
-    const rendererState = await page.evaluate(() => ({
-      canvas: Boolean(document.querySelector('#procedure-scene canvas')),
-      fallback: document.querySelector('#procedure-scene-status')?.classList.contains('is-fallback') || false,
-    }));
-    check(rendererState.canvas || rendererState.fallback,
-      'Homepage Procedure Canvas: neither WebGL canvas nor explicit fallback was rendered');
-    check(threeResourceFailures.length === 0,
-      `Homepage Procedure Canvas: vendored Three.js dependency requests failed: ${JSON.stringify(threeResourceFailures)}`);
-    await page.locator('[data-procedure-object="decision"]').click();
-    check(await page.locator('#procedure-inspector-title').innerText() === 'Within delegated scope?',
-      'Homepage Procedure Canvas: selecting a semantic object did not synchronise the inspector');
-    await page.getByRole('button', { name: 'Permitted', exact: true }).click();
-    check(await page.locator('#procedure-inspector-title').innerText() === 'Prepare permitted action',
-      'Homepage Procedure Canvas: permitted path did not select the agent activity');
-    await page.getByRole('button', { name: 'Review / escalate', exact: true }).click();
-    check(await page.locator('#procedure-inspector-title').innerText() === 'Review / escalate',
-      'Homepage Procedure Canvas: review path did not select the human activity');
-    const actors = page.locator('[data-procedure-layer="actors"]');
-    await actors.click();
-    check(await actors.getAttribute('aria-pressed') === 'false',
-      'Homepage Procedure Canvas: actor layer state did not toggle');
+    await page.locator('[data-procedure-view="journey"]').waitFor({ state: 'visible', timeout: 15000 });
+    check(await page.locator('[data-procedure-journey-object]').count() === 5, 'Procedure Explorer: expected five journey stages');
+    check(await page.locator('#procedure-map [data-procedure-map-object]').count() === 8, 'Procedure Explorer: expected eight mapped objects');
+    check(await page.locator('#procedure-relationships .procedure-relationship').count() === 9, 'Procedure Explorer: expected nine declared relationships');
+    check(!(await page.locator('#procedure-scene').count()), 'Procedure Explorer: homepage must not require a 3D canvas');
+    await page.locator('#procedure-tab-map').click();
+    check(await page.locator('#procedure-panel-map').isVisible(), 'Procedure Explorer: map tab did not activate');
+    await page.locator('[data-procedure-map-object="decision"]').click();
+    check(await page.locator('#procedure-inspector-title').innerText() === 'Within delegated scope?', 'Procedure Explorer: map selection did not synchronise inspector');
+    await page.locator('#procedure-tab-knowledge').click();
+    check(await page.locator('#procedure-panel-knowledge').isVisible(), 'Procedure Explorer: knowledge tab did not activate');
+    await page.locator('#procedure-tab-journey').click();
+    await page.locator('[data-procedure-path="review"]').click();
+    check(await page.locator('#procedure-inspector-title').innerText() === 'Request received', 'Procedure Explorer: review path did not reset to first stage');
+    await page.locator('#procedure-journey-next').click();
+    check(await page.locator('#procedure-inspector-title').innerText() === 'Assess request', 'Procedure Explorer: next-step control did not advance');
+    await page.locator('#procedure-tab-journey').focus();
+    await page.keyboard.press('ArrowRight');
+    check(await page.locator('#procedure-tab-map').getAttribute('aria-selected') === 'true', 'Procedure Explorer: arrow-key tab navigation failed');
     await page.setViewportSize({ width: 390, height: 844 });
-    check(await page.locator('.procedure-mobile-flow').isVisible(),
-      'Homepage Procedure Canvas: mobile vertical path representation is not visible');
-    check(await page.locator('[data-procedure-mobile-object]').count() >= 8,
-      'Homepage Procedure Canvas: mobile vertical paths do not expose the procedure objects');
-    evidence.interactions.push({ test: 'homepage semantic canvas, inspector, paths, layers and mobile vertical representation', passed: true, renderer: rendererState });
+    check(await page.locator('.procedure-explorer-layout').isVisible() && await page.locator('.procedure-map').isVisible(), 'Procedure Explorer: responsive mobile view unavailable');
+    evidence.interactions.push({ test: '2D Procedure Explorer journey, map, knowledge view, inspector, path navigation, keyboard tabs and mobile layout', passed: true });
     await page.close();
   }
 
@@ -330,7 +311,7 @@ try {
     const reducedMotionState = await page.evaluate(() => ({
       preference: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
       scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
-      sceneAnimation: getComputedStyle(document.querySelector('#procedure-scene')).animationName,
+      sceneAnimation: getComputedStyle(document.querySelector('.procedure-explorer')).animationName,
     }));
     check(reducedMotionState.preference && reducedMotionState.scrollBehavior === 'auto'
       && reducedMotionState.sceneAnimation === 'none',
