@@ -11,7 +11,7 @@
     "note": "Steward-run demonstration using a deterministic synthetic corpus; not live-network performance or independent adoption."
   },
   "context": {
-    "procedure": "RAN anomaly management",
+    "procedure": "5G RAN anomaly management",
     "model": "45 cases · 5 profiles · 5 variants",
     "authority": "Bounded actions · human approvals · prohibited actions"
   },
