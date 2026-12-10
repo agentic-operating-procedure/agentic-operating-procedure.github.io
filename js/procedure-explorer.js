@@ -1,4 +1,4 @@
-const MODEL_URL = "../data/procedure-canvas-example.json";
+const MODEL_URL = "../data/ran-anomaly-management.json";
 const $ = id => document.getElementById(id);
 const state = { model:null, selected:"trigger", view:"journey", path:"restart-eligible", index:0 };
 const labels = {trigger:"Start condition",step:"Procedure activity",decision:"Decision gate",authority:"Authority control",agent:"Agent / skill activity",human:"Human authority",evidence:"Evidence record",outcome:"Completion state",profile:"Observed anomaly profile"};
