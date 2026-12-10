@@ -965,3 +965,82 @@ nav.top .nav-menu a { border-radius:3px; }
 .replay-boundary p { margin:4px 0 0; color:var(--ink-soft); font-size:13px; }
 @media (max-width:900px) { .tool-replay { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:420px) { .replay-context-item, .replay-detail-item { grid-template-columns:1fr; gap:2px; } .replay-step-navigation .btn { padding:8px 10px; } }
+
+
+/* D5.7 — 2D Procedure Explorer: guided journey, connected map and semantic governance */
+.procedure-explorer { --explorer-soft:#f3f7fa; --explorer-line:#d4dfe8; }
+.procedure-explorer-context { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; margin:20px 0 22px; border:1px solid var(--explorer-line); background:var(--explorer-line); }
+.procedure-explorer-context>div { display:grid; gap:3px; padding:12px 16px; background:#fff; }
+.procedure-explorer-context span,.procedure-view-kicker { color:var(--ink-faint); font:500 10px/1.4 var(--mono); letter-spacing:.08em; }
+.procedure-explorer-context strong { font-size:13px; font-weight:600; }
+.procedure-explorer-tabs { display:flex; flex-wrap:wrap; gap:4px; border-bottom:1px solid var(--line); margin-bottom:18px; }
+.procedure-explorer-tabs [role=tab] { border:0; border-bottom:3px solid transparent; background:transparent; color:var(--ink-soft); padding:12px 16px; font:600 14px var(--sans); cursor:pointer; }
+.procedure-explorer-tabs [role=tab][aria-selected=true] { color:var(--accent-ink); border-bottom-color:var(--accent); background:var(--accent-soft); }
+.procedure-explorer-layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr); gap:18px; align-items:start; }
+.procedure-explorer-main { min-width:0; border:1px solid var(--explorer-line); background:#fff; }
+.procedure-view-panel { padding:clamp(16px,2.5vw,26px); }
+.procedure-view-panel[hidden] { display:none; }
+.procedure-view-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; margin-bottom:22px; }
+.procedure-view-heading h3 { margin:5px 0; font-size:20px; }
+.procedure-view-heading p { margin:0; color:var(--ink-soft); font-size:13.5px; max-width:620px; }
+.procedure-path-switch { display:flex; flex-wrap:wrap; gap:5px; }
+.procedure-path-switch button { border:1px solid var(--line-strong); background:#fff; color:var(--ink-soft); padding:8px 11px; cursor:pointer; font:600 12px var(--sans); }
+.procedure-path-switch button[aria-pressed=true] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink); }
+.procedure-journey-progress { display:flex; align-items:center; gap:12px; margin-bottom:14px; color:var(--ink-faint); font:500 11px var(--mono); }
+.procedure-journey-progress>div { height:5px; flex:1; background:var(--neutral-soft); overflow:hidden; }
+.procedure-journey-progress>div span { display:block; height:100%; background:var(--accent); transition:width .2s ease; }
+.procedure-journey-steps { display:grid; gap:6px; }
+.procedure-journey-step,.procedure-map-node,.procedure-map-support-node { display:grid; width:100%; text-align:left; gap:5px; padding:13px 15px; border:1px solid var(--explorer-line); background:#fff; color:var(--ink); cursor:pointer; }
+.procedure-journey-step { grid-template-columns:34px minmax(0,1fr); align-items:start; }
+.procedure-journey-step .procedure-step-number { grid-row:1/span 3; color:var(--ink-faint); font:500 12px var(--mono); padding-top:2px; }
+.procedure-node-type { color:var(--ink-faint); font:500 10px var(--mono); text-transform:uppercase; letter-spacing:.05em; }
+.procedure-node-summary { color:var(--ink-soft); font-size:12px; line-height:1.45; }
+.procedure-journey-step strong,.procedure-map-node strong,.procedure-map-support-node strong { font-size:14px; }
+.procedure-journey-step:hover,.procedure-map-node:hover,.procedure-map-support-node:hover { border-color:var(--line-strong); background:var(--explorer-soft); }
+.procedure-journey-step[aria-pressed=true],.procedure-map-node[aria-pressed=true],.procedure-map-support-node[aria-pressed=true] { border-color:var(--accent); box-shadow:inset 3px 0 var(--accent); background:var(--accent-soft); }
+.procedure-journey-step.is-current { border-color:var(--accent); }
+.procedure-journey-connector,.procedure-map-arrow { text-align:center; color:var(--line-strong); font-size:18px; line-height:1; }
+.procedure-journey-controls { display:flex; justify-content:space-between; gap:10px; margin-top:18px; }
+.procedure-map { display:grid; grid-template-columns:minmax(0,1fr) minmax(190px,.42fr); gap:16px; align-items:start; }
+.procedure-map-primary { display:grid; justify-items:stretch; gap:7px; }
+.procedure-map-branches { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:12px 0; }
+.procedure-map-branch { display:grid; gap:7px; padding:10px; border:1px dashed var(--line-strong); }
+.procedure-branch-label { color:var(--ink-faint); font:500 10px var(--mono); letter-spacing:.06em; }
+.procedure-map-branch.is-permitted { border-top:3px solid var(--ok); }
+.procedure-map-branch.is-review { border-top:3px solid var(--warn); }
+.procedure-map-supporting { display:grid; gap:9px; padding:12px; border:1px solid var(--explorer-line); background:var(--explorer-soft); }
+.procedure-map-supporting h4 { margin:0; font-size:12px; }
+.procedure-map-support-node { padding:10px; }
+.procedure-map-legend { display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; padding-top:12px; border-top:1px solid var(--explorer-line); color:var(--ink-faint); font-size:11px; }
+.procedure-map-legend span { display:flex; align-items:center; gap:6px; }
+.procedure-map-legend i { width:9px; height:9px; border-radius:2px; background:var(--line-strong); }
+.procedure-map-legend .type-decision { background:#b78331; }.procedure-map-legend .type-actor { background:#6653a0; }.procedure-map-legend .type-evidence { background:#147b75; }
+.procedure-knowledge { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.procedure-knowledge-card { padding:14px; border:1px solid var(--explorer-line); background:#fff; }
+.procedure-knowledge-card h4 { margin:0 0 7px; font-size:14px; }
+.procedure-knowledge-card p { margin:0 0 12px; color:var(--ink-soft); font-size:12.5px; }
+.procedure-knowledge-links { display:flex; flex-wrap:wrap; gap:5px; }
+.procedure-knowledge-links button { border:1px solid var(--line); background:var(--explorer-soft); color:var(--accent-ink); padding:5px 8px; font-size:11px; cursor:pointer; }
+.procedure-relationship-section { margin-top:24px; }
+.procedure-relationship-section h4 { margin:0 0 4px; font-size:14px; }
+.procedure-relationship-section>p { margin:0 0 10px; color:var(--ink-soft); font-size:12px; }
+.procedure-relationships { display:grid; gap:5px; }
+.procedure-relationship { display:grid; grid-template-columns:minmax(0,1fr) minmax(110px,.7fr) minmax(0,1fr); gap:9px; align-items:center; width:100%; padding:9px 10px; border:1px solid var(--explorer-line); background:#fff; color:var(--ink); text-align:left; cursor:pointer; }
+.procedure-relationship strong { font-size:11px; overflow-wrap:anywhere; }
+.procedure-relationship-type { color:var(--ink-faint); font:10px var(--mono); text-align:center; }
+.procedure-inspector { min-width:0; border:1px solid var(--explorer-line); background:#fff; padding:18px; }
+.procedure-inspector-head>span { color:var(--ink-faint); font:500 10px var(--mono); letter-spacing:.07em; }
+.procedure-inspector-head h3 { margin:7px 0; font-size:19px; line-height:1.25; }
+.procedure-inspector-head p { color:var(--ink-soft); font-size:13px; }
+.procedure-inspector-fields { margin:18px 0 0; }
+.procedure-inspector-fields>div { padding:10px 0; border-top:1px solid var(--explorer-line); }
+.procedure-inspector-fields dt { color:var(--ink-faint); font:500 10px var(--mono); text-transform:uppercase; letter-spacing:.04em; }
+.procedure-inspector-fields dd { margin:4px 0 0; color:var(--ink-soft); font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+.procedure-inspector-source { display:grid; gap:4px; margin-top:14px; padding:12px; background:var(--explorer-soft); font-size:11px; }
+.procedure-inspector-source b { font:500 10px var(--mono); text-transform:uppercase; color:var(--ink-faint); }
+.procedure-explorer-status { margin:0; padding:10px 16px; border-top:1px solid var(--explorer-line); color:var(--ink-faint); font-size:11px; }
+.procedure-explorer-status.is-error { color:var(--bad); }
+.procedure-explorer .procedure-boundary { margin:18px 0 0; }
+@media(max-width:900px) { .procedure-explorer-layout { grid-template-columns:minmax(0,1fr); }.procedure-inspector { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:14px; }.procedure-inspector-fields { margin-top:0; }.procedure-inspector-source { grid-column:1/-1; } }
+@media(max-width:640px) { .procedure-explorer-context { grid-template-columns:1fr; }.procedure-explorer-context>div { padding:9px 12px; }.procedure-view-heading { display:grid; }.procedure-map { grid-template-columns:minmax(0,1fr); }.procedure-map-supporting { grid-template-columns:repeat(2,minmax(0,1fr)); }.procedure-map-supporting h4 { grid-column:1/-1; }.procedure-knowledge { grid-template-columns:1fr; }.procedure-inspector { display:block; }.procedure-inspector-fields { margin-top:14px; }.procedure-relationship { grid-template-columns:minmax(0,1fr) minmax(82px,.6fr) minmax(0,1fr); gap:5px; }.procedure-relationship strong { font-size:10px; }.procedure-relationship-type { font-size:9px; }.procedure-path-switch { width:100%; }.procedure-path-switch button { flex:1; } }
+@media(prefers-reduced-motion:reduce) { .procedure-journey-progress>div span { transition:none; } }
