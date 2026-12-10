@@ -32,7 +32,7 @@ for (const [name,path] of Object.entries(ranModel.paths)) {
 assert.deepEqual(Object.keys(ranModel.paths).sort(), ["hardware","mass-event","persistent","restart-eligible","transient"]);
 assert.equal(ranModel.nodes.filter(node => node.type === "profile").length, 5, "five observed anomaly profiles must be modelled");
 assert.ok(ranModel.paths["mass-event"].includes("human") && ranModel.paths.hardware.includes("human"), "approval-required profiles must include a human authority hand-off");
-assert.ok(ranModel.evaluation.cases === 45 && model.evaluation.actions === 245 && model.evaluation.approvals === 10 && model.evaluation.prohibited === 20, "execution figures must remain traceable to the worked example");
-assert.ok(model.evaluation.comparisons === 265 && model.evaluation.authorityViolations === 0, "shadow evaluation figures must remain explicit");
+assert.ok(ranModel.evaluation.cases === 45 && ranModel.evaluation.actions === 245 && ranModel.evaluation.approvals === 10 && ranModel.evaluation.prohibited === 20, "execution figures must remain traceable to the worked example");
+assert.ok(ranModel.evaluation.comparisons === 265 && ranModel.evaluation.authorityViolations === 0, "shadow evaluation figures must remain explicit");
 assert.ok(!ranModel.nodes.some(node => node.execution || node.runtimeAction), "reference model must not declare live runtime actions");
 console.log("5G RAN Procedure Explorer model and semantic checks passed.");
