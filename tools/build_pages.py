@@ -242,7 +242,7 @@ PAGES['replay.html'] = ("""
 
 def page(title, body, scripts=(), stamp=''):
     scripts_html = ''.join(f'<script type="module" src="{s}"></script>' for s in scripts)
-    description = ("Explore the Agentic Operating Procedure through its interactive procedure model, normative specification, engineering repositories, assurance methods and adoption resources."
+    description = ("Explore the Agentic Operating Procedure through guided procedure journeys, interactive decision paths, knowledge and governance, normative specification and engineering resources."
                    if title == "Home" else
                    "The governance layer for delegated operational execution by agents: specifications, learning tools and worked examples.")
     page_class = {'Pipeline': 'site-main page-archetype page-lifecycle'}.get(title, 'site-main')
