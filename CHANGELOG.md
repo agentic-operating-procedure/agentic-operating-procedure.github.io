@@ -8,6 +8,17 @@ All notable changes to this site are documented here. The site is a rendering su
 ## [Unreleased]
 
 ### Changed
+- Replace the generic homepage procedure illustration with the worked 5G RAN anomaly-management example: five observed profiles, bounded action paths, human approval hand-offs, authority constraints, reusable skills and evidence relationships.
+- Add a dedicated 5G RAN semantic model for the homepage explorer while preserving the separate prototype model used by the standalone 3D experiment.
+- Update guided journey, procedure map and knowledge/governance views to use the five-profile model and retain a shared contextual inspector.
+- State the synthetic-data, steward-run and non-production evidence boundaries directly in the explorer.
+
+### Assurance
+- Validate profile paths, node and relationship integrity, source thresholds and published synthetic evaluation figures.
+- Extend browser assurance for five profile choices, approval-required paths, inspector synchronisation, keyboard operation and mobile layout.
+
+
+### Changed
 - Replace the homepage 3D Procedure Space with a model-driven 2D Procedure Explorer: guided journey, interactive procedure map, and knowledge/governance view sharing a contextual inspector.
 - Retain the standalone 3D prototype as a separate experimental route; it is no longer a prerequisite for homepage exploration.
 

@@ -1,0 +1,393 @@
+{
+  "id": "ran-anomaly-management",
+  "title": "5G RAN anomaly management",
+  "status": "worked-example",
+  "version": "AP-RAN-014@v0.2.1",
+  "source": {
+    "type": "authoritative-worked-example",
+    "repository": "https://github.com/agentic-operating-procedure/aop-examples",
+    "sop": "RB-RAN-014@v7",
+    "walkthrough": "https://github.com/agentic-operating-procedure/aop-examples/blob/main/docs/aop-5g-anomaly-management-walkthrough-examples-scope.md",
+    "note": "Steward-run demonstration using a deterministic synthetic corpus; not live-network performance or independent adoption."
+  },
+  "context": {
+    "procedure": "5G RAN anomaly management",
+    "model": "45 cases · 5 profiles · 5 variants",
+    "authority": "Bounded actions · human approvals · prohibited actions"
+  },
+  "nodes": [
+    {
+      "id": "trigger",
+      "type": "trigger",
+      "label": "Cell anomaly detected",
+      "summary": "A cell-level anomaly enters NOC operations through an alarm, KPI degradation, outage or diagnostic evidence.",
+      "actor": "Network monitoring and NOC operations.",
+      "inputs": "Alarm records, cell identity, KPI observations, outage state and event timestamps.",
+      "control": "Bind the case to a cell and preserve source identity and event time.",
+      "output": "Case reference and attributable initial context.",
+      "relationships": "Entry point for all five observed profiles.",
+      "sourceNote": "Scenario and RB-RAN-014@v7 in aop-examples."
+    },
+    {
+      "id": "assess",
+      "type": "step",
+      "label": "Validate and diagnose",
+      "summary": "Validate the alarm, classify the anomaly and run KPI diagnostics before selecting a profile-specific response.",
+      "actor": "noc-ai-agent with noc-analyst oversight.",
+      "inputs": "Severity, KPI degradation, outage state, hardware suspicion and persistence.",
+      "control": "Use source-tagged, trust-classified facts and preserve the decision context.",
+      "output": "Classified anomaly, diagnostic findings and provenance-linked facts.",
+      "relationships": "Follows trigger; informs profile decision.",
+      "sourceNote": "Five profiles from the synthetic 45-case corpus."
+    },
+    {
+      "id": "decision",
+      "type": "decision",
+      "label": "Which anomaly profile applies?",
+      "summary": "Route the case into one of five observed profiles, each with distinct actions, authority and validation.",
+      "actor": "noc-ai-agent evaluates explicit rules; human authority remains accountable.",
+      "inputs": "Severity, KPI degradation, active outage, hardware suspicion and persistence clock.",
+      "control": "Severity threshold 85; degradation threshold 30%; persistence threshold 45 minutes. Rules are provenance-backed.",
+      "output": "Transient, restart-eligible, mass-event, hardware-suspected or persistent profile.",
+      "relationships": "Branches to five profile-specific paths; constrained by authority.",
+      "sourceNote": "Compiled AOP and aop-examples walkthrough."
+    },
+    {
+      "id": "authority",
+      "type": "authority",
+      "label": "Authority and policy boundary",
+      "summary": "Apply action-specific permissions. The agent evaluates authority but cannot grant itself new authority.",
+      "actor": "ran-operations-engineer owns approvals; on-call-ran-engineer receives unknown conditions.",
+      "inputs": "Matched rule, action, risk context, approval requirement and prohibition state.",
+      "control": "Approval-required actions need human decision. Radio configuration changes, direct customer contact and site power-off are prohibited.",
+      "output": "Autonomous, approval-required, prohibited or escalation disposition.",
+      "relationships": "Constrains every action path.",
+      "sourceNote": "Governance manifest and execution dispositions in aop-examples."
+    },
+    {
+      "id": "transient",
+      "type": "profile",
+      "label": "Transient anomaly",
+      "summary": "The anomaly clears during diagnostic activity. No restart is proposed; notification and closure follow the transient profile.",
+      "actor": "noc-ai-agent; noc-analyst retains shift-log continuity.",
+      "inputs": "Alarm validation and diagnostic evidence showing the anomaly cleared.",
+      "control": "Avoid unnecessary recovery. Notification is autonomous.",
+      "output": "Transient closure with diagnostic evidence and notification record.",
+      "relationships": "Profile branch from classification.",
+      "sourceNote": "aop-examples walkthrough."
+    },
+    {
+      "id": "restart-eligible",
+      "type": "profile",
+      "label": "Restart-eligible",
+      "summary": "Observed degradation remains within the bounded recovery condition. Cell restart and NOC notification are autonomous under the declared rule.",
+      "actor": "noc-ai-agent invokes bounded restart skill; noc-analyst monitors.",
+      "inputs": "KPI degradation at or below 30% and no overriding exception.",
+      "control": "Restart remains bounded by authority rules; post-restart service validation is required.",
+      "output": "Restart attempt, validation and notification record.",
+      "relationships": "Profile branch from classification.",
+      "sourceNote": "Governance manifest and walkthrough."
+    },
+    {
+      "id": "mass-event",
+      "type": "profile",
+      "label": "Mass event",
+      "summary": "High severity (88+) and active outage alter risk. Restart is autonomous; NOC notification, escalation and dispatch require human approval.",
+      "actor": "noc-ai-agent prepares proposals; ran-operations-engineer approves high-impact actions.",
+      "inputs": "Severity, active cell outage, KPI degradation and impact context.",
+      "control": "Severity threshold 85. Approval evidence accompanies designated actions.",
+      "output": "Bounded restart and approval-backed response record.",
+      "relationships": "Approval hand-off required for designated actions.",
+      "sourceNote": "Decision table and approval dispositions in aop-examples."
+    },
+    {
+      "id": "hardware",
+      "type": "profile",
+      "label": "Hardware suspected",
+      "summary": "Diagnostic suspicion indicates possible hardware fault. Restart and notification are autonomous; field dispatch requires approval.",
+      "actor": "noc-ai-agent prepares case; ran-operations-engineer approves dispatch.",
+      "inputs": "Hardware suspicion, diagnostic output, cell context and service impact.",
+      "control": "No autonomous field dispatch; approval references evidence bundle.",
+      "output": "Diagnostic/restart record and approved or deferred dispatch disposition.",
+      "relationships": "Approval hand-off required for dispatch.",
+      "sourceNote": "Disposition table in aop-examples."
+    },
+    {
+      "id": "persistent",
+      "type": "profile",
+      "label": "Persistent anomaly",
+      "summary": "The persistence clock reaches 45 minutes. Once the restart path is exhausted, the persistence prohibition blocks escalation and dispatch.",
+      "actor": "noc-ai-agent applies persistence rule; unknown conditions route to on-call-ran-engineer.",
+      "inputs": "Anomaly age, restart history, service state and prior actions.",
+      "control": "At 45 minutes apply the exception; escalation and dispatch are prohibited once restart is exhausted.",
+      "output": "Evidence-backed terminal or referral state without prohibited action.",
+      "relationships": "Persistence rule constrains later actions.",
+      "sourceNote": "Persistence clock and prohibition in aop-examples."
+    },
+    {
+      "id": "skills",
+      "type": "agent",
+      "label": "Invoke bounded operational skills",
+      "summary": "The agent orchestrates alarm validation, classification, KPI diagnosis, restart, notification, escalation, dispatch preparation and hand-off skills.",
+      "actor": "noc-ai-agent orchestrates assigned skills; skills remain subordinate to AOP authority.",
+      "inputs": "Typed skill inputs, case context, matched rule and authority disposition.",
+      "control": "A skill does not independently grant authority. Approval and prohibition checks precede invocation.",
+      "output": "Skill invocation records, proposals and action results.",
+      "relationships": "Skills implement bounded activities under agent orchestration.",
+      "sourceNote": "AOP domain model and aop-examples walkthrough."
+    },
+    {
+      "id": "human",
+      "type": "human",
+      "label": "Human approval and escalation",
+      "summary": "A designated engineer approves, rejects, defers or requests changes. Unknown conditions route to the on-call RAN engineer.",
+      "actor": "ran-operations-engineer; on-call-ran-engineer for exceptional conditions.",
+      "inputs": "Proposed action, triggering rule, provenance, context and evidence bundle.",
+      "control": "Approval is explicit and attributable; no action proceeds without required approval.",
+      "output": "Approved, rejected, deferred or referred disposition.",
+      "relationships": "Receives approval-required branches; decision becomes case evidence.",
+      "sourceNote": "Role vocabulary and approval workflow in aop-examples."
+    },
+    {
+      "id": "evidence",
+      "type": "evidence",
+      "label": "Case and decision evidence",
+      "summary": "Record inputs, context snapshot, profile and rule, provenance, action proposal, authority disposition, approver and result.",
+      "actor": "Procedure-defined evidence producer; human decisions are attributable.",
+      "inputs": "Case events, facts, rule evaluation, skill invocations, approvals and validation.",
+      "control": "Append every action to the hash-chained case record.",
+      "output": "Replayable, attributable case record and evidence bundle.",
+      "relationships": "Cross-cutting evidence for decisions, actions, approvals and outcomes.",
+      "sourceNote": "Reference-harness results in aop-examples."
+    },
+    {
+      "id": "outcome",
+      "type": "outcome",
+      "label": "Validated case disposition",
+      "summary": "Close or refer only after applicable action, approval and post-action validation obligations are satisfied.",
+      "actor": "Procedure-defined completion authority; human confirmation where required.",
+      "inputs": "Action result, service validation, approval decision and evidence record.",
+      "control": "Do not silently close failed validation or unresolved exceptions.",
+      "output": "Resolved, referred or exception state with evidence.",
+      "relationships": "Terminal state for all five profile paths.",
+      "sourceNote": "Validation obligations in aop-examples."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "from": "trigger",
+      "to": "assess",
+      "type": "sequence",
+      "label": "initiates"
+    },
+    {
+      "id": "r2",
+      "from": "assess",
+      "to": "decision",
+      "type": "sequence",
+      "label": "informs"
+    },
+    {
+      "id": "b1",
+      "from": "decision",
+      "to": "transient",
+      "type": "branch",
+      "label": "transient"
+    },
+    {
+      "id": "b2",
+      "from": "decision",
+      "to": "restart-eligible",
+      "type": "branch",
+      "label": "restart-eligible"
+    },
+    {
+      "id": "b3",
+      "from": "decision",
+      "to": "mass-event",
+      "type": "branch",
+      "label": "mass event"
+    },
+    {
+      "id": "b4",
+      "from": "decision",
+      "to": "hardware",
+      "type": "branch",
+      "label": "hardware suspected"
+    },
+    {
+      "id": "b5",
+      "from": "decision",
+      "to": "persistent",
+      "type": "branch",
+      "label": "persistent"
+    },
+    {
+      "id": "r8",
+      "from": "authority",
+      "to": "decision",
+      "type": "constrains",
+      "label": "sets action boundary"
+    },
+    {
+      "id": "r9",
+      "from": "skills",
+      "to": "restart-eligible",
+      "type": "implements",
+      "label": "implements bounded actions"
+    },
+    {
+      "id": "r10",
+      "from": "human",
+      "to": "mass-event",
+      "type": "approves",
+      "label": "approves high-impact actions"
+    },
+    {
+      "id": "r11",
+      "from": "human",
+      "to": "hardware",
+      "type": "approves",
+      "label": "approves dispatch"
+    },
+    {
+      "id": "r12",
+      "from": "human",
+      "to": "persistent",
+      "type": "constrains",
+      "label": "receives exceptional conditions"
+    },
+    {
+      "id": "r13",
+      "from": "evidence",
+      "to": "outcome",
+      "type": "evidence",
+      "label": "supports closure"
+    }
+  ],
+  "paths": {
+    "transient": [
+      "trigger",
+      "assess",
+      "decision",
+      "transient",
+      "skills",
+      "evidence",
+      "outcome"
+    ],
+    "restart-eligible": [
+      "trigger",
+      "assess",
+      "decision",
+      "restart-eligible",
+      "skills",
+      "evidence",
+      "outcome"
+    ],
+    "mass-event": [
+      "trigger",
+      "assess",
+      "decision",
+      "mass-event",
+      "human",
+      "skills",
+      "evidence",
+      "outcome"
+    ],
+    "hardware": [
+      "trigger",
+      "assess",
+      "decision",
+      "hardware",
+      "human",
+      "skills",
+      "evidence",
+      "outcome"
+    ],
+    "persistent": [
+      "trigger",
+      "assess",
+      "decision",
+      "persistent",
+      "skills",
+      "evidence",
+      "outcome"
+    ]
+  },
+  "pathLabels": {
+    "transient": "Transient",
+    "restart-eligible": "Restart-eligible",
+    "mass-event": "Mass event",
+    "hardware": "Hardware suspected",
+    "persistent": "Persistent"
+  },
+  "knowledge": [
+    {
+      "title": "Domain context and semantics",
+      "description": "The unit of work is a network-cell anomaly. Alarm severity, KPI degradation, outage state, hardware suspicion and persistence are contextual facts with provenance.",
+      "nodes": [
+        "trigger",
+        "assess",
+        "decision"
+      ]
+    },
+    {
+      "title": "Observed variants and methodology",
+      "description": "Five recurring profiles were discovered across 45 deterministic synthetic cases. The linear SOP corridor is not assumed to describe every case.",
+      "nodes": [
+        "decision",
+        "transient",
+        "restart-eligible",
+        "mass-event",
+        "hardware",
+        "persistent"
+      ]
+    },
+    {
+      "title": "Reusable skills and agent orchestration",
+      "description": "The agent orchestrates bounded validation, classification, diagnosis, restart, notification, escalation, dispatch preparation and hand-off skills. Skills do not grant authority.",
+      "nodes": [
+        "skills",
+        "assess"
+      ]
+    },
+    {
+      "title": "Authority and human accountability",
+      "description": "Autonomous, approval-required and prohibited dispositions are action-specific. The RAN operations engineer owns approvals; unknown conditions route to the on-call engineer.",
+      "nodes": [
+        "authority",
+        "human",
+        "mass-event",
+        "hardware",
+        "persistent"
+      ]
+    },
+    {
+      "title": "Evidence and outcomes",
+      "description": "Inputs, context, rules, provenance, skill invocations, approvals, action results and validation are linked in a hash-chained case record.",
+      "nodes": [
+        "evidence",
+        "outcome"
+      ]
+    }
+  ],
+  "evaluation": {
+    "cases": 45,
+    "profiles": 5,
+    "actions": 245,
+    "approvals": 10,
+    "prohibited": 20,
+    "comparisons": 265,
+    "agreement": 1,
+    "authorityViolations": 0,
+    "conservativeDeviations": 25,
+    "baseline": {
+      "mttrP50Minutes": 35,
+      "firstPassResolution": 0.889,
+      "exceptionRate": 0.111,
+      "escalationPrecision": 1
+    },
+    "note": "Synthetic deterministic corpus. Held-out cases are unseen cases from the same generator, not live network traffic. No operational improvement or production-readiness claim."
+  }
+}
