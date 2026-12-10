@@ -26,12 +26,12 @@ PAGES = {
       <section id="procedure-panel-journey" class="procedure-view-panel" role="tabpanel" aria-labelledby="procedure-tab-journey" data-procedure-panel="journey">
         <div class="procedure-view-heading"><div><span class="procedure-view-kicker">START HERE</span><h3>Follow a procedure path</h3><p>Choose the permitted route or the human-review route. Move through each stage at your own pace.</p></div><div class="procedure-path-switch" role="group" aria-label="Choose procedure path"><button type="button" data-procedure-path="permitted" aria-pressed="true">Permitted path</button><button type="button" data-procedure-path="review" aria-pressed="false">Review / escalate</button></div></div>
         <div class="procedure-journey-progress"><span id="procedure-journey-count">Step 1 of 5</span><div><span id="procedure-journey-progress"></span></div></div>
-        <div id="procedure-journey-steps" class="procedure-journey-steps" aria-label="Ordered procedure stages"></div>
+        <div id="procedure-journey-steps" class="procedure-journey-steps" role="group" aria-label="Ordered procedure stages"></div>
         <div class="procedure-journey-controls"><button type="button" class="btn" id="procedure-journey-previous" disabled>Previous</button><button type="button" class="btn primary" id="procedure-journey-next">Next step</button></div>
       </section>
       <section id="procedure-panel-map" class="procedure-view-panel" role="tabpanel" aria-labelledby="procedure-tab-map" data-procedure-panel="map" hidden>
         <div class="procedure-view-heading"><div><span class="procedure-view-kicker">INTERACTIVE STRUCTURE</span><h3>See the procedure as a connected flow</h3><p>Select any element to inspect its role, constraints and relationships.</p></div></div>
-        <div id="procedure-map" class="procedure-map" aria-label="Interactive procedure map"></div>
+        <div id="procedure-map" class="procedure-map" role="group" aria-label="Interactive procedure map"></div>
         <div class="procedure-map-legend"><span><i></i> Activity</span><span><i class="type-decision"></i> Decision</span><span><i class="type-actor"></i> Actor</span><span><i class="type-evidence"></i> Evidence</span></div>
       </section>
       <section id="procedure-panel-knowledge" class="procedure-view-panel" role="tabpanel" aria-labelledby="procedure-tab-knowledge" data-procedure-panel="knowledge" hidden>
