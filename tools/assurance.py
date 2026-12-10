@@ -58,14 +58,18 @@ if all(x is not None for x in (m,inv,eco,ver)):
         for target in a.links:
             if target and not (ROOT/target.lstrip("/")).exists(): errors.append(f"{page}: local target missing: {target}")
 home=(ROOT/"index.html").read_text(encoding="utf-8")
-for token in ('data-procedure-canvas','data-procedure-scene','procedure-object-list','js/procedure-canvas-home.js'):
-    if token not in home: errors.append(f"homepage Procedure Canvas integration missing: {token}")
+for token in ('data-procedure-explorer','data-procedure-view','procedure-journey-steps','procedure-map','procedure-knowledge','js/procedure-explorer.js'):
+    if token not in home: errors.append(f"homepage 2D Procedure Explorer integration missing: {token}")
+for token in ('data-procedure-scene','js/procedure-canvas-home.js'):
+    if token in home: errors.append(f"homepage still requires the superseded 3D renderer: {token}")
 if 'data-circuit-home' in home: errors.append("homepage still publishes the superseded circuit map")
-if not (ROOT/"vendor/three/three.module.min.js").is_file(): errors.append("vendored Three.js module missing")
+if not (ROOT/"js/procedure-explorer.js").is_file(): errors.append("2D Procedure Explorer module missing")
+else:
+    explorer_js=(ROOT/"js/procedure-explorer.js").read_text(encoding="utf-8")
+    if "three.module.min.js" in explorer_js: errors.append("primary homepage explorer must not import Three.js")
+    if "data-procedure-view" not in explorer_js or "procedure-journey-steps" not in explorer_js: errors.append("primary explorer views or guided journey are incomplete")
+if not (ROOT/"vendor/three/three.module.min.js").is_file(): errors.append("vendored Three.js module missing for the standalone prototype")
 if not (ROOT/"vendor/three/LICENSE").is_file(): errors.append("vendored Three.js licence missing")
-canvas_js=(ROOT/"js/procedure-canvas-home.js").read_text(encoding="utf-8")
-if "../vendor/three/three.module.min.js" not in canvas_js: errors.append("homepage renderer does not use the locally vendored Three.js module")
-if "cdn.jsdelivr.net" in canvas_js: errors.append("homepage renderer must not load Three.js from a public CDN")
 if not (ROOT/"docs/THREEJS-PRODUCTION-DEPENDENCY.md").is_file(): errors.append("Three.js production dependency decision missing")
 llms=ROOT/"llms.txt"
 if not llms.is_file(): errors.append("llms.txt missing")

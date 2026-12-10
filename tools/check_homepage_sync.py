@@ -32,13 +32,16 @@ if published_body != source_body:
     print("HOMEPAGE SYNC FAILED: checked-in index.html differs from PAGES['index.html'] in tools/build_pages.py")
     sys.exit(1)
 
-if "js/procedure-canvas-home.js" not in generator or "js/procedure-canvas-home.js" not in published:
-    print("HOMEPAGE SYNC FAILED: canonical or published homepage renderer reference is missing")
+if "js/procedure-explorer.js" not in generator or "js/procedure-explorer.js" not in published:
+    print("HOMEPAGE SYNC FAILED: canonical or published 2D Procedure Explorer reference is missing")
+    sys.exit(1)
+if "js/procedure-canvas-home.js" in generator or "js/procedure-canvas-home.js" in published:
+    print("HOMEPAGE SYNC FAILED: superseded homepage 3D renderer is still referenced")
     sys.exit(1)
 if "<title>Home — Agentic Operating Procedure</title>" not in published:
     print("HOMEPAGE SYNC FAILED: published page title is stale")
     sys.exit(1)
-if "interactive procedure model, normative specification, engineering repositories" not in published:
+if "guided procedure journeys, interactive decision paths, knowledge and governance" not in published:
     print("HOMEPAGE SYNC FAILED: published homepage description is stale")
     sys.exit(1)
 if "js/circuit-home.js" in published:

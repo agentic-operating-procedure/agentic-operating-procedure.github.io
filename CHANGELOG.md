@@ -7,6 +7,12 @@ All notable changes to this site are documented here. The site is a rendering su
 
 ## [Unreleased]
 
+### Changed
+- Replace the homepage 3D Procedure Space with a model-driven 2D Procedure Explorer: guided journey, interactive procedure map, and knowledge/governance view sharing a contextual inspector.
+- Retain the standalone 3D prototype as a separate experimental route; it is no longer a prerequisite for homepage exploration.
+
+
+
 ### Fixed
 
 - Restore the missing Three.js r180 core module required by the homepage Procedure Space renderer; assert the complete local dependency load in browser assurance.
