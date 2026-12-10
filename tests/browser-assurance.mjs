@@ -245,7 +245,7 @@ try {
     await page.close();
   }
 
-  // The homepage Procedure Explorer is a 2D, keyboard-operable projection of the semantic model.
+  // The homepage Procedure Explorer presents the worked 5G RAN example as five governed profile paths.
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     page.on('pageerror', error => evidence.errors.push({ page: '/', message: error.message }));
@@ -254,32 +254,34 @@ try {
     await page.goto(BASE_URL + '/', { waitUntil: 'networkidle' });
     check(homepageThreeRequests.length === 0, 'Procedure Explorer: homepage must not request vendored Three.js assets');
     await page.locator('[data-procedure-view="journey"]').waitFor({ state: 'visible', timeout: 15000 });
-    check(await page.locator('[data-procedure-journey-object]').count() === 5, 'Procedure Explorer: expected five journey stages');
-    check(await page.locator('#procedure-map [data-procedure-map-object]').count() === 8, 'Procedure Explorer: expected eight mapped objects');
-    check(await page.locator('#procedure-relationships .procedure-relationship').count() === 9, 'Procedure Explorer: expected nine declared relationships');
+    check(await page.locator('[data-procedure-path]').count() === 5, 'Procedure Explorer: expected five observed anomaly profile choices');
+    check(await page.locator('[data-procedure-journey-object]').count() === 7, 'Procedure Explorer: restart-eligible path should contain seven stages');
+    check(await page.locator('#procedure-map [data-procedure-map-object]').count() === 13, 'Procedure Explorer: expected thirteen mapped objects');
+    check(await page.locator('#procedure-relationships .procedure-relationship').count() === 13, 'Procedure Explorer: expected thirteen declared relationships');
+    check(await page.locator('.procedure-explorer-context').innerText().then(text => text.includes('5G RAN anomaly management')), 'Procedure Explorer: worked-example context was not loaded');
     check(!(await page.locator('#procedure-scene').count()), 'Procedure Explorer: homepage must not require a 3D canvas');
     await page.locator('#procedure-tab-map').click();
     check(await page.locator('#procedure-panel-map').isVisible(), 'Procedure Explorer: map tab did not activate');
     await page.locator('[data-procedure-map-object="decision"]').click();
-    check(await page.locator('#procedure-inspector-title').innerText() === 'Within delegated scope?', 'Procedure Explorer: map selection did not synchronise inspector');
+    check(await page.locator('#procedure-inspector-title').innerText() === 'Which anomaly profile applies?', 'Procedure Explorer: map selection did not synchronise inspector');
     await page.locator('#procedure-tab-journey').click();
-    check(await page.locator('#procedure-journey-count').innerText() === 'Step 3 of 5', 'Procedure Explorer: selection did not synchronise journey progress');
+    check(await page.locator('#procedure-journey-count').innerText() === 'Step 3 of 7', 'Procedure Explorer: selection did not synchronise journey progress');
     await page.locator('#procedure-tab-map').click();
-    await page.locator('[data-procedure-map-object="human"]').click();
-    check(await page.locator('[data-procedure-path="review"]').getAttribute('aria-pressed') === 'true', 'Procedure Explorer: selecting the human branch did not synchronise the active path');
+    await page.locator('[data-procedure-map-object="human"]').first().click();
+    check(await page.locator('[data-procedure-path="mass-event"]').getAttribute('aria-pressed') === 'true', 'Procedure Explorer: selecting a human authority node did not synchronise to an approval-required profile');
     await page.locator('#procedure-tab-knowledge').click();
     check(await page.locator('#procedure-panel-knowledge').isVisible(), 'Procedure Explorer: knowledge tab did not activate');
     await page.locator('#procedure-tab-journey').click();
-    await page.locator('[data-procedure-path="review"]').click();
-    check(await page.locator('#procedure-inspector-title').innerText() === 'Request received', 'Procedure Explorer: review path did not reset to first stage');
+    await page.locator('[data-procedure-path="persistent"]').click();
+    check(await page.locator('#procedure-inspector-title').innerText() === 'Cell anomaly detected', 'Procedure Explorer: profile selection did not reset to its first stage');
     await page.locator('#procedure-journey-next').click();
-    check(await page.locator('#procedure-inspector-title').innerText() === 'Assess request', 'Procedure Explorer: next-step control did not advance');
+    check(await page.locator('#procedure-inspector-title').innerText() === 'Validate and diagnose', 'Procedure Explorer: next-step control did not advance');
     await page.locator('#procedure-tab-journey').focus();
     await page.keyboard.press('ArrowRight');
     check(await page.locator('#procedure-tab-map').getAttribute('aria-selected') === 'true', 'Procedure Explorer: arrow-key tab navigation failed');
     await page.setViewportSize({ width: 390, height: 844 });
     check(await page.locator('.procedure-explorer-layout').isVisible() && await page.locator('.procedure-map').isVisible(), 'Procedure Explorer: responsive mobile view unavailable');
-    evidence.interactions.push({ test: '2D Procedure Explorer journey, map, knowledge view, inspector, path navigation, keyboard tabs and mobile layout', passed: true });
+    evidence.interactions.push({ test: '5G RAN Procedure Explorer five-profile journeys, map, knowledge view, inspector, approvals, keyboard tabs and mobile layout', passed: true });
     await page.close();
   }
 
