@@ -34,6 +34,7 @@ if published_body != source_body:
 
 if "js/procedure-explorer.js" not in generator or "js/procedure-explorer.js" not in published:
     print("HOMEPAGE SYNC FAILED: canonical or published 2D Procedure Explorer reference is missing")
+    sys.exit(1)
 if "js/procedure-canvas-home.js" in generator or "js/procedure-canvas-home.js" in published:
     print("HOMEPAGE SYNC FAILED: superseded homepage 3D renderer is still referenced")
     sys.exit(1)
