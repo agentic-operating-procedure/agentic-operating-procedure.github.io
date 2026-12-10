@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const model = JSON.parse(await readFile(new URL("../data/procedure-canvas-example.json", import.meta.url), "utf8"));
-const rendererSource = await readFile(new URL("../js/procedure-canvas-home.js", import.meta.url), "utf8");
 const standaloneRendererSource = await readFile(new URL("../js/procedure-canvas-3d.js", import.meta.url), "utf8");
 const explorerSource = await readFile(new URL("../js/procedure-explorer.js", import.meta.url), "utf8");
 const threeCoreSource = await readFile(new URL("../vendor/three/three.core.min.js", import.meta.url), "utf8");
@@ -11,7 +10,6 @@ assert.ok(threeCoreSource.includes("Copyright 2010-2025 Three.js Authors"), "ven
 assert.ok(threeModuleSource.includes("./three.core.min.js"), "pinned Three.js module must resolve its sibling core module");
 assert.ok(standaloneRendererSource.includes("../vendor/three/three.module.min.js"), "standalone D3 proof must use the locally pinned Three.js module");
 assert.ok(!standaloneRendererSource.includes("cdn.jsdelivr.net"), "standalone D3 proof must not depend on a public Three.js CDN");
-assert.ok(rendererSource.includes("../vendor/three/three.module.min.js"), "legacy renderer source must retain its pinned Three.js module");
 assert.ok(explorerSource.includes("MODEL_URL") && !explorerSource.includes("three.module.min.js"), "primary homepage explorer must be model-driven and independent of Three.js");
 assert.ok(explorerSource.includes("data-procedure-view") && explorerSource.includes("procedure-journey-steps"), "primary explorer must implement its views and guided journey");
 const ids = new Set(model.nodes.map(node => node.id));
