@@ -6,8 +6,8 @@
   },
   "aop-governance": {
     "version": "0.2.0",
-    "head": "00abaf9",
-    "pushed": "2026-11-29"
+    "head": "d84e5a6",
+    "pushed": "2026-12-10"
   },
   "aop-foundations": {
     "version": "0.2.0",
@@ -21,8 +21,8 @@
   },
   "aop-spec": {
     "version": "0.6.0",
-    "head": "492ab21",
-    "pushed": "2026-11-29"
+    "head": "80083ef",
+    "pushed": "2026-12-10"
   },
   "aop-architecture": {
     "version": "0.3.0",
@@ -41,8 +41,8 @@
   },
   "aop-reference-harness": {
     "version": "0.5.0",
-    "head": "a307525",
-    "pushed": "2026-11-29"
+    "head": "fc32945",
+    "pushed": "2026-12-10"
   },
   "aop-registry": {
     "version": "0.2.1",
@@ -56,8 +56,8 @@
   },
   "aop-evaluation": {
     "version": "0.3.0",
-    "head": "bf61ac2",
-    "pushed": "2026-11-29"
+    "head": "27c74f6",
+    "pushed": "2026-12-10"
   },
   "aop-adoption": {
     "version": "0.2.0",
@@ -66,7 +66,7 @@
   },
   "aop-examples": {
     "version": "0.4.0",
-    "head": "98607bc",
-    "pushed": "2026-12-06"
+    "head": "01ec8c6",
+    "pushed": "2026-12-10"
   }
 }

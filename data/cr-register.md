@@ -1,4 +1,4 @@
-# Change Request Register (CR-001 to CR-042)
+# Change Request Register (CR-001 to CR-049)
 
 One line per change request, with its reconciled landing state. The register is the index; the CR files under `change-requests/` are the record. Estate waves refer to the original programme plan; hardening waves H1 to H5 refer to the comprehensive CR plan.
 
@@ -10,8 +10,8 @@ One line per change request, with its reconciled landing state. The register is 
 | CR-004 | Land the Wave 4 tooling, runtime and registry repositories | Estate 4 | Implemented |
 | CR-005 | Align the estate with the OpenDEA process and metrics catalogs | Alignment | Implemented |
 | CR-006 | Commit the telecom 5G anomaly management exemplar programme | Estate 6 | Implemented (CR-008) |
-| CR-007 | Land the Wave 5 assurance and evaluation repositories | Estate 5 | Implemented |
-| CR-008 | Land the Wave 6 adoption and exemplar repositories | Estate 6 | Implemented |
+| CR-007 | Land Wave 5 assurance and evaluation repositories | Estate 5 | Implemented |
+| CR-008 | Land Wave 6 adoption and exemplar repositories | Estate 6 | Implemented |
 | CR-009 | Robustness hardening umbrella (external review 1) | Hardening | Implemented (children below) |
 | CR-009-1/2/4/9 | Trust classes; ratification gate; trust base; disambiguation | H1 (early) | Implemented |
 | CR-009-3 | Cumulative authority, budgets, delegation | H1 | Implemented (CR-028) |
@@ -51,8 +51,9 @@ One line per change request, with its reconciled landing state. The register is 
 | CR-042 | Reconcile governance state and restore estate integrity controls | Governance | Proposed |
 | CR-046 | Unify the estate licence on Apache-2.0 | Estate | Implemented (ADR-0013 accepted; the switch landed in all fifteen repositories) |
 | CR-047 | AOP website experience, persona architecture and interactive workbench | Publication, Experience, Adoption | Proposed |
+| CR-048 | Accept the Zero-TAF trust-binding map and record the profile correspondence | Governance | Proposed (accepts the 15 text-verifiable rows; 4 proposed rows remain future work) |
+| CR-049 | Resolve the 5G RAN persistence boundary and human handoff authority | Governance / Model | Decision accepted (P1 + R1); downstream implementation pending |
 
 ## Register reconciliation note
 
-CR-034, CR-036, CR-037 and CR-038 are marked Implemented because their implementation artefacts and acceptance records are present; the supporting evidence and limits are recorded in [FND-002](../findings/FND-002-cr-lifecycle-and-provenance-reconciliation.md). CR-035 remains Proposed because point 3 is not fully dispositioned in the current aop-spec mapping. CR-039 remains Proposed because the verifier's estate-wide acceptance criterion is not met: twelve latest runs failed, and the shared verifier dependency is fetched from mutable site `main`. CR-040 is a retrospective reconstruction, not recovery of the original CR; original author, date, approval and original scope remain unknown. CR-041 remains Proposed. CR-042 remains Proposed and governs the wider estate-integrity remediation. This register records evidence-backed dispositions; it does not convert unverified historical claims into approvals.
-| CR-048 | Accept the Zero-TAF trust-binding map and record the profile correspondence | Governance | Proposed (accepts the 15 text-verifiable rows; 4 proposed rows remain future work) |
+CR-034, CR-036, CR-037 and CR-038 are marked Implemented because their implementation artefacts and acceptance records are present; the supporting evidence and limits are recorded in [FND-002](../findings/FND-002-cr-lifecycle-and-provenance-reconciliation.md). CR-035 remains Proposed because point 3 is not fully dispositioned in the current aop-spec mapping. CR-039 remains Proposed because the verifier's estate-wide acceptance criterion is not met: twelve latest runs failed, and the shared verifier dependency is fetched from mutable site `main`. CR-040 is a retrospective reconstruction, not recovery of the original CR; original author, date, approval and original scope remain unknown. CR-041 remains Proposed. CR-042 remains Proposed and governs the wider estate-integrity remediation.

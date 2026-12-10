@@ -452,6 +452,15 @@
               "credential_class": {
                 "type": "string",
                 "minLength": 1
+              },
+              "actions": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "Action identifiers implemented by this skill in the AOP. Each action must be in Constraints.permitted_actions."
               }
             }
           }

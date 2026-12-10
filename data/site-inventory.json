@@ -3,8 +3,8 @@
     {
       "path": "index.html",
       "title": "Home",
-      "category": "Procedure Canvas",
-      "description": "Interactive discovery interface for the AOP procedure model, source repositories and engineering domains."
+      "category": "Procedure Explorer",
+      "description": "Guided exploration of the AOP procedure model, decision paths, knowledge and governance."
     },
     {
       "path": "tools.html",
