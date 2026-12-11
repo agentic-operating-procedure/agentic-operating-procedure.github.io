@@ -285,6 +285,13 @@
       "to": "human",
       "type": "handoff",
       "label": "receiving role owns decision"
+    },
+    {
+      "id": "r12",
+      "from": "human",
+      "to": "persistent",
+      "type": "governs",
+      "label": "owns subsequent decision"
     }
   ],
   "paths": {
