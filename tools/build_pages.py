@@ -17,7 +17,7 @@ PAGES = {
 <section class="home-section aop-lifecycle-intro" aria-labelledby="aop-lifecycle-heading"><div class="home-section-heading"><span class="home-kicker">The engineering lifecycle</span><h2 id="aop-lifecycle-heading">Move from observed work to governed execution.</h2><p>AOP engineering starts with the work as it actually occurs. The procedure is modelled and specified before bounded execution is introduced; evaluation and publication remain distinct assurance activities.</p></div><div class="grid cols-3"><div class="card"><h3>01 · Observe and model</h3><p>Capture operational context, cases, outcomes, variation, domain semantics and human decisions.</p></div><div class="card"><h3>02 · Specify and compile</h3><p>Define procedure steps, skills, decision rules, authority, controls and evidence against the normative model.</p></div><div class="card"><h3>03 · Execute and assure</h3><p>Run within declared boundaries, evaluate against a defined baseline, then publish verifiable artefacts and improve the procedure.</p></div></div><p class="home-evidence-note"><a href="pipeline.html">Explore the full AOP lifecycle and assurance pipeline →</a></p></section>
 <section class="procedure-canvas-section procedure-explorer" aria-labelledby="procedure-canvas-heading" data-procedure-explorer>
   <div class="procedure-canvas-heading"><div><span class="home-kicker">Worked procedure · 5G radio access network</span><h2 id="procedure-canvas-heading">Explore the RAN anomaly-management procedure.</h2><p>Follow five observed anomaly profiles, inspect the action and approval paths, and examine the domain knowledge, authority and evidence that govern each response.</p></div><span class="procedure-model-status">WORKED EXAMPLE · SYNTHETIC CORPUS · NON-RUNTIME</span></div>
-  <div class="procedure-explorer-context"><div><span>PROCEDURE</span><strong data-procedure-context="procedure">5G RAN anomaly management</strong></div><div><span>MODEL</span><strong data-procedure-context="model">45 cases · 5 profiles · 5 variants</strong></div><div><span>AUTHORITY</span><strong data-procedure-context="authority">Bounded actions · human approvals · prohibited actions</strong></div></div>
+  <div class="procedure-explorer-context"><div><span>PROCEDURE</span><strong data-procedure-context="procedure">5G RAN anomaly management</strong></div><div><span>MODEL</span><strong data-procedure-context="model">45 cases · 5 profiles · 5 variants</strong></div><div><span>AUTHORITY</span><strong data-procedure-context="authority">Governed handoff · dispatch approval · prohibited actions</strong></div><div><span>SOURCE</span><strong data-procedure-context="source">RB-RAN-014@v8 · ADR-0014</strong></div></div>
   <div class="procedure-explorer-tabs" role="tablist" aria-label="Procedure exploration views">
     <button type="button" role="tab" id="procedure-tab-journey" aria-controls="procedure-panel-journey" aria-selected="true" tabindex="0" data-procedure-view="journey">Guided journey</button>
     <button type="button" role="tab" id="procedure-tab-map" aria-controls="procedure-panel-map" aria-selected="false" tabindex="-1" data-procedure-view="map">Procedure map</button>
@@ -44,15 +44,24 @@ PAGES = {
       <p class="procedure-explorer-status" id="procedure-explorer-status" role="status" aria-live="polite">Loading the illustrative procedure model…</p>
     </div>
     <aside class="procedure-inspector" aria-live="polite" aria-labelledby="procedure-inspector-title">
-      <div class="procedure-inspector-head"><span id="procedure-inspector-type">PROCEDURE STEP</span><h3 id="procedure-inspector-title">Assess request</h3><p id="procedure-inspector-summary">Classify the incoming request and establish sufficient operating context.</p></div>
-      <dl class="procedure-inspector-fields">
-        <div><dt>Responsible actor</dt><dd id="procedure-inspector-actor">Assigned agent, subject to the procedure's authority constraints.</dd></div>
-        <div><dt>Inputs</dt><dd id="procedure-inspector-inputs">Request details, source, context and applicable policy.</dd></div>
-        <div><dt>Control / condition</dt><dd id="procedure-inspector-control">Confirm the permitted scope before action.</dd></div>
-        <div><dt>Output / evidence</dt><dd id="procedure-inspector-output">Structured assessment and evidence references.</dd></div>
-        <div><dt>Relationships</dt><dd id="procedure-inspector-relationships">Follows Request received; precedes the delegated-scope decision.</dd></div>
+      <div class="procedure-inspector-head"><span id="procedure-inspector-type">PROCEDURE ELEMENT</span><h3 id="procedure-inspector-title">Cell anomaly detected</h3><p id="procedure-inspector-summary">Select a journey step or map element to inspect its role and governed behaviour.</p></div>
+      <dl class="procedure-inspector-fields procedure-inspector-core">
+        <div><dt>Responsible actor</dt><dd id="procedure-inspector-actor">Network monitoring and NOC operations.</dd></div>
+        <div><dt>Expected result</dt><dd id="procedure-inspector-output">Case reference and attributable initial context.</dd></div>
       </dl>
-      <div class="procedure-inspector-source"><b>Source status</b><span id="procedure-inspector-source">Illustrative prototype data. No normative clause is asserted.</span></div>
+      <details class="procedure-inspector-detail" id="procedure-inspector-authority">
+        <summary>Authority and controls</summary>
+        <dl class="procedure-inspector-fields"><div><dt>Control / condition</dt><dd id="procedure-inspector-control">Bind the case to a cell and preserve source identity and event time.</dd></div></dl>
+      </details>
+      <details class="procedure-inspector-detail" id="procedure-inspector-evidence">
+        <summary>Inputs and evidence</summary>
+        <dl class="procedure-inspector-fields"><div><dt>Inputs</dt><dd id="procedure-inspector-inputs">Alarm records, cell identity and KPI observations.</dd></div></dl>
+      </details>
+      <details class="procedure-inspector-detail" id="procedure-inspector-semantics">
+        <summary>Semantic relationships and provenance</summary>
+        <dl class="procedure-inspector-fields"><div><dt>Relationships</dt><dd id="procedure-inspector-relationships">Entry point for all five observed profiles.</dd></div></dl>
+        <div class="procedure-inspector-source"><b>Source alignment</b><span id="procedure-inspector-source">RB-RAN-014@v8 · AP-RAN-014@v0.2.2 · ADR-0014</span></div>
+      </details>
     </aside>
   </div>
   <p class="procedure-boundary"><strong>Evidence boundary.</strong> Steward-run reference example using 45 deterministic synthetic cases. It demonstrates rule fidelity and mechanism correctness, not live-network performance, independent adoption or operational improvement. See the <a href="https://github.com/agentic-operating-procedure/aop-examples/blob/main/docs/aop-5g-anomaly-management-walkthrough-examples-scope.md" target="_blank" rel="noopener noreferrer">worked walkthrough</a> and <a href="https://github.com/agentic-operating-procedure/aop-examples" target="_blank" rel="noopener noreferrer">example repository</a>.</p>
