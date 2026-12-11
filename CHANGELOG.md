@@ -8,6 +8,14 @@ All notable changes to this site are documented here. The site is a rendering su
 ## [Unreleased]
 
 ### Changed
+- Generate the agent discovery manifest and llms.txt from the canonical repository, version and site inventories, including every source repository, published page and browser tool.
+- Include explicit repository version, commit and pushed-date reconciliation in the discovery manifest.
+
+### Assurance
+- Fail publication assurance when manifest repository snapshots differ from the version projection, or when machine-readable repository, page and tool discovery is incomplete.
+- Commit regenerated agent-discovery.json and llms.txt during estate synchronisation so refreshed discovery data is published with its source projections.
+
+### Changed
 - Replace the generic homepage procedure illustration with the worked 5G RAN anomaly-management example: five observed profiles, bounded action paths, human approval hand-offs, authority constraints, reusable skills and evidence relationships.
 - Add a dedicated 5G RAN semantic model for the homepage explorer while preserving the separate prototype model used by the standalone 3D experiment.
 - Update guided journey, procedure map and knowledge/governance views to use the five-profile model and retain a shared contextual inspector.
