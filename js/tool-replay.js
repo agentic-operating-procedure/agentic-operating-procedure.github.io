@@ -3,6 +3,9 @@ import { el, renderShell, loadData } from './shell.js';
 import { Guardrail, ACTION_CLASSES } from './aop-engine.js';
 import { createToolUI } from './tool-ui.js';
 
+const PRESET = new URLSearchParams(window.location.search).get('preset');
+const PRESET_CASE = 'RAN-2026-11-0043';
+
 renderShell('replay.html');
 const root = document.getElementById('tool-root');
 if (!root) { console.info('no tool container on this page; skipping'); }
@@ -70,6 +73,7 @@ function renderStep() {
       }, [el('span', { class: 'replay-step-number' }, [String(index + 1).padStart(2, '0')]), el('span', { class: 'replay-step-name' }, [item.label])]),
     ])));
   controls.replaceChildren(
+    PRESET === 'evidence-inspection' ? el('p', { class: 'tool-preset-note', role: 'status' }, ['Preset: evidence inspection. This synthetic case includes an approval-required field-dispatch decision. Step through the trace to inspect the rule, provenance and evidence bundle; no operational action occurred.']) : '',
     el('div', { class: 'replay-panel-heading' }, [
       el('h2', {}, ['Case and sequence']),
       el('p', {}, ['Choose a published synthetic case, then inspect its ordered decision path.']),
@@ -135,6 +139,9 @@ caseSel.addEventListener('change', loadCase);
   aop = (compiled.find(record => record.name === 'AP-RAN-014') || compiled[0]).json;
   guardrail = new Guardrail(aop);
   corpus['ran-anomaly-cases'].forEach(record => caseSel.append(el('option', { value: record.case_id }, [record.case_id])));
+  if (PRESET === 'evidence-inspection' && corpus['ran-anomaly-cases'].some(record => record.case_id === PRESET_CASE)) {
+    caseSel.value = PRESET_CASE;
+  }
   loadCase();
   ui.ready(`Exemplar Replay ready. ${corpus['ran-anomaly-cases'].length} synthetic cases are available.`);
 })().catch(error => ui.error('Replay data could not be loaded. ' + error.message));
