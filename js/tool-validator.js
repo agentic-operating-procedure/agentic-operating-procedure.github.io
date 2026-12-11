@@ -38,7 +38,7 @@ function run() {
   verdict.className = `verdict ${r.conformant ? 'pass' : 'fail'}`;
   verdict.textContent = r.conformant
     ? 'IMPLEMENTED CHECKS PASSED — the document satisfies the schema subset and semantic checks (CC clauses) implemented by this site release.'
-    : `NONCONFORMANT — ${r.diagnostics.length} diagnostic${r.diagnostics.length === 1 ? '' : 's'}.`;
+    : `IMPLEMENTED CHECKS FAILED — ${r.diagnostics.length} diagnostic${r.diagnostics.length === 1 ? '' : 's'} reported by this site release.`;
   diags.replaceChildren(...r.diagnostics.map((d) => el('li', {}, [d])));
   ui.announce(r.conformant ? 'Validation result: implemented checks passed.' : `Validation result: implemented checks failed, ${r.diagnostics.length} diagnostics.`);
   if (r.conformant) diags.prepend(el('li', { class: 'info' }, ['All implemented clause checks passed: completeness, specificity, authority coverage, provenance, ratification, reversibility, parameters and accountability. This result is limited to the checks implemented in this site release.']));
