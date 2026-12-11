@@ -2,18 +2,20 @@
   "id": "ran-anomaly-management",
   "title": "5G RAN anomaly management",
   "status": "worked-example",
-  "version": "AP-RAN-014@v0.2.1",
+  "version": "AP-RAN-014@v0.2.2",
   "source": {
-    "type": "authoritative-worked-example",
+    "type": "steward-run-worked-example",
     "repository": "https://github.com/agentic-operating-procedure/aop-examples",
-    "sop": "RB-RAN-014@v7",
+    "sop": "RB-RAN-014@v8",
+    "governance": "aop-governance/ADR-0014",
     "walkthrough": "https://github.com/agentic-operating-procedure/aop-examples/blob/main/docs/aop-5g-anomaly-management-walkthrough-examples-scope.md",
-    "note": "Steward-run demonstration using a deterministic synthetic corpus; not live-network performance or independent adoption."
+    "note": "Steward-run reproduction using 45 deterministic synthetic cases. Demonstrates rule fidelity and mechanism correctness, not live-network performance, independent adoption or operational improvement."
   },
   "context": {
     "procedure": "5G RAN anomaly management",
-    "model": "45 cases · 5 profiles · 5 variants",
-    "authority": "Bounded actions · human approvals · prohibited actions"
+    "model": "AP-RAN-014@v0.2.2 · 45 synthetic cases · 5 profiles",
+    "authority": "Governed handoff · dispatch approval · prohibited actions",
+    "source": "RB-RAN-014@v8 · ADR-0014"
   },
   "nodes": [
     {
@@ -26,7 +28,7 @@
       "control": "Bind the case to a cell and preserve source identity and event time.",
       "output": "Case reference and attributable initial context.",
       "relationships": "Entry point for all five observed profiles.",
-      "sourceNote": "Scenario and RB-RAN-014@v7 in aop-examples."
+      "sourceNote": "Scenario source: RB-RAN-014@v8."
     },
     {
       "id": "assess",
@@ -50,19 +52,19 @@
       "control": "Severity threshold 85; degradation threshold 30%; persistence threshold 45 minutes. Rules are provenance-backed.",
       "output": "Transient, restart-eligible, mass-event, hardware-suspected or persistent profile.",
       "relationships": "Branches to five profile-specific paths; constrained by authority.",
-      "sourceNote": "Compiled AOP and aop-examples walkthrough."
+      "sourceNote": "Compiled AOP AP-RAN-014@v0.2.2 and the 45-case synthetic corpus."
     },
     {
       "id": "authority",
       "type": "authority",
       "label": "Authority and policy boundary",
-      "summary": "Apply action-specific permissions. The agent evaluates authority but cannot grant itself new authority.",
-      "actor": "ran-operations-engineer owns approvals; on-call-ran-engineer receives unknown conditions.",
-      "inputs": "Matched rule, action, risk context, approval requirement and prohibition state.",
-      "control": "Approval-required actions need human decision. Radio configuration changes, direct customer contact and site power-off are prohibited.",
-      "output": "Autonomous, approval-required, prohibited or escalation disposition.",
-      "relationships": "Constrains every action path.",
-      "sourceNote": "Governance manifest and execution dispositions in aop-examples."
+      "summary": "Apply action-specific authority. The agent evaluates authority but cannot grant itself additional permission.",
+      "actor": "ran-operations-engineer owns the decision after a governed handoff; duty-roster and on-call-person resolution remain external controlled routing responsibilities.",
+      "inputs": "Matched rule, proposed action, risk context, approval requirement, prohibition state and evidence completeness.",
+      "control": "At or beyond 45 minutes, the agent may prepare and file the governed handoff request. Field dispatch and direct engagement with on-call staff remain prohibited. If the recipient is unresolved, the handoff is not acknowledged or evidence is incomplete, record an unresolved handoff and stop without substituting a recipient.",
+      "output": "Autonomous, approval-required, prohibited, filed handoff or unresolved-handoff disposition.",
+      "relationships": "Constrains every action path; the receiving human owns the decision after handoff.",
+      "sourceNote": "G1 ratification: aop-governance/ADR-0014 (P1 + R1); source SOP RB-RAN-014@v8."
     },
     {
       "id": "transient",
@@ -92,13 +94,13 @@
       "id": "mass-event",
       "type": "profile",
       "label": "Mass event",
-      "summary": "High severity (88+) and active outage alter risk. Restart is autonomous; NOC notification, escalation and dispatch require human approval.",
-      "actor": "noc-ai-agent prepares proposals; ran-operations-engineer approves high-impact actions.",
+      "summary": "High severity and an active outage change the risk profile. Restart and NOC notification remain autonomous; dispatch of external resources requires human approval.",
+      "actor": "noc-ai-agent prepares and records actions; ran-operations-engineer decides on dispatch approval.",
       "inputs": "Severity, active cell outage, KPI degradation and impact context.",
-      "control": "Severity threshold 85. Approval evidence accompanies designated actions.",
-      "output": "Bounded restart and approval-backed response record.",
-      "relationships": "Approval hand-off required for designated actions.",
-      "sourceNote": "Decision table and approval dispositions in aop-examples."
+      "control": "Severity threshold 85. NOC notification is not itself an approval gate; dispatch requires explicit approval.",
+      "output": "Bounded restart, notification and any dispatch decision recorded with its evidence.",
+      "relationships": "Dispatch approval is a human decision; governed handoff remains distinct from dispatch.",
+      "sourceNote": "RB-RAN-014@v8 and the ratified authority boundary in ADR-0014."
     },
     {
       "id": "hardware",
@@ -116,37 +118,37 @@
       "id": "persistent",
       "type": "profile",
       "label": "Persistent anomaly",
-      "summary": "The persistence clock reaches 45 minutes. Once the restart path is exhausted, the persistence prohibition blocks escalation and dispatch.",
-      "actor": "noc-ai-agent applies persistence rule; unknown conditions route to on-call-ran-engineer.",
-      "inputs": "Anomaly age, restart history, service state and prior actions.",
-      "control": "At 45 minutes apply the exception; escalation and dispatch are prohibited once restart is exhausted.",
-      "output": "Evidence-backed terminal or referral state without prohibited action.",
-      "relationships": "Persistence rule constrains later actions.",
-      "sourceNote": "Persistence clock and prohibition in aop-examples."
+      "summary": "At or beyond 45 minutes, the agent prepares and files a governed handoff request with the required evidence. The receiving human owns the subsequent decision.",
+      "actor": "noc-ai-agent files the handoff to ran-operations-engineer; duty-roster/on-call-person resolution is external controlled routing.",
+      "inputs": "Anomaly age, restart history, service state, prior actions, triggering rule and required evidence bundle.",
+      "control": "The handoff request is autonomous. Field dispatch and direct engagement with on-call staff are prohibited. If recipient resolution, acknowledgement or evidence completeness fails, record an unresolved handoff and stop; do not substitute a recipient.",
+      "output": "Filed governed handoff request, or an unresolved-handoff record at the governed boundary.",
+      "relationships": "Persistence condition triggers the governed handoff; receiving human owns the subsequent decision.",
+      "sourceNote": "RB-RAN-014@v8; G1 decision aop-governance/ADR-0014 (P1 + R1)."
     },
     {
       "id": "skills",
       "type": "agent",
       "label": "Invoke bounded operational skills",
-      "summary": "The agent orchestrates alarm validation, classification, KPI diagnosis, restart, notification, escalation, dispatch preparation and hand-off skills.",
+      "summary": "The agent orchestrates alarm validation, classification, KPI diagnosis, restart, notification, dispatch preparation and governed handoff skills.",
       "actor": "noc-ai-agent orchestrates assigned skills; skills remain subordinate to AOP authority.",
       "inputs": "Typed skill inputs, case context, matched rule and authority disposition.",
-      "control": "A skill does not independently grant authority. Approval and prohibition checks precede invocation.",
+      "control": "A skill does not independently grant authority. The AOP authority check precedes invocation; approval-required dispatch cannot proceed without a recorded human decision.",
       "output": "Skill invocation records, proposals and action results.",
       "relationships": "Skills implement bounded activities under agent orchestration.",
-      "sourceNote": "AOP domain model and aop-examples walkthrough."
+      "sourceNote": "AOP domain model and the CR-044/CR-049 reconciled aop-examples source."
     },
     {
       "id": "human",
       "type": "human",
       "label": "Human approval and escalation",
-      "summary": "A designated engineer approves, rejects, defers or requests changes. Unknown conditions route to the on-call RAN engineer.",
-      "actor": "ran-operations-engineer; on-call-ran-engineer for exceptional conditions.",
-      "inputs": "Proposed action, triggering rule, provenance, context and evidence bundle.",
-      "control": "Approval is explicit and attributable; no action proceeds without required approval.",
-      "output": "Approved, rejected, deferred or referred disposition.",
-      "relationships": "Receives approval-required branches; decision becomes case evidence.",
-      "sourceNote": "Role vocabulary and approval workflow in aop-examples."
+      "summary": "The receiving RAN operations engineer owns the decision after the governed handoff. Dispatch decisions remain subject to explicit approval; routing identity resolution is external.",
+      "actor": "ran-operations-engineer. Duty-roster and on-call-person resolution are external controlled routing responsibilities.",
+      "inputs": "Handoff request, proposed action, triggering rule, provenance, context and evidence bundle.",
+      "control": "Record the receiving human's decision. If the recipient cannot be resolved or acknowledgement fails, the agent records the unresolved handoff and stops; no recipient substitution or on-call contact.",
+      "output": "Human decision and acknowledgement, or an unresolved-handoff state.",
+      "relationships": "Receives the governed handoff and owns the subsequent decision.",
+      "sourceNote": "ADR-0014 and SOP RB-RAN-014@v8."
     },
     {
       "id": "evidence",
@@ -171,6 +173,18 @@
       "output": "Resolved, referred or exception state with evidence.",
       "relationships": "Terminal state for all five profile paths.",
       "sourceNote": "Validation obligations in aop-examples."
+    },
+    {
+      "id": "handoff",
+      "type": "agent",
+      "label": "Prepare and file governed handoff",
+      "summary": "At the persistence boundary, the agent prepares the required evidence bundle and files the handoff request to the declared receiving role.",
+      "actor": "noc-ai-agent invokes the handoff-anomaly skill; ran-operations-engineer owns the subsequent decision.",
+      "inputs": "Case context, persistence rule, restart history, provenance, proposed disposition and required evidence bundle.",
+      "control": "Filing the handoff is autonomous. Do not dispatch field resources or contact on-call staff. If recipient resolution, acknowledgement or evidence completeness fails, record unresolved handoff and stop.",
+      "output": "Filed handoff request with evidence, or an unresolved-handoff record.",
+      "relationships": "Triggered by the persistent profile and transferred to the receiving human.",
+      "sourceNote": "RB-RAN-014@v8; G1 ratification aop-governance/ADR-0014."
     }
   ],
   "relationships": [
@@ -252,18 +266,25 @@
       "label": "approves dispatch"
     },
     {
-      "id": "r12",
-      "from": "human",
-      "to": "persistent",
-      "type": "constrains",
-      "label": "receives exceptional conditions"
-    },
-    {
       "id": "r13",
       "from": "evidence",
       "to": "outcome",
       "type": "evidence",
       "label": "supports closure"
+    },
+    {
+      "id": "r14",
+      "from": "persistent",
+      "to": "handoff",
+      "type": "triggers",
+      "label": "45-minute governed handoff"
+    },
+    {
+      "id": "r15",
+      "from": "handoff",
+      "to": "human",
+      "type": "handoff",
+      "label": "receiving role owns decision"
     }
   ],
   "paths": {
@@ -310,6 +331,8 @@
       "assess",
       "decision",
       "persistent",
+      "handoff",
+      "human",
       "skills",
       "evidence",
       "outcome"
@@ -346,7 +369,7 @@
     },
     {
       "title": "Reusable skills and agent orchestration",
-      "description": "The agent orchestrates bounded validation, classification, diagnosis, restart, notification, escalation, dispatch preparation and hand-off skills. Skills do not grant authority.",
+      "description": "The agent orchestrates bounded validation, classification, diagnosis, restart, notification, dispatch preparation and governed handoff skills. Skills do not grant authority.",
       "nodes": [
         "skills",
         "assess"
@@ -354,10 +377,11 @@
     },
     {
       "title": "Authority and human accountability",
-      "description": "Autonomous, approval-required and prohibited dispositions are action-specific. The RAN operations engineer owns approvals; unknown conditions route to the on-call engineer.",
+      "description": "Authority is action-specific. The ran-operations-engineer owns the decision after a governed handoff; dispatch of external resources requires approval. Duty-roster and on-call-person resolution remain external controlled routing.",
       "nodes": [
         "authority",
         "human",
+        "handoff",
         "mass-event",
         "hardware",
         "persistent"
@@ -365,7 +389,7 @@
     },
     {
       "title": "Evidence and outcomes",
-      "description": "Inputs, context, rules, provenance, skill invocations, approvals, action results and validation are linked in a hash-chained case record.",
+      "description": "Inputs, context, rules, provenance, skill invocations, handoff requests, human decisions, action results and validation are linked in the case record.",
       "nodes": [
         "evidence",
         "outcome"
@@ -375,19 +399,6 @@
   "evaluation": {
     "cases": 45,
     "profiles": 5,
-    "actions": 245,
-    "approvals": 10,
-    "prohibited": 20,
-    "comparisons": 265,
-    "agreement": 1,
-    "authorityViolations": 0,
-    "conservativeDeviations": 25,
-    "baseline": {
-      "mttrP50Minutes": 35,
-      "firstPassResolution": 0.889,
-      "exceptionRate": 0.111,
-      "escalationPrecision": 1
-    },
-    "note": "Synthetic deterministic corpus. Held-out cases are unseen cases from the same generator, not live network traffic. No operational improvement or production-readiness claim."
+    "note": "Steward-run deterministic synthetic corpus. Reproduction demonstrates rule fidelity and mechanism correctness, not live-network performance, independent adoption or operational improvement."
   }
 }
