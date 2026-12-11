@@ -254,7 +254,7 @@ PAGES['playground.html'] = ("""
 """, [])
 PAGES['validator.html'] = ("""
 <div class="hero"><h1>AOP Validator</h1>
-<p class="lead">The estate's normative checks in your browser: schema subset, semantic checks (CC clauses), and the same must-fail verdicts as the Python reference — parity-verified fixture by fixture.</p></div>
+<p class="lead">Applies the schema subset and semantic checks (CC clauses) implemented in this site release. Its JavaScript implementation is parity-checked against the Python reference on published fixtures; a passing result is not complete normative certification.</p></div>
 <div id="tool-root"></div>
 """, [])
 PAGES['visualizer.html'] = ("""
