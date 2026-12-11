@@ -1044,3 +1044,16 @@ nav.top .nav-menu a { border-radius:3px; }
 @media(max-width:900px) { .procedure-explorer-layout { grid-template-columns:minmax(0,1fr); }.procedure-inspector { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:14px; }.procedure-inspector-fields { margin-top:0; }.procedure-inspector-source { grid-column:1/-1; } }
 @media(max-width:640px) { .procedure-explorer-context { grid-template-columns:1fr; }.procedure-explorer-context>div { padding:9px 12px; }.procedure-view-heading { display:grid; }.procedure-map { grid-template-columns:minmax(0,1fr); }.procedure-map-supporting { grid-template-columns:repeat(2,minmax(0,1fr)); }.procedure-map-supporting h4 { grid-column:1/-1; }.procedure-knowledge { grid-template-columns:1fr; }.procedure-inspector { display:block; }.procedure-inspector-fields { margin-top:14px; }.procedure-relationship { grid-template-columns:minmax(0,1fr) minmax(82px,.6fr) minmax(0,1fr); gap:5px; }.procedure-relationship strong { font-size:10px; }.procedure-relationship-type { font-size:9px; }.procedure-path-switch { width:100%; }.procedure-path-switch button { flex:1; } }
 @media(prefers-reduced-motion:reduce) { .procedure-journey-progress>div span { transition:none; } }
+
+
+/* G2: progressive disclosure in the procedure inspector */
+.procedure-explorer-context { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.procedure-inspector-core { margin-top:16px; }
+.procedure-inspector-detail { margin-top:10px; border-top:1px solid var(--explorer-line); }
+.procedure-inspector-detail summary { padding:12px 2px; color:var(--accent-ink); font-size:12px; font-weight:600; cursor:pointer; }
+.procedure-inspector-detail summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.procedure-inspector-detail[open] summary { border-bottom:1px solid var(--explorer-line); }
+.procedure-inspector-detail .procedure-inspector-fields { margin:0; }
+.procedure-inspector-detail .procedure-inspector-fields>div { border-top:0; padding:10px 2px 4px; }
+.procedure-inspector-detail .procedure-inspector-source { margin-top:8px; }
+@media(max-width:640px) { .procedure-explorer-context { grid-template-columns:1fr; } }
