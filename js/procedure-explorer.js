@@ -45,7 +45,14 @@ function renderMap(){
  const host=$("procedure-map"),lane=el("div","","procedure-map-primary"),support=el("aside","","procedure-map-supporting");host.replaceChildren();
  ["trigger","assess","decision"].forEach((id,i)=>{lane.append(nodeButton(getNode(id),"procedureMapObject","procedure-map-node"));if(i<2)lane.append(el("span","↓","procedure-map-arrow"));});
  const branches=el("div","","procedure-map-branches");
- Object.keys(state.model.paths).forEach(key=>{const path=state.model.paths[key],profile=path.map(getNode).find(n=>n.type==="profile"),branch=el("section","","procedure-map-branch");branch.append(el("span",state.model.pathLabels[key]||key,"procedure-branch-label"));if(profile)branch.append(nodeButton(profile,"procedureMapObject","procedure-map-node"));const special=path.map(getNode).find(n=>n.type==="human");if(special)branch.append(el("span","Human approval required","procedure-branch-label"));branches.append(branch);});
+ Object.keys(state.model.paths).forEach(key=>{
+  const path=state.model.paths[key],profile=path.map(getNode).find(n=>n.type==="profile"),handoff=path.map(getNode).find(n=>n.id==="handoff"),human=path.map(getNode).find(n=>n.type==="human"),branch=el("section","","procedure-map-branch");
+  branch.append(el("span",state.model.pathLabels[key]||key,"procedure-branch-label"));
+  if(profile)branch.append(nodeButton(profile,"procedureMapObject","procedure-map-node"));
+  if(handoff)branch.append(nodeButton(handoff,"procedureMapObject","procedure-map-node"));
+  if(human)branch.append(el("span",key==="persistent"?"Human decision follows governed handoff":"Human approval required","procedure-branch-label"));
+  branches.append(branch);
+ });
  lane.append(branches,el("span","↓","procedure-map-arrow"),nodeButton(getNode("outcome"),"procedureMapObject","procedure-map-node"));
  support.append(el("h4","Cross-cutting controls"),nodeButton(getNode("authority"),"procedureMapObject","procedure-map-support-node"),nodeButton(getNode("skills"),"procedureMapObject","procedure-map-support-node"),nodeButton(getNode("human"),"procedureMapObject","procedure-map-support-node"),nodeButton(getNode("evidence"),"procedureMapObject","procedure-map-support-node"));
  host.append(lane,support);
@@ -71,7 +78,8 @@ async function init(){
   const c=state.model.context,e=state.model.evaluation;
   document.querySelector("[data-procedure-context='procedure']").textContent=c.procedure;
   document.querySelector("[data-procedure-context='model']").textContent=c.model;
-  document.querySelector("[data-procedure-context='authority']").textContent="Bounded actions · approvals · prohibitions";
+  document.querySelector("[data-procedure-context='authority']").textContent=c.authority;
+  document.querySelector("[data-procedure-context='source']").textContent=c.source;
   document.querySelector(".procedure-canvas-heading .home-kicker").textContent="Worked procedure · 5G radio access network";
   document.querySelector(".procedure-canvas-heading h2").textContent="Explore the RAN anomaly-management procedure.";
   document.querySelector(".procedure-canvas-heading p").textContent="Follow five observed anomaly profiles, inspect the action and approval paths, and examine the domain knowledge, authority and evidence that govern each response.";
