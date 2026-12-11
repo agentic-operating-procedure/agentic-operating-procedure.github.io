@@ -7,6 +7,12 @@ All notable changes to this site are documented here. The site is a rendering su
 
 ## [Unreleased]
 
+### Added
+- Implemented seven ordered human discovery journeys for business leadership, operations, enterprise/R&D architecture, engineering, risk and assurance, marketing/industry positioning, and contributors.
+- Added a separate machine-consumer discovery route linking `llms.txt`, `agent-discovery.json`, the site inventory and version projection.
+- Made journey source, tool and evidence boundaries explicit without adding persona-specific routes or changing the six navigation groups.
+
+
 ### Changed
 - Generate the agent discovery manifest and llms.txt from the canonical repository, version and site inventories, including every source repository, published page and browser tool.
 - Include explicit repository version, commit and pushed-date reconciliation in the discovery manifest.
