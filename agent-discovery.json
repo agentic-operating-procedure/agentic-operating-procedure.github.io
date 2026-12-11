@@ -1,6 +1,6 @@
 {
-  "manifest_version": "1.0.0",
-  "generated_at": "2026-11-30",
+  "manifest_version": "1.1.0",
+  "generated_at": "2026-12-11",
   "name": "Agentic Operating Procedure (AOP) public discovery manifest",
   "organization": "agentic-operating-procedure",
   "description": "Discovery index for human- and agent-readable AOP resources. The website is a secondary discovery and learning layer; source repositories and governance records retain authority.",
@@ -39,8 +39,8 @@
       "summary": "Decision records, change requests, findings, CR register and reviewer independence.",
       "url": "https://github.com/agentic-operating-procedure/aop-governance",
       "version": "0.2.0",
-      "head": "00abaf9",
-      "pushed": "2026-11-29"
+      "head": "d84e5a6",
+      "pushed": "2026-12-10"
     },
     {
       "slug": "aop-foundations",
@@ -50,7 +50,7 @@
       "summary": "Core concepts, hierarchy, glossary, principle and metamodel framing.",
       "url": "https://github.com/agentic-operating-procedure/aop-foundations",
       "version": "0.2.0",
-      "head": "68e46e4",
+      "head": "dc46b22",
       "pushed": "2026-11-30"
     },
     {
@@ -72,8 +72,8 @@
       "summary": "Normative model, schemas, validator, entity register and reconciliation closures.",
       "url": "https://github.com/agentic-operating-procedure/aop-spec",
       "version": "0.6.0",
-      "head": "492ab21",
-      "pushed": "2026-11-29"
+      "head": "80083ef",
+      "pushed": "2026-12-10"
     },
     {
       "slug": "aop-architecture",
@@ -116,8 +116,8 @@
       "summary": "Runtime loop, guardrail, broker, escalation, case record and replay module.",
       "url": "https://github.com/agentic-operating-procedure/aop-reference-harness",
       "version": "0.5.0",
-      "head": "a307525",
-      "pushed": "2026-11-29"
+      "head": "fc32945",
+      "pushed": "2026-12-10"
     },
     {
       "slug": "aop-registry",
@@ -149,8 +149,8 @@
       "summary": "Metrics, baselines, shadow mode, cohort protocol and reproducibility contract.",
       "url": "https://github.com/agentic-operating-procedure/aop-evaluation",
       "version": "0.3.0",
-      "head": "bf61ac2",
-      "pushed": "2026-11-29"
+      "head": "27c74f6",
+      "pushed": "2026-12-10"
     },
     {
       "slug": "aop-adoption",
@@ -171,16 +171,16 @@
       "summary": "5G exemplar end to end, reproduction gate and Pi adapter.",
       "url": "https://github.com/agentic-operating-procedure/aop-examples",
       "version": "0.4.0",
-      "head": "0d8abb5",
-      "pushed": "2026-11-29"
+      "head": "04c5de7",
+      "pushed": "2026-12-11"
     }
   ],
   "pages": [
     {
       "path": "index.html",
       "title": "Home",
-      "category": "Entry point",
-      "description": "Homepage and persona journeys."
+      "category": "Procedure Explorer",
+      "description": "Guided exploration of the AOP procedure model, decision paths, knowledge and governance."
     },
     {
       "path": "tools.html",
@@ -307,6 +307,10 @@
     "repository_count": 14,
     "version_projection_count": 14,
     "repository_inventory_matches_versions": true,
+    "repository_versions_match_version_projection": true,
+    "repository_heads_match_version_projection": true,
+    "repository_pushed_dates_match_version_projection": true,
+    "repository_snapshots_match_version_projection": true,
     "page_count": 14,
     "tool_count": 5,
     "tool_destinations_are_pages": true

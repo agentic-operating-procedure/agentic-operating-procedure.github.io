@@ -11,19 +11,54 @@
 - [Governance](https://github.com/agentic-operating-procedure/aop-governance): accepted decisions, CRs and findings.
 - [Normative specification](https://github.com/agentic-operating-procedure/aop-spec): authoritative AOP specification and schemas.
 
-## Key learning resources
+## Source repository map
 
-- [Concepts](concepts.html): concepts, hierarchy and trust architecture.
-- [Specification](specification.html): clause families and schema overview.
-- [Pipeline](pipeline.html): observe, model, compile and execute.
-- [Adoption](adoption.html): adoption stages and operating modes.
-- [5G exemplar](exemplar.html): synthetic worked example and limitations.
-- [Tools Workbench](tools.html): browser tools and their scope.
+- [Organisation Profile](https://github.com/agentic-operating-procedure/.github): authority role Org Profile. Organisation profile, reference architecture and community files.
+- [Governance](https://github.com/agentic-operating-procedure/aop-governance): authority role Governance. Decision records, change requests, findings, CR register and reviewer independence.
+- [Foundations](https://github.com/agentic-operating-procedure/aop-foundations): authority role Concept. Core concepts, hierarchy, glossary, principle and metamodel framing.
+- [Landscape](https://github.com/agentic-operating-procedure/aop-landscape): authority role Landscape. Positioning, prior art, standards crosswalks and name-collision disambiguation.
+- [Specification](https://github.com/agentic-operating-procedure/aop-spec): authority role Normative. Normative model, schemas, validator, entity register and reconciliation closures.
+- [Architecture](https://github.com/agentic-operating-procedure/aop-architecture): authority role Architecture. Layers, trust architecture, pipeline, topologies and threat model.
+- [Context Graph](https://github.com/agentic-operating-procedure/aop-context-graph): authority role Substrate. Context Graph of Work, stitching, twin, drift and observation posture.
+- [Toolkit](https://github.com/agentic-operating-procedure/aop-toolkit): authority role Tooling. SOP parser, variant miner, rule extractor, compiler, linter and CLI.
+- [Reference Harness](https://github.com/agentic-operating-procedure/aop-reference-harness): authority role Runtime. Runtime loop, guardrail, broker, escalation, case record and replay module.
+- [Registry](https://github.com/agentic-operating-procedure/aop-registry): authority role Registry. Publication, resolution, revocation state and provenance-chain verification.
+- [Conformance](https://github.com/agentic-operating-procedure/aop-conformance): authority role Assurance. Profiles, must-fail fixtures, adversarial suite and certificates.
+- [Evaluation](https://github.com/agentic-operating-procedure/aop-evaluation): authority role Evaluation. Metrics, baselines, shadow mode, cohort protocol and reproducibility contract.
+- [Adoption](https://github.com/agentic-operating-procedure/aop-adoption): authority role Adoption. Playbook, maturity model, operating modes, scenarios and checklists.
+- [Examples](https://github.com/agentic-operating-procedure/aop-examples): authority role Demonstration. 5G exemplar end to end, reproduction gate and Pi adapter.
+
+## Published pages
+
+- [Home](index.html): Guided exploration of the AOP procedure model, decision paths, knowledge and governance.
+- [Tools Workbench](tools.html): Guided catalogue of the five interactive tools.
+- [Concepts](concepts.html): Core concepts and trust architecture.
+- [Specification](specification.html): Normative clause families and schemas.
+- [Pipeline](pipeline.html): Observe, model, compile and execute lifecycle.
+- [Ecosystem Explorer](estate.html): Repository and publication inventory.
+- [Adoption](adoption.html): Adoption stages, operating modes and maturity.
+- [5G Exemplar](exemplar.html): Synthetic worked example and limitations.
+- [Governance](governance.html): Decision authority, CRs and findings.
+- [Guardrail Playground](playground.html): Decision testing with guardrails.
+- [AOP Validator](validator.html): Document validation.
+- [Pipeline Visualizer](visualizer.html): Lifecycle tracing.
+- [Decision-Rights Ladder](ladder.html): Authority-floor exploration.
+- [Exemplar Replay](replay.html): Case and evidence replay.
+
+## Browser tools
+
+- [Guardrail Playground](playground.html): Explore proposed actions, context facts and guardrail dispositions. Boundary: Educational browser simulation; not a production execution service.
+- [AOP Validator](validator.html): Validate example AOP documents against the available schemas and rules. Boundary: Site validator scope is limited to the schemas and rules shipped with this release.
+- [Pipeline Visualizer](visualizer.html): Explore lifecycle data and synthetic exemplar decisions. Boundary: Demonstration data; does not observe live operational systems.
+- [Decision-Rights Ladder](ladder.html): Explore minimum authority class from declared risk-axis assessments. Boundary: Interactive aid; normative authority is defined by source specification.
+- [Exemplar Replay](replay.html): Inspect a synthetic governed execution and evidence trail. Boundary: Synthetic exemplar; not a production runtime or operational evidence.
 
 ## Agent operating boundaries
 
 - Use the manifest to discover resources, not to infer permission or authority.
 - Verify normative claims against the specification repository and governance decisions.
 - Treat browser tools and exemplar data as educational or validation aids, not production services or live operational evidence.
-- Preserve source version, provenance, cohort and limitations when reporting claims.
+- Preserve source version, commit, provenance, cohort and limitations when reporting claims.
+- Treat repository version, commit and pushed-date fields as snapshots from the version projection; check reconciliation before relying on them.
 - Do not claim that the website, its manifest or its tools authorize execution.
+
