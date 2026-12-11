@@ -77,7 +77,7 @@ try {
       `${pageSpec.path}: organisation navigation groups are incomplete`);
 
     if (pageSpec.path === '/tools.html') {
-      const cards = page.locator('.tools-card');
+      const cards = page.locator('.tools-section .tools-card');
       const destinations = await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
       check(destinations.length === 5
         && ['playground.html', 'validator.html', 'visualizer.html', 'ladder.html', 'replay.html'].every(path => destinations.includes(path)),
@@ -453,9 +453,9 @@ try {
   {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await page.goto(BASE_URL + '/tools.html', { waitUntil: 'networkidle' });
-    const firstTool = page.locator('.tools-card').first();
+    const firstTool = page.locator('.tools-section .tools-card').first();
     await firstTool.focus();
-    const navigation = page.waitForURL('**/playground.html', { timeout: 10000 });
+    const navigation = page.waitForURL(url => url.pathname.endsWith('/playground.html'), { timeout: 10000 });
     await page.keyboard.press('Enter');
     await navigation;
     const navigated = page.url().endsWith('/playground.html');
