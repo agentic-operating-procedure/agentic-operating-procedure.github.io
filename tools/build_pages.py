@@ -88,6 +88,16 @@ PAGES = {
 
 "tools.html": ("""
 <div class="hero tools-hero"><span class="pill">Interactive workbench</span><h1>Choose a tool by the work in front of you.</h1><p class="lead">The AOP workbench provides five focused instruments for examining decisions, procedure structure, lifecycle representations, authority constraints and evidence. Each tool operates on its published local data and implemented checks.</p><p>These instruments support exploration and engineering review. They are not a production execution environment, and their outputs do not replace the normative specification or independent assurance.</p></div>
+<section class="page-section tools-presets" aria-labelledby="tool-presets-heading">
+  <div class="section-heading"><span class="page-eyebrow">Guided starting points</span><h2 id="tool-presets-heading">Start with a concrete question.</h2><p>Each preset opens the relevant instrument with a representative example loaded. The result demonstrates one limited property of the AOP toolchain, not a general assurance claim.</p></div>
+  <div class="grid cols-2 tools-catalog">
+    <a class="card tools-card" href="playground.html?preset=bounded-action"><span class="tools-number">PRESET 01 · ACTION DISPOSITION</span><h3>Bounded action</h3><p>Test a cell-restart proposal within a low-severity, in-scope case context.</p><span class="tools-meta"><b>Instrument</b> Guardrail Playground</span><span class="tools-meta"><b>Demonstrates</b> A permitted action evaluated against declared context and guardrails.</span><span class="tools-link">Load bounded action →</span></a>
+    <a class="card tools-card" href="playground.html?preset=out-of-scope-action"><span class="tools-number">PRESET 02 · ACTION DISPOSITION</span><h3>Out-of-scope action</h3><p>Propose an action that is absent from the AOP's permitted action set.</p><span class="tools-meta"><b>Instrument</b> Guardrail Playground</span><span class="tools-meta"><b>Demonstrates</b> Fail-closed rejection of an out-of-scope proposal.</span><span class="tools-link">Load out-of-scope action →</span></a>
+    <a class="card tools-card" href="playground.html?preset=human-decision-required"><span class="tools-number">PRESET 03 · ACTION DISPOSITION</span><h3>Human decision required</h3><p>Inspect a field-dispatch proposal that crosses the human-approval boundary.</p><span class="tools-meta"><b>Instrument</b> Guardrail Playground</span><span class="tools-meta"><b>Demonstrates</b> Approval-required disposition; the browser does not contact an approver.</span><span class="tools-link">Load approval boundary →</span></a>
+    <a class="card tools-card" href="validator.html?preset=invalid-specification"><span class="tools-number">PRESET 04 · RULE CONFORMANCE</span><h3>Invalid specification</h3><p>Load a published must-fail AOP fixture and inspect its validator diagnostics.</p><span class="tools-meta"><b>Instrument</b> AOP Validator</span><span class="tools-meta"><b>Demonstrates</b> A structural or semantic conformance failure against implemented checks.</span><span class="tools-link">Load invalid specification →</span></a>
+    <a class="card tools-card" href="replay.html?preset=evidence-inspection"><span class="tools-number">PRESET 05 · TRACE AND EVIDENCE</span><h3>Evidence inspection</h3><p>Open a synthetic case with an approval-required dispatch and inspect its decision path and evidence bundle.</p><span class="tools-meta"><b>Instrument</b> Exemplar Replay</span><span class="tools-meta"><b>Demonstrates</b> A synthetic execution trace and evidence presentation, not a live run record.</span><span class="tools-link">Inspect exemplar evidence →</span></a>
+  </div>
+</section>
 <section class="page-section tools-section" aria-labelledby="tool-tasks-heading">
   <div class="section-heading"><span class="page-eyebrow">Select by task</span><h2 id="tool-tasks-heading">What do you need to investigate?</h2><p>Start with the question. The tool description identifies what you provide, what it does and what you can inspect afterwards.</p></div>
   <div class="grid cols-2 tools-catalog">
@@ -195,10 +205,19 @@ PAGES = {
 <p class="lead">A telecom service provider managing a complex 5G mobile network: classic SOP in, governed AOP out, humans and AI agents working anomaly management together.</p></div>
 <h2>The transformation</h2>
 <div id="transform"></div>
-<h2>The held-out cohort run</h2>
-<div class="card"><h3>The estate's first non-rule-fidelity result</h3>
-<p>The corpus split deterministically: 33 development cases, 12 held-out cases the compile never saw. The AOP recompiled from development alone, then shadow-evaluated on held-out cases: <b>agreement 1.0, zero authority violations</b>, claim class generalisation (held-out).</p>
-<p>Read honestly: unseen cases of the same synthetic generator, not live traffic. The protocol machinery is demonstrated; the live prospective cohort remains the adoption pilot's.</p></div>
+<h2>Current reproduction: rule fidelity</h2>
+<div class="card"><h3>RAN AOP v0.2.2 · steward-run synthetic evidence</h3>
+<p>The current source chain is SOP <code>RB-RAN-014@v8</code>, governance decision <code>ADR-0014</code>, and compiled AOP <code>AP-RAN-014@v0.2.2</code>. The compiled AOP remains <b>draft, not released and not effective</b>.</p>
+<div class="grid cols-2">
+  <div><b>45</b><p>deterministic synthetic cases in the development cohort</p></div>
+  <div><b>255</b><p>per-action comparisons (265 action observations)</p></div>
+  <div><b>1.0</b><p>agreement rate</p></div>
+  <div><b>0</b><p>authority violations</p></div>
+  <div><b>15</b><p>conservative deviations</p></div>
+  <div><b>10</b><p>G1-authorised deltas, classified separately</p></div>
+</div>
+<p>The shadow report is observation-only: nothing was executed. These results support steward-run rule fidelity and mechanism correctness for the synthetic corpus. They do not establish held-out generalisation, independent adoption, live-network performance, operational effectiveness or approval for operational use.</p>
+<p><a href="https://github.com/agentic-operating-procedure/aop-examples/blob/main/compiled/AP-RAN-014-v022.json" target="_blank" rel="noopener noreferrer">Compiled AOP v0.2.2</a> · <a href="https://github.com/agentic-operating-procedure/aop-examples/blob/main/reports/shadow-latest.json" target="_blank" rel="noopener noreferrer">Shadow report</a> · <a href="https://github.com/agentic-operating-procedure/aop-governance/blob/main/decisions/ADR-0014.md" target="_blank" rel="noopener noreferrer">ADR-0014</a></p></div>
 <h2>Interact</h2>
 <p><a class="btn primary" href="replay.html">Replay a governed run</a> &nbsp; <a class="btn" href="visualizer.html">See the pipeline on this data</a></p>
 <h2>Canonical bindings</h2>
