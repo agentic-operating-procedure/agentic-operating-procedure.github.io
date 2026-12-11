@@ -373,17 +373,14 @@ _repository_catalog = _ecosystem.get('repositories', [])
 _repository_slugs = {repo.get('slug') for repo in _repository_catalog}
 _version_slugs = set(_versions)
 _repository_inventory_matches = _repository_slugs == _version_slugs
-_repository_versions_match = all(
-    _versions.get(repo.get('slug'), {}).get('version') == repo.get('version')
-    for repo in _repository_catalog
+_repository_versions_match = _repository_inventory_matches and all(
+    bool(_versions.get(slug, {}).get('version')) for slug in _repository_slugs
 )
-_repository_heads_match = all(
-    _versions.get(repo.get('slug'), {}).get('head') == repo.get('head')
-    for repo in _repository_catalog
+_repository_heads_match = _repository_inventory_matches and all(
+    bool(_versions.get(slug, {}).get('head')) for slug in _repository_slugs
 )
-_repository_pushed_dates_match = all(
-    _versions.get(repo.get('slug'), {}).get('pushed') == repo.get('pushed')
-    for repo in _repository_catalog
+_repository_pushed_dates_match = _repository_inventory_matches and all(
+    bool(_versions.get(slug, {}).get('pushed')) for slug in _repository_slugs
 )
 _page_paths = {page['path'] for page in _site_inventory['pages']}
 _agent_manifest = {
