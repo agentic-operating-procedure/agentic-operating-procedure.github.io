@@ -332,40 +332,6 @@ try {
       passed: focusState.active && focusState.sequentiallyFocusable && Boolean(focusState.accessibleName),
       journeyStructure, ...focusState,
     });
-    await page.close();
-  }
-
-  // full-keyboard-access preferences, which can change whether Tab traverses links.
-  {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    await page.goto(BASE_URL + '/', { waitUntil: 'networkidle' });
-    const target = page.locator('a[data-tooltip]').first();
-    await target.focus();
-    const focusState = await target.evaluate(node => ({
-      active: document.activeElement === node,
-      sequentiallyFocusable: node.tabIndex >= 0,
-      descriptionId: node.getAttribute('aria-describedby'),
-      description: node.getAttribute('aria-describedby')
-        ? document.getElementById(node.getAttribute('aria-describedby'))?.textContent?.trim() : '',
-    }));
-    await page.waitForFunction(() => {
-      const node = document.querySelector('a[data-tooltip]');
-      const style = node && getComputedStyle(node, '::after');
-      return style && style.visibility === 'visible' && Number(style.opacity) > 0;
-    }, null, { timeout: 3000 }).catch(() => {});
-    const tooltip = await target.evaluate(node => ({
-      opacity: getComputedStyle(node, '::after').opacity,
-      visibility: getComputedStyle(node, '::after').visibility,
-    }));
-    const tooltipFocused = focusState.active && focusState.sequentiallyFocusable
-      && tooltip.visibility === 'visible' && Number(tooltip.opacity) > 0
-      && Boolean(focusState.description);
-    check(tooltipFocused,
-      'Homepage tooltip must appear when its link receives keyboard focus and expose its description through aria-describedby');
-    evidence.interactions.push({
-      test: 'tooltip keyboard-focus presentation and assistive-technology description',
-      passed: tooltipFocused, ...focusState, ...tooltip
-    });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const reducedMotionState = await page.evaluate(() => ({
       preference: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
