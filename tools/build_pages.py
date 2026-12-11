@@ -369,8 +369,25 @@ _tool_descriptions = {
     'ladder.html': {'id': 'decision-rights-ladder', 'purpose': 'Explore minimum authority class from declared risk-axis assessments.', 'limitations': 'Interactive aid; normative authority is defined by source specification.'},
     'replay.html': {'id': 'exemplar-replay', 'purpose': 'Inspect a synthetic governed execution and evidence trail.', 'limitations': 'Synthetic exemplar; not a production runtime or operational evidence.'},
 }
+_repository_catalog = _ecosystem.get('repositories', [])
+_repository_slugs = {repo.get('slug') for repo in _repository_catalog}
+_version_slugs = set(_versions)
+_repository_inventory_matches = _repository_slugs == _version_slugs
+_repository_versions_match = all(
+    _versions.get(repo.get('slug'), {}).get('version') == repo.get('version')
+    for repo in _repository_catalog
+)
+_repository_heads_match = all(
+    _versions.get(repo.get('slug'), {}).get('head') == repo.get('head')
+    for repo in _repository_catalog
+)
+_repository_pushed_dates_match = all(
+    _versions.get(repo.get('slug'), {}).get('pushed') == repo.get('pushed')
+    for repo in _repository_catalog
+)
+_page_paths = {page['path'] for page in _site_inventory['pages']}
 _agent_manifest = {
-  'manifest_version': '1.0.0',
+  'manifest_version': '1.1.0',
   'generated_at': _date.today().isoformat(),
   'name': 'Agentic Operating Procedure (AOP) public discovery manifest',
   'organization': _ecosystem.get('organization', 'agentic-operating-procedure'),
@@ -394,7 +411,7 @@ _agent_manifest = {
     {**repo, 'version': _versions.get(repo['slug'], {}).get('version'),
      'head': _versions.get(repo['slug'], {}).get('head'),
      'pushed': _versions.get(repo['slug'], {}).get('pushed')}
-    for repo in _ecosystem.get('repositories', [])
+    for repo in _repository_catalog
   ],
   'pages': _site_inventory['pages'],
   'tools': [
@@ -402,17 +419,26 @@ _agent_manifest = {
     for page in _site_inventory['tools']
   ],
   'reconciliation': {
-    'repository_count': len(_ecosystem.get('repositories', [])),
+    'repository_count': len(_repository_catalog),
     'version_projection_count': len(_versions),
-    'repository_inventory_matches_versions': _ecosystem.get('reconciliation', {}).get('repository_inventory_matches_versions', False),
+    'repository_inventory_matches_versions': _repository_inventory_matches,
+    'repository_versions_match_version_projection': _repository_versions_match,
+    'repository_heads_match_version_projection': _repository_heads_match,
+    'repository_pushed_dates_match_version_projection': _repository_pushed_dates_match,
+    'repository_snapshots_match_version_projection': (
+      _repository_inventory_matches and _repository_versions_match
+      and _repository_heads_match and _repository_pushed_dates_match
+    ),
     'page_count': len(_site_inventory['pages']),
     'tool_count': len(_site_inventory['tools']),
-    'tool_destinations_are_pages': all(tool['path'] in {p['path'] for p in _site_inventory['pages']} for tool in _site_inventory['tools']),
+    'tool_destinations_are_pages': all(tool['path'] in _page_paths for tool in _site_inventory['tools']),
   }
 }
 (DATA / 'site-inventory.json').write_text(_json.dumps(_site_inventory, indent=2))
 (SITE / 'agent-discovery.json').write_text(_json.dumps(_agent_manifest, indent=2))
-_llms = ['# Agentic Operating Procedure (AOP)', '',
+
+_llms = [
+  '# Agentic Operating Procedure (AOP)', '',
   '> AOP is a framework for specifying, governing, executing and assuring delegated work by agents. This site is a discovery and learning layer; normative authority remains in the source repositories and governance records.', '',
   '## Discovery and source authority', '',
   '- [Agent discovery manifest](agent-discovery.json): machine-readable resources, repository roles, tools and limitations.',
@@ -421,22 +447,33 @@ _llms = ['# Agentic Operating Procedure (AOP)', '',
   '- [Site inventory](data/site-inventory.json): published pages and browser tools.',
   '- [Governance](https://github.com/agentic-operating-procedure/aop-governance): accepted decisions, CRs and findings.',
   '- [Normative specification](https://github.com/agentic-operating-procedure/aop-spec): authoritative AOP specification and schemas.', '',
-  '## Key learning resources', '',
-  '- [Concepts](concepts.html): concepts, hierarchy and trust architecture.',
-  '- [Specification](specification.html): clause families and schema overview.',
-  '- [Pipeline](pipeline.html): observe, model, compile and execute.',
-  '- [Adoption](adoption.html): adoption stages and operating modes.',
-  '- [5G exemplar](exemplar.html): synthetic worked example and limitations.',
-  '- [Tools Workbench](tools.html): browser tools and their scope.', '',
-  '## Agent operating boundaries', '',
+  '## Source repository map', '',
+]
+for _repo in _repository_catalog:
+    _llms.append(
+      f"- [{_repo['title']}]({_repo['url']}): authority role {_repo['authority']}. {_repo['summary']}"
+    )
+_llms.extend(['', '## Published pages', ''])
+for _page in _site_inventory['pages']:
+    _llms.append(f"- [{_page['title']}]({_page['path']}): {_page['description']}")
+_llms.extend(['', '## Browser tools', ''])
+for _tool in _site_inventory['tools']:
+    _details = _tool_descriptions.get(_tool['path'], {})
+    _llms.append(
+      f"- [{_tool['title']}]({_tool['path']}): {_details.get('purpose', _tool['description'])} "
+      f"Boundary: {_details.get('limitations', 'See the tool page for scope and limitations.')}"
+    )
+_llms.extend([
+  '', '## Agent operating boundaries', '',
   '- Use the manifest to discover resources, not to infer permission or authority.',
   '- Verify normative claims against the specification repository and governance decisions.',
   '- Treat browser tools and exemplar data as educational or validation aids, not production services or live operational evidence.',
-  '- Preserve source version, provenance, cohort and limitations when reporting claims.',
-  '- Do not claim that the website, its manifest or its tools authorize execution.', ''
-]
-(SITE / 'llms.txt').write_text('\n'.join(_llms) + '\n')
-
+  '- Preserve source version, commit, provenance, cohort and limitations when reporting claims.',
+  '- Treat repository version, commit and pushed-date fields as snapshots from the version projection; check reconciliation before relying on them.',
+  '- Do not claim that the website, its manifest or its tools authorize execution.',
+  ''
+])
+(SITE / 'llms.txt').write_text('\\n'.join(_llms) + '\\n')
 for name, (body, _unused) in PAGES.items():
     scripts = SCRIPTS[name]
     title = 'Home' if name == 'index.html' else name.replace('.html', '').replace('-', ' ').capitalize()
