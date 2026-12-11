@@ -55,6 +55,8 @@ if all(x is not None for x in (m,inv,eco,ver)):
       (m.get("reconciliation", {}).get("repository_pushed_dates_match_version_projection") is True, "manifest repository pushed dates match version projection"),
       (m.get("reconciliation", {}).get("repository_snapshots_match_version_projection") is True, "manifest repository snapshots reconcile with version projection"),
     ])
+    for ok, label in checks[-7:]:
+        if not ok: errors.append(label)
     for slug in sorted(version_slugs & set(manifest_repos) & set(ver)):
         snapshot = manifest_repos[slug]
         projection = ver[slug]
