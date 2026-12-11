@@ -7,6 +7,10 @@ All notable changes to this site are documented here. The site is a rendering su
 
 ## [Unreleased]
 
+### Fixed
+- Updated browser assurance to validate the seven persona-led homepage journeys, ordered steps, evidence boundaries, keyboard-accessible heading links and the separate machine-discovery route instead of the superseded tooltip-card selector.
+
+
 ### Added
 - Implemented seven ordered human discovery journeys for business leadership, operations, enterprise/R&D architecture, engineering, risk and assurance, marketing/industry positioning, and contributors.
 - Added a separate machine-consumer discovery route linking `llms.txt`, `agent-discovery.json`, the site inventory and version projection.
