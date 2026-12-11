@@ -43,6 +43,38 @@ if all(x is not None for x in (m,inv,eco,ver)):
         if not ok: errors.append(label)
     for key,target in m.get("discovery",{}).items():
         if not target or not (ROOT/target.lstrip("/")).is_file(): errors.append(f"manifest endpoint missing: {key} -> {target}")
+    manifest_repos = {item.get("slug"): item for item in m.get("source_repositories", [])}
+    catalog_repos = {item.get("slug"): item for item in eco.get("repositories", [])}
+    version_slugs = set(ver)
+    checks.extend([
+      (set(manifest_repos) == version_slugs, "manifest repository membership matches version projection"),
+      (set(catalog_repos) == version_slugs, "repository catalogue membership matches version projection"),
+      (m.get("pages") == inv.get("pages"), "manifest pages match canonical site inventory"),
+      (m.get("reconciliation", {}).get("repository_versions_match_version_projection") is True, "manifest repository versions match version projection"),
+      (m.get("reconciliation", {}).get("repository_heads_match_version_projection") is True, "manifest repository heads match version projection"),
+      (m.get("reconciliation", {}).get("repository_pushed_dates_match_version_projection") is True, "manifest repository pushed dates match version projection"),
+      (m.get("reconciliation", {}).get("repository_snapshots_match_version_projection") is True, "manifest repository snapshots reconcile with version projection"),
+    ])
+    for slug in sorted(version_slugs & set(manifest_repos) & set(ver)):
+        snapshot = manifest_repos[slug]
+        projection = ver[slug]
+        for field in ("version", "head", "pushed"):
+            if snapshot.get(field) != projection.get(field):
+                errors.append("agent-discovery.json: " + slug + " " + field + " differs from data/versions.json")
+    manifest_tools = {item.get("path"): item for item in m.get("tools", [])}
+    inventory_tools = {item.get("path"): item for item in inv.get("tools", [])}
+    if set(manifest_tools) != set(inventory_tools):
+        errors.append("manifest tool destinations do not match site inventory")
+    else:
+        for path, tool in inventory_tools.items():
+            for field in ("title", "description"):
+                if manifest_tools[path].get(field) != tool.get(field):
+                    errors.append("agent-discovery.json: tool " + path + " " + field + " differs from site inventory")
+    for slug, item in catalog_repos.items():
+        if slug not in manifest_repos: continue
+        for field in ("title", "authority", "group", "summary", "url"):
+            if manifest_repos[slug].get(field) != item.get(field):
+                errors.append("agent-discovery.json: repository " + slug + " " + field + " differs from ecosystem inventory")
     for page in pages:
         path=ROOT/page
         if not path.is_file(): errors.append(f"published page missing: {page}"); continue
@@ -79,6 +111,15 @@ else:
     if not body.startswith("# Agentic Operating Procedure"): errors.append("llms.txt heading missing")
     for term in ("agent-discovery.json","aop-governance","aop-spec","Agent operating boundaries"):
         if term not in body: errors.append(f"llms.txt required reference missing: {term}")
+    for repo in eco.get("repositories", []):
+        if repo.get("slug") not in body or repo.get("url") not in body:
+            errors.append("llms.txt missing repository discovery entry: " + str(repo.get("slug")))
+    for page in inv.get("pages", []):
+        if page.get("path") not in body:
+            errors.append("llms.txt missing published page: " + str(page.get("path")))
+    for tool in inv.get("tools", []):
+        if tool.get("path") not in body:
+            errors.append("llms.txt missing browser tool: " + str(tool.get("path")))
 if errors:
     print(f"ASSURANCE FAILED: {len(errors)} issue(s)")
     for e in errors: print("- "+e)
