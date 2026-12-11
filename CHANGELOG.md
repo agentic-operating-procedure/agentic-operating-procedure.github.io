@@ -7,6 +7,15 @@ All notable changes to this site are documented here. The site is a rendering su
 
 ## [Unreleased]
 
+### Added
+- Added contextual source-ownership and evidence navigation to concepts, specification, lifecycle, adoption, governance, estate and exemplar pages.
+- Linked the RAN exemplar's procedure, compiled artefact, shadow report, governance decision and claim-scope record to their owning repositories.
+
+### Changed
+- Corrected Validator success and explanatory wording to describe only the schema subset and semantic checks implemented in the site release.
+- Replaced the ambiguous README description of “live tools” with “interactive browser tools” and clarified the boundary of fixture-parity evidence.
+
+
 ### Fixed
 - Updated browser assurance to validate the seven persona-led homepage journeys, ordered steps, evidence boundaries, keyboard-accessible heading links and the separate machine-discovery route instead of the superseded tooltip-card selector.
 
