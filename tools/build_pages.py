@@ -470,7 +470,7 @@ _llms.extend([
   '- Do not claim that the website, its manifest or its tools authorize execution.',
   ''
 ])
-(SITE / 'llms.txt').write_text('\\n'.join(_llms) + '\\n')
+(SITE / 'llms.txt').write_text('\n'.join(_llms) + '\n')
 for name, (body, _unused) in PAGES.items():
     scripts = SCRIPTS[name]
     title = 'Home' if name == 'index.html' else name.replace('.html', '').replace('-', ' ').capitalize()
