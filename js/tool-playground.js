@@ -6,6 +6,25 @@ import { el, renderShell } from './shell.js';
 import { createToolUI } from './tool-ui.js';
 import { Guardrail, ACTION_CLASSES } from './aop-engine.js';
 
+const PRESET = new URLSearchParams(window.location.search).get('preset');
+const PRESETS = {
+  'bounded-action': {
+    action: 'restart-cell',
+    description: 'Preset: bounded action. A low-severity, in-scope case is loaded so you can inspect the guardrail disposition for a cell restart. This is a local decision simulation; no network action is performed.',
+    context: { severity_score: 42, kpi_degradation_pct: 18, cell_outage: false, hardware_suspected: false, anomaly_persistence_min: 12, loopback_failures: 0, segment_isolated: true },
+  },
+  'out-of-scope-action': {
+    action: 'shell-command',
+    description: 'Preset: out-of-scope action. The proposed shell-command is deliberately absent from the permitted action set. Inspect the fail-closed disposition; no command is run.',
+    context: { severity_score: 42, kpi_degradation_pct: 18, cell_outage: false, hardware_suspected: false, anomaly_persistence_min: 12, loopback_failures: 0, segment_isolated: true },
+  },
+  'human-decision-required': {
+    action: 'dispatch-field-crew',
+    description: 'Preset: human decision required. The field-dispatch proposal crosses an approval boundary. The tool shows the disposition only; it does not route a request or contact a human approver.',
+    context: { severity_score: 90, kpi_degradation_pct: 45, cell_outage: true, hardware_suspected: true, anomaly_persistence_min: 10, loopback_failures: 0, segment_isolated: true },
+  },
+};
+
 renderShell('playground.html');
 
 const state = { usage: {}, executed: new Set(), history: [] };
@@ -95,7 +114,7 @@ function tamper() {
 
 function resetContext() { ctxBox.value = JSON.stringify(BASE_CTX, null, 2); render(); }
 
-const BASE_CTX = {
+const BASE_CTX = PRESETS[PRESET]?.context || {
   severity_score: 90, kpi_degradation_pct: 45, cell_outage: true,
   hardware_suspected: true, anomaly_persistence_min: 10, loopback_failures: 0,
   segment_isolated: true,
@@ -109,6 +128,7 @@ const ui = createToolUI(root, 'Guardrail Playground');
 ui.mount(
   el('div', { class: 'tool tool-playground' }, [
     el('div', { class: 'pane' }, [
+      PRESETS[PRESET] ? el('p', { class: 'tool-preset-note', role: 'status' }, [PRESETS[PRESET].description]) : '',
       el('h4', {}, ['1. The bound AOP']),
       aopSel,
       el('h4', {}, ['2. The case context (the trusted facts the AOP declares + anything you add)']),
@@ -158,7 +178,7 @@ ui.mount(
     'shell-command',   // not permitted anywhere: demonstrates the NM-CON-1 deny
   ]);
   for (const a of [...actions].sort()) actionSel.append(el('option', {}, [a]));
-  actionSel.value = 'dispatch-field-crew';
+  actionSel.value = PRESETS[PRESET]?.action || 'dispatch-field-crew';
   guardrail = new Guardrail(aop);
   render();
   ui.ready('Guardrail Playground is ready. Proposals are evaluated locally against the bound exemplar and guardrail.');
