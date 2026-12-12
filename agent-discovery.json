@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.1.0",
-  "generated_at": "2026-12-11",
+  "generated_at": "2026-12-12",
   "name": "Agentic Operating Procedure (AOP) public discovery manifest",
   "organization": "agentic-operating-procedure",
   "description": "Discovery index for human- and agent-readable AOP resources. The website is a secondary discovery and learning layer; source repositories and governance records retain authority.",
