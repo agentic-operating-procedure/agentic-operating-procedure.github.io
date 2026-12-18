@@ -1,11 +1,11 @@
 # AOP Site
 
-The interactive home of the Agentic Operating Procedure: documentation, five live tools, and the 5G exemplar replay. Published at **https://agentic-operating-procedure.github.io** and auto-synced from the estate.
+The interactive home of the Agentic Operating Procedure: documentation, five interactive browser tools, and the 5G exemplar replay. Published at **https://agentic-operating-procedure.github.io** and auto-synced from the estate.
 
 ## What is here
 
 - **Documentation**: concepts, the normative specification, the pipeline, the estate, adoption, the 5G exemplar, governance.
-- **Five live tools**: the Guardrail Playground, the AOP Validator, the Pipeline Visualizer, the Decision-Rights Ladder, and the Exemplar Replay. All run real engines ported from the certified reference implementation; the validator and the guardrail are **parity-verified against the estate's must-fail fixture set** (`tools/parity.mjs`, run in CI).
+- **Five interactive browser tools**: the Guardrail Playground, the AOP Validator, the Pipeline Visualizer, the Decision-Rights Ladder, and the Exemplar Replay. They operate on published local data and implemented checks. The JavaScript validator and guardrail implementations are **parity-checked against the published fixture set** (`tools/parity.mjs`, run in CI); fixture parity does not constitute complete normative certification.
 - **Auto-sync**: `tools/sync.py` pulls schemas, fixtures, the exemplar corpus, compiled AOPs, manifests, the coverage map and version rows from the estate repositories' main branches. The workflow runs every 6 hours, on `repository_dispatch` from any estate repo, and before every deploy.
 
 ## Layout

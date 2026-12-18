@@ -37,11 +37,11 @@ function run() {
   const r = validateAOP(doc, schema);
   verdict.className = `verdict ${r.conformant ? 'pass' : 'fail'}`;
   verdict.textContent = r.conformant
-    ? 'CONFORMANT — the document satisfies the schema and every normative semantic check (CC clauses).'
-    : `NONCONFORMANT — ${r.diagnostics.length} diagnostic${r.diagnostics.length === 1 ? '' : 's'}.`;
+    ? 'IMPLEMENTED CHECKS PASSED — the document satisfies the schema subset and semantic checks (CC clauses) implemented by this site release.'
+    : `IMPLEMENTED CHECKS FAILED — ${r.diagnostics.length} diagnostic${r.diagnostics.length === 1 ? '' : 's'} reported by this site release.`;
   diags.replaceChildren(...r.diagnostics.map((d) => el('li', {}, [d])));
-  ui.announce(r.conformant ? 'Validation result: conformant.' : `Validation result: nonconformant, ${r.diagnostics.length} diagnostics.`);
-  if (r.conformant) diags.prepend(el('li', { class: 'info' }, ['Every clause check passed: completeness, specificity, authority coverage, provenance, ratification, reversibility, parameters, accountability.']));
+  ui.announce(r.conformant ? 'Validation result: implemented checks passed.' : `Validation result: implemented checks failed, ${r.diagnostics.length} diagnostics.`);
+  if (r.conformant) diags.prepend(el('li', { class: 'info' }, ['All implemented clause checks passed: completeness, specificity, authority coverage, provenance, ratification, reversibility, parameters and accountability. This result is limited to the checks implemented in this site release.']));
 }
 
 pick.addEventListener('change', () => {
@@ -106,7 +106,7 @@ ui.mount(
     const first = fx.valid?.[0];
     if (first) { pick.value = `valid/${first.name}`; box.value = JSON.stringify(first.json, null, 2); }
   }
-  schemaInfo.textContent = `Schema: aop-document with ${Object.keys(schema.properties || {}).length} top-level properties. The JavaScript engine is parity-verified against the Python reference on all ${fixtureCount} published fixtures.`;
+  schemaInfo.textContent = `Schema: aop-document with ${Object.keys(schema.properties || {}).length} top-level properties. The JavaScript engine is parity-checked against the Python reference on all ${fixtureCount} published fixtures; fixture parity does not establish complete normative certification.`;
   run();
   if (fixtureCount) ui.ready(`Validator ready. ${fixtureCount} published fixtures are available.`);
 })().catch((error) => ui.error('Validator data could not be loaded. ' + error.message));
