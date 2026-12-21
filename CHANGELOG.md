@@ -7,25 +7,6 @@ All notable changes to this site are documented here. The site is a rendering su
 
 ## [Unreleased]
 
-### Added
-- Added contextual source-ownership and evidence navigation to concepts, specification, lifecycle, adoption, governance, estate and exemplar pages.
-- Linked the RAN exemplar's procedure, compiled artefact, shadow report, governance decision and claim-scope record to their owning repositories.
-
-### Changed
-- Corrected Validator success and explanatory wording to describe only the schema subset and semantic checks implemented in the site release.
-- Replaced the ambiguous README description of “live tools” with “interactive browser tools” and clarified the boundary of fixture-parity evidence.
-
-
-### Fixed
-- Updated browser assurance to validate the seven persona-led homepage journeys, ordered steps, evidence boundaries, keyboard-accessible heading links and the separate machine-discovery route instead of the superseded tooltip-card selector.
-
-
-### Added
-- Implemented seven ordered human discovery journeys for business leadership, operations, enterprise/R&D architecture, engineering, risk and assurance, marketing/industry positioning, and contributors.
-- Added a separate machine-consumer discovery route linking `llms.txt`, `agent-discovery.json`, the site inventory and version projection.
-- Made journey source, tool and evidence boundaries explicit without adding persona-specific routes or changing the six navigation groups.
-
-
 ### Changed
 - Generate the agent discovery manifest and llms.txt from the canonical repository, version and site inventories, including every source repository, published page and browser tool.
 - Include explicit repository version, commit and pushed-date reconciliation in the discovery manifest.
